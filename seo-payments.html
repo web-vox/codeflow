@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090A0D">
+  <title>Онлайн-оплаты и SEO — CODE &amp; FLOW</title>
+  <meta name="application-name" content="CODE &amp; FLOW">
+  <meta name="description" content="Подключим онлайн-оплату: MBank, О!Деньги, Элкарт и единый Finik QR — без ручной сверки чеков. Техническое SEO, Schema.org и продвижение в Google и Яндексе.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_KG">
+  <meta property="og:site_name" content="CODE &amp; FLOW">
+  <meta property="og:title" content="Онлайн-оплаты и SEO — CODE &amp; FLOW">
+  <meta property="og:description" content="Схема приёма платежей MBank, О!Деньги, Элкарт и единый Finik QR без ручной сверки чеков. Продвижение в Google и Яндексе с разметкой Schema.org.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111318'/%3E%3Cpath d='m23 23-10 9 10 9m18-18 10 9-10 9m-5-23-8 28' fill='none' stroke='%23D4AF37' stroke-linecap='round' stroke-linejoin='round' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    h1, h2, h3, h4, p, ul, ol, figure, pre { margin: 0; }
+    ul, ol { padding: 0; list-style: none; }
+    img { display: block; max-width: 100%; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    h2 em { color: var(--gold); font-style: normal; }
+
+    .crumbs { display: flex; align-items: center; gap: 8px; }
+    .crumbs a { text-decoration: none; }
+    .crumbs a:hover { color: var(--gold-soft); }
+
+    .pay-layout { display: grid; grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr); gap: clamp(16px, 2.4vw, 28px); align-items: stretch; }
+    .pay-flow-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .pay-flow .flow-steps { gap: 22px; }
+    .pay-flow .flow-node { min-height: 66px; }
+    .pay-providers { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .status-board { display: flex; flex-direction: column; min-width: 0; padding: 24px; border: 1px solid var(--line-strong); border-radius: 16px; background: var(--panel); box-shadow: 0 20px 55px rgba(0, 0, 0, 0.28); }
+    .status-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--line); color: var(--muted); font: 500 11px/1.5 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; }
+    .status-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border: 1px solid var(--gold-line); border-radius: 6px; background: var(--gold-wash); color: var(--gold-soft); font: 600 10px/1.4 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; }
+    .status-badge svg { width: 13px; height: 13px; }
+    .status-amount { padding: 20px 0 18px; border-bottom: 1px solid var(--line); }
+    .status-amount small { display: block; color: var(--muted); font: 400 10px/1.5 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; }
+    .status-amount strong { display: block; margin-top: 6px; font-size: 32px; font-weight: 800; line-height: 1.1; letter-spacing: -0.04em; }
+    .status-amount span { display: block; margin-top: 6px; color: var(--muted); font-size: 12px; }
+    .status-log { margin-top: 6px; }
+    .status-log li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: start; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .status-log li:last-child { border-bottom: 0; }
+    .log-time { color: var(--muted); font: 500 11px/1.6 var(--mono); }
+    .status-log strong { display: block; font-size: 13px; font-weight: 800; }
+    .status-log small { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; line-height: 1.45; }
+    .status-log svg { width: 15px; height: 15px; margin-top: 3px; color: var(--gold); }
+    .status-foot { margin-top: auto; padding-top: 14px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+
+    .provider-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
+    .provider-card { padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); transition: border-color 160ms ease; }
+    .provider-card:hover { border-color: var(--gold-line); }
+    .provider-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 15px; }
+    .provider-mark { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid var(--gold-line); border-radius: 8px; background: var(--gold-wash); color: var(--gold-soft); font: 600 11px/1 var(--mono); }
+    .provider-status { padding: 3px 7px; border: 1px solid var(--line); border-radius: 5px; color: var(--muted); font: 500 9px/1.4 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; }
+    .provider-card h3 { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+    .provider-card p { margin-top: 7px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .pay-benefits { margin-top: 22px; }
+
+    .seo-section { border-block: 1px solid var(--line); background: #0d0e12; }
+    .serp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(15px, 2vw, 23px); }
+    .serp-panel { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); transition: border-color 180ms ease; }
+    .serp-panel:hover { border-color: var(--gold-line); }
+    .serp-bar { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); background: var(--panel-raised); }
+    .serp-brand { display: inline-flex; align-items: center; gap: 7px; flex: none; color: var(--gold-soft); font: 600 11px/1.4 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; }
+    .serp-brand svg { width: 14px; height: 14px; }
+    .serp-query { flex: 1; min-width: 0; padding: 8px 12px; overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: var(--background); color: #d3d5da; font-size: 12px; white-space: nowrap; text-overflow: ellipsis; }
+    .serp-result { padding: 20px 20px 18px; }
+    .serp-source { display: flex; align-items: center; gap: 10px; }
+    .serp-favicon { display: grid; width: 30px; height: 30px; flex: none; place-items: center; border: 1px solid var(--gold-line); border-radius: 50%; background: var(--gold-wash); color: var(--gold-soft); font: 600 10px/1 var(--mono); }
+    .serp-source strong { display: block; color: var(--text); font-size: 12px; font-weight: 700; }
+    .serp-source small { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; }
+    .serp-ad { margin-left: auto; padding: 2px 6px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); font: 500 9px/1.4 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; }
+    .serp-title { margin-top: 14px; color: var(--gold-soft); font-size: 19px; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; }
+    .serp-desc { margin-top: 7px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .serp-rating { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; color: var(--muted); font-size: 11px; }
+    .stars { color: var(--gold); font-size: 13px; letter-spacing: 1px; }
+    .serp-chip { padding: 3px 7px; border: 1px solid var(--line); border-radius: 5px; background: var(--panel-raised); color: #c3c2bd; font: 500 10px/1.4 var(--mono); }
+    .serp-sitelinks { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .serp-sitelinks span { color: #c9c4b4; font-size: 12px; }
+    .serp-notes { display: grid; gap: 6px; margin-top: auto; padding: 14px 20px; border-top: 1px solid var(--line); background: rgba(212, 175, 55, 0.04); }
+    .serp-notes span { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 11px; }
+    .serp-notes svg { width: 12px; height: 12px; flex: none; color: var(--gold); }
+
+    .schema-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(16px, 2vw, 23px); align-items: start; margin-top: 23px; }
+    .schema-code { min-width: 0; overflow: hidden; border: 1px solid var(--line-strong); border-radius: var(--radius); background: #101115; }
+    .schema-code-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 18px; border-bottom: 1px solid var(--line); color: var(--muted); font: 500 10px/1.5 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; }
+    .schema-code-head span:first-child { display: inline-flex; align-items: center; gap: 8px; color: var(--gold-soft); }
+    .schema-code-head svg { width: 14px; height: 14px; }
+    .schema-code pre { padding: 18px; overflow-x: auto; color: #d7d3c4; font: 400 12px/1.65 var(--mono); tab-size: 2; }
+    .schema-code code { font: inherit; white-space: pre; }
+    .rich-card { padding: 24px; border: 1px solid var(--gold-line); border-radius: var(--radius); background: var(--panel); }
+    .rich-card h3 { margin-top: 10px; font-size: 22px; font-weight: 800; line-height: 1.25; letter-spacing: -0.03em; }
+    .rich-preview { display: flex; align-items: center; gap: 14px; margin-top: 18px; padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-raised); }
+    .rich-thumb { display: grid; width: 58px; height: 58px; flex: none; place-items: center; border: 1px solid var(--gold-line); border-radius: 10px; background: var(--gold-wash); color: var(--gold-soft); font: 600 13px/1 var(--mono); }
+    .rich-info strong { display: block; font-size: 14px; font-weight: 800; }
+    .rich-info small { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; }
+    .rich-info b { display: block; margin-top: 5px; color: var(--gold-soft); font: 600 12px/1.4 var(--mono); }
+    .rich-list { margin-top: 16px; }
+
+    .seo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 23px; }
+    .seo-grid .detail-panel h3 { font-size: 15px; }
+    .seo-grid .detail-panel p { font-size: 12px; line-height: 1.55; }
+
+    @media (max-width: 1050px) {
+      .provider-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pay-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 900px) {
+      .serp-grid { grid-template-columns: 1fr; }
+      .schema-layout { grid-template-columns: 1fr; }
+      .seo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 620px) {
+      .provider-grid { grid-template-columns: 1fr; }
+      .seo-grid { grid-template-columns: 1fr; }
+      .status-board { padding: 20px; }
+      .serp-bar { flex-wrap: wrap; }
+      .serp-query { flex-basis: 100%; }
+    }
+  </style>
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebPage","name":"Онлайн-оплаты и SEO — CODE & FLOW","inLanguage":"ru","publisher":{"@type":"Organization","name":"CODE & FLOW"}}
+  </script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" data-lucide-script async></script>
+  <script src="data.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <header class="site-header" data-site-header>
+    <div class="shell header-inner">
+      <a class="brand" href="index.html" aria-label="CODE &amp; FLOW — главная">
+        <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+        <span>CODE <span class="brand-amp">&amp;</span> FLOW</span>
+      </a>
+      <button class="menu-toggle button button-outline" type="button" aria-expanded="false" aria-controls="primary-nav" data-menu-toggle hidden>
+        <i data-lucide="menu" aria-hidden="true"></i> Меню
+      </button>
+      <nav class="site-nav" aria-label="Основная навигация" id="primary-nav">
+        <a href="index.html">Главная</a>
+        <a href="solutions.html">Решения</a>
+        <a href="cases.html">Кейсы</a>
+        <a href="services.html">Услуги</a>
+        <a href="seo-payments.html" aria-current="page">SEO и оплата</a>
+        <a href="company.html">Компания</a>
+      </nav>
+      <a class="button button-outline header-cta" href="https://wa.me/79259268297">
+        Обсудить проект <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="catalog-hero">
+      <div class="shell">
+        <nav class="breadcrumbs crumbs" aria-label="Путь к странице">
+          <a href="index.html">Главная</a>
+          <i data-lucide="chevron-right" aria-hidden="true"></i>
+          <span aria-current="page">SEO и оплата</span>
+        </nav>
+        <p class="eyebrow"><span></span> Платёжные интеграции и поиск</p>
+        <h1>Онлайн-оплаты и <em>SEO</em></h1>
+        <p class="catalog-lede">Подключим онлайн-оплату: MBank, О!Деньги, Элкарт и единый Finik QR. Деньги поступают на счёт, статус заказа обновляется автоматически — без ручной сверки чеков. Техническое SEO и разметка Schema.org помогают находить ваш бизнес в Google и Яндексе.</p>
+      </div>
+    </section>
+
+    <section class="section-block" id="payments" aria-labelledby="payments-title">
+      <div class="shell">
+        <div class="section-head">
+          <p class="eyebrow"><span></span> Платёжный контур</p>
+          <h2 id="payments-title">Схема приёма платежей <em>без ручной сверки чеков</em></h2>
+          <p>Клиент выбирает способ оплаты прямо при оформлении заказа. Платёжный провайдер сообщает системе результат операции, и заказ меняет статус автоматически.</p>
+        </div>
+
+        <div class="pay-layout">
+          <figure class="flow-board pay-flow">
+            <figcaption class="flow-top pay-flow-top">
+              <span><i data-lucide="workflow" aria-hidden="true"></i> Путь оплаты</span>
+              <span class="flow-indicator" aria-hidden="true"></span>
+            </figcaption>
+            <ol class="flow-steps">
+              <li class="flow-node">
+                <span class="flow-icon"><i data-lucide="mouse-pointer-2" aria-hidden="true"></i></span>
+                <div><strong>1. Заказ на сайте или в Telegram</strong><small>Клиент выбирает услугу, товар или запись</small></div>
+                <i class="flow-node-arrow" data-lucide="arrow-down" aria-hidden="true"></i>
+              </li>
+              <li class="flow-node">
+                <span class="flow-icon"><i data-lucide="wallet" aria-hidden="true"></i></span>
+                <div><strong>2. Выбор способа оплаты</strong><small>MBank, О!Деньги, Элкарт или единый Finik QR</small></div>
+                <i class="flow-node-arrow" data-lucide="arrow-down" aria-hidden="true"></i>
+              </li>
+              <li class="flow-node">
+                <span class="flow-icon"><i data-lucide="scan-line" aria-hidden="true"></i></span>
+                <div><strong>3. Оплата в приложении</strong><small>Подтверждение перевода, карты или QR-кода</small></div>
+                <i class="flow-node-arrow" data-lucide="arrow-down" aria-hidden="true"></i>
+              </li>
+              <li class="flow-node">
+                <span class="flow-icon"><i data-lucide="webhook" aria-hidden="true"></i></span>
+                <div><strong>4. Вебхук провайдера</strong><small>Система получает сумму и статус транзакции</small></div>
+                <i class="flow-node-arrow" data-lucide="arrow-down" aria-hidden="true"></i>
+              </li>
+              <li class="flow-node flow-node-payment">
+                <span class="flow-icon"><i data-lucide="badge-check" aria-hidden="true"></i></span>
+                <div><strong>5. Заказ подтверждён</strong><small>Чек клиенту, уведомление менеджеру, запись в аналитике</small></div>
+                <i class="flow-node-arrow" data-lucide="check" aria-hidden="true"></i>
+              </li>
+            </ol>
+            <div class="flow-providers pay-providers">
+              <span>MBank</span><span>О!Деньги</span><span>Элкарт</span><span>единый Finik QR</span>
+            </div>
+          </figure>
+
+          <div class="status-board" aria-label="Пример автоматического статуса заказа">
+            <div class="status-head">
+              <span>Заказ №CF-2481</span>
+              <span class="status-badge"><i data-lucide="check" aria-hidden="true"></i> Оплачено</span>
+            </div>
+            <div class="status-amount">
+              <small>К оплате</small>
+              <strong>2 400 сом</strong>
+              <span>Бенто-торт и капкейки · доставка по Бишкеку</span>
+            </div>
+            <ol class="status-log">
+              <li>
+                <span class="log-time">14:02</span>
+                <span><strong>Заказ создан</strong><small>Клиент оформил заявку на сайте</small></span>
+                <i data-lucide="check" aria-hidden="true"></i>
+              </li>
+              <li>
+                <span class="log-time">14:03</span>
+                <span><strong>Оплата получена</strong><small>MBank · 2 400 сом · транзакция подтверждена</small></span>
+                <i data-lucide="check" aria-hidden="true"></i>
+              </li>
+              <li>
+                <span class="log-time">14:03</span>
+                <span><strong>Чек отправлен</strong><small>Клиенту в WhatsApp и на почту</small></span>
+                <i data-lucide="check" aria-hidden="true"></i>
+              </li>
+              <li>
+                <span class="log-time">14:03</span>
+                <span><strong>Уведомление менеджеру</strong><small>Сообщение в Telegram, заказ взят в работу</small></span>
+                <i data-lucide="check" aria-hidden="true"></i>
+              </li>
+            </ol>
+            <p class="status-foot">Ручная сверка чеков не требуется: статус, сумма и способ оплаты фиксируются автоматически.</p>
+          </div>
+        </div>
+
+        <div class="provider-grid">
+          <article class="provider-card">
+            <div class="provider-top">
+              <span class="provider-mark" aria-hidden="true">MB</span>
+              <span class="provider-status">Подключаем</span>
+            </div>
+            <h3>MBank</h3>
+            <p>Оплата через приложение MBank: клиент подтверждает платёж в привычном банковском интерфейсе.</p>
+          </article>
+          <article class="provider-card">
+            <div class="provider-top">
+              <span class="provider-mark" aria-hidden="true">О!</span>
+              <span class="provider-status">Подключаем</span>
+            </div>
+            <h3>О!Деньги</h3>
+            <p>Электронный кошелёк О! для повседневных платежей. Удобен клиентам, которые пользуются сервисами О!.</p>
+          </article>
+          <article class="provider-card">
+            <div class="provider-top">
+              <span class="provider-mark" aria-hidden="true">ЭК</span>
+              <span class="provider-status">Подключаем</span>
+            </div>
+            <h3>Элкарт</h3>
+            <p>Национальная платёжная система Кыргызстана. Оплата банковскими картами Элкарт на сайте и в Telegram.</p>
+          </article>
+          <article class="provider-card">
+            <div class="provider-top">
+              <span class="provider-mark" aria-hidden="true">QR</span>
+              <span class="provider-status">Подключаем</span>
+            </div>
+            <h3>единый Finik QR</h3>
+            <p>Единый QR-код Finik: клиент сканирует код и подтверждает оплату в приложении. Удобно для предоплаты и заказов со смартфона.</p>
+          </article>
+        </div>
+
+        <div class="loss-grid pay-benefits">
+          <article class="detail-panel">
+            <span class="panel-icon"><i data-lucide="badge-check" aria-hidden="true"></i></span>
+            <h3>Статус оплаты в реальном времени</h3>
+            <p>Система получает вебхук от провайдера и сама переводит заказ в статус «оплачен».</p>
+          </article>
+          <article class="detail-panel">
+            <span class="panel-icon"><i data-lucide="receipt" aria-hidden="true"></i></span>
+            <h3>Без ручной сверки чеков</h3>
+            <p>Менеджеру не нужно искать переводы в банковском приложении и сопоставлять суммы. Все оплаты собраны в одном списке.</p>
+          </article>
+          <article class="detail-panel">
+            <span class="panel-icon"><i data-lucide="bell" aria-hidden="true"></i></span>
+            <h3>Уведомления в Telegram</h3>
+            <p>О каждой оплате менеджер узнаёт сразу: номер заказа, сумма и способ оплаты приходят сообщением.</p>
+          </article>
+          <article class="detail-panel">
+            <span class="panel-icon"><i data-lucide="chart-no-axes-combined" aria-hidden="true"></i></span>
+            <h3>Понятная аналитика</h3>
+            <p>События «заказ создан» и «оплата получена» передаются в аналитику — видно, где клиенты отказываются от покупки.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block seo-section" id="seo" aria-labelledby="seo-title">
+      <div class="shell">
+        <div class="section-head">
+          <p class="eyebrow"><span></span> Поисковая видимость</p>
+          <h2 id="seo-title">Продвижение в <em>Google и Яндексе</em></h2>
+          <p>Собираем техническую основу с первого релиза: поисковики понимают структуру страниц, товары, цены, услуги и контакты. Разметка Schema.org помогает получать расширенные сниппеты.</p>
+        </div>
+
+        <div class="serp-grid">
+          <article class="serp-panel">
+            <header class="serp-bar">
+              <span class="serp-brand"><i data-lucide="search" aria-hidden="true"></i> Google</span>
+              <span class="serp-query">домашняя кондитерская бишкек</span>
+            </header>
+            <div class="serp-result">
+              <div class="serp-source">
+                <span class="serp-favicon" aria-hidden="true">CF</span>
+                <div>
+                  <strong>Сахар дома — домашняя кондитерская</strong>
+                  <small>code-flow.kg › сахар-дома</small>
+                </div>
+              </div>
+              <p class="serp-title">Сахар дома — бенто-торты и капкейки на заказ в Бишкеке</p>
+              <p class="serp-desc">Ягодный бенто от 1 700 сом. Выберите начинку и дату, предоплата 30%. Доставка по Бишкеку за два дня.</p>
+              <div class="serp-rating">
+                <span class="stars" aria-hidden="true">★★★★★</span>
+                <span>4,9 · 24 отзыва</span>
+                <span class="serp-chip">от 1 700 сом</span>
+                <span class="serp-chip">В наличии</span>
+              </div>
+              <div class="serp-sitelinks"><span>Меню</span><span>Доставка</span><span>Отзывы</span></div>
+            </div>
+            <footer class="serp-notes">
+              <span><i data-lucide="check" aria-hidden="true"></i> Title и description под запрос</span>
+              <span><i data-lucide="check" aria-hidden="true"></i> Рейтинг и цена из Schema.org</span>
+              <span><i data-lucide="check" aria-hidden="true"></i> Быстрые ссылки на разделы</span>
+            </footer>
+          </article>
+
+          <article class="serp-panel">
+            <header class="serp-bar">
+              <span class="serp-brand"><i data-lucide="search" aria-hidden="true"></i> Яндекс</span>
+              <span class="serp-query">маникюр на дому бишкек</span>
+            </header>
+            <div class="serp-result">
+              <div class="serp-source">
+                <span class="serp-favicon" aria-hidden="true">CF</span>
+                <div>
+                  <strong>FORMA — студия маникюра в Бишкеке</strong>
+                  <small>code-flow.kg › forma · Бишкек</small>
+                </div>
+                <span class="serp-ad">Сайт</span>
+              </div>
+              <p class="serp-title">Маникюр с гель-лаком от 1 800 сом — запись онлайн</p>
+              <p class="serp-desc">Мастер, филиал и время на выбор. Предоплата 500 сом закрепляет бронь. Два филиала в Бишкеке, работаем ежедневно.</p>
+              <div class="serp-rating">
+                <span class="stars" aria-hidden="true">★★★★★</span>
+                <span>4,8 · 36 отзывов</span>
+                <span class="serp-chip">Цены</span>
+                <span class="serp-chip">Запись онлайн</span>
+              </div>
+              <div class="serp-sitelinks"><span>Прайс</span><span>Мастера</span><span>Филиалы</span></div>
+            </div>
+            <footer class="serp-notes">
+              <span><i data-lucide="check" aria-hidden="true"></i> Регион и локальные запросы</span>
+              <span><i data-lucide="check" aria-hidden="true"></i> Микроразметка отзывов и цен</span>
+              <span><i data-lucide="check" aria-hidden="true"></i> Индексация в Яндекс Вебмастере</span>
+            </footer>
+          </article>
+        </div>
+
+        <div class="schema-layout">
+          <div class="schema-code">
+            <div class="schema-code-head">
+              <span><i data-lucide="braces" aria-hidden="true"></i> Schema.org · JSON-LD</span>
+              <span>Product + Offer</span>
+            </div>
+            <pre><code>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Бенто-торт на заказ",
+  "description": "Домашний бенто-торт с ягодной начинкой",
+  "offers": {
+    "@type": "Offer",
+    "price": "1700",
+    "priceCurrency": "KGS",
+    "availability": "https://schema.org/InStock"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.9",
+    "reviewCount": "24"
+  }
+}</code></pre>
+          </div>
+
+          <div class="rich-card">
+            <p class="eyebrow"><span></span> Что видит поисковик</p>
+            <h3>Расширенный сниппет</h3>
+            <div class="rich-preview">
+              <span class="rich-thumb" aria-hidden="true">CF</span>
+              <div class="rich-info">
+                <strong>Бенто-торт на заказ</strong>
+                <small>Сахар дома · Бишкек</small>
+                <b>от 1 700 сом · ★ 4,9 (24)</b>
+              </div>
+            </div>
+            <ul class="feature-list rich-list">
+              <li><i data-lucide="check" aria-hidden="true"></i><span>Цена и валюта KGS — суммы в сомах</span></li>
+              <li><i data-lucide="check" aria-hidden="true"></i><span>Рейтинг и количество отзывов</span></li>
+              <li><i data-lucide="check" aria-hidden="true"></i><span>Наличие товара или услуги</span></li>
+              <li><i data-lucide="check" aria-hidden="true"></i><span>Organization и LocalBusiness: адрес, регион, контакты</span></li>
+              <li><i data-lucide="check" aria-hidden="true"></i><span>FAQPage: вопросы и ответы прямо в выдаче</span></li>
+              <li><i data-lucide="check" aria-hidden="true"></i><span>BreadcrumbList: понятный путь по разделам сайта</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="seo-grid">
+          <article class="detail-panel">
+            <span class="panel-icon"><i data-lucide="route" aria-hidden="true"></i></span>
+            <h3>Семантика и структура</h3>
+            <p>Собираем ядро запросов по нише и городу. Под каждую услугу или товар — отдельная страница с понятным URL и заголовками.</p>
+          </article>
+          <article class="detail-panel">
+            <span class="panel-icon"><i data-lucide="file-text" aria-hidden="true"></i></span>
+            <h3>Метатеги и Open Graph</h3>
+            <p>Title, description и превью для мессенджеров и соцсетей. Заголовок содержит ключевой запрос, описание — цену и следующий шаг.</p>
+          </article>
+          <article class="detail-panel">
+            <span class="panel-icon"><i data-lucide="braces" aria-hidden="true"></i></span>
+            <h3>Schema.org / JSON-LD</h3>
+            <p>Разметка товаров, услуг, организации, отзывов и вопросов. Google и Яндекс корректно читают цены, наличие и рейтинг.</p>
+          </article>
+          <article class="detail-panel">
+            <span class="panel-icon"><i data-lucide="globe" aria-hidden="true"></i></span>
+            <h3>sitemap.xml и robots.txt</h3>
+            <p>Карта сайта и правила обхода помогают поисковикам быстро находить новые страницы и не тратить ресурс на служебные.</p>
+          </article>
+          <article class="detail-panel">
+            <span class="panel-icon"><i data-lucide="smartphone" aria-hidden="true"></i></span>
+            <h3>Скорость и мобильная версия</h3>
+            <p>Оптимизируем изображения и шрифты, следим за Core Web Vitals. Сначала проектируем мобильный экран, затем планшет и десктоп.</p>
+          </article>
+          <article class="detail-panel">
+            <span class="panel-icon"><i data-lucide="search" aria-hidden="true"></i></span>
+            <h3>Search Console и Вебмастер</h3>
+            <p>Подключаем сайт к Google Search Console и Яндексу, проверяем индексацию, sitemap и ошибки, отслеживаем позиции по запросам.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog-contact">
+      <div class="shell catalog-contact-inner">
+        <div>
+          <h2>Подключим оплату и настроим поиск</h2>
+          <p>Покажем сценарий оплаты для вашего продукта и составим план технического SEO. Запуск от 3–5 рабочих дней.</p>
+        </div>
+        <a class="button button-gold" href="https://wa.me/79259268297" target="_blank" rel="noopener">Обсудить проект <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contacts">
+    <div class="shell">
+      <div class="footer-main">
+        <div>
+          <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">&lt;/&gt;</span><span>CODE <span class="brand-amp">&amp;</span> FLOW</span></a>
+          <p>Веб-студия для бизнеса Кыргызстана и СНГ</p>
+        </div>
+        <address class="footer-contacts">
+          <a href="https://whatsapp.com" target="_blank" rel="noopener"><i data-lucide="message-circle" aria-hidden="true"></i><span><small>WhatsApp</small>+7 925 926-82-97</span></a>
+          <a href="https://t.me" target="_blank" rel="noopener"><i data-lucide="send" aria-hidden="true"></i><span><small>Telegram</small>@thewomanx</span></a>
+          <a href="https://instagram.com" target="_blank" rel="noopener"><i data-lucide="instagram" aria-hidden="true"></i><span><small>Instagram</small>@the.womanx</span></a>
+        </address>
+      </div>
+      <p class="footer-bottom">© CODE &amp; FLOW</p>
+    </div>
+  </footer>
+  <script src="admin.js"></script>
+</body>
+</html>

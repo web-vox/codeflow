@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090A0D">
+  <title>Кейсы и Городская платформа — CODE &amp; FLOW</title>
+  <meta name="application-name" content="CODE &amp; FLOW">
+  <meta name="description" content="Шесть бизнес-разборов «Было / Стало / Цифры» и интерактивный каталог городской онлайн-платформы домашних мастеров и мам в декрете с фильтрами и заказом.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_KG">
+  <meta property="og:site_name" content="CODE &amp; FLOW">
+  <meta property="og:title" content="Кейсы и Городская платформа — CODE &amp; FLOW">
+  <meta property="og:description" content="Реальные сценарии запуска: выпечка, бьюти на дому, рукоделие, репетиторы и не только. Посмотрите каталог платформы и оформите заказ.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111318'/%3E%3Cpath d='m23 23-10 9 10 9m18-18 10 9-10 9m-5-23-8 28' fill='none' stroke='%23D4AF37' stroke-linecap='round' stroke-linejoin='round' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
+    ul, ol { padding: 0; list-style: none; }
+    img { display: block; max-width: 100%; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    h2 em { color: var(--gold); font-style: normal; }
+
+    .crumbs { display: flex; align-items: center; gap: 8px; }
+    .crumbs a { text-decoration: none; }
+    .crumbs a:hover { color: var(--gold-soft); }
+
+    .case-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(15px, 2vw, 23px); }
+    .case-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); transition: border-color 180ms ease; }
+    .case-card:hover, .case-card:focus-within { border-color: var(--gold-line); }
+    .case-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 22px 22px 18px; border-bottom: 1px solid var(--line); background: linear-gradient(135deg, rgba(212, 175, 55, 0.07), transparent 58%); }
+    .case-niche { color: var(--gold-soft); font: 500 10px/1.5 var(--mono); letter-spacing: 0.055em; text-transform: uppercase; }
+    .case-head h3 { margin-top: 5px; font-size: clamp(21px, 2vw, 27px); font-weight: 800; line-height: 1.2; letter-spacing: -0.04em; }
+    .case-head .demo-link { flex: none; min-height: 30px; white-space: nowrap; }
+    .case-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .case-col { padding: 18px 22px 20px; }
+    .case-before { background: rgba(255, 255, 255, 0.015); }
+    .case-after { border-left: 1px solid var(--line); background: rgba(212, 175, 55, 0.035); }
+    .case-label { display: inline-block; margin-bottom: 8px; font: 500 10px/1.5 var(--mono); letter-spacing: 0.07em; text-transform: uppercase; }
+    .case-before .case-label { color: #9da0a9; }
+    .case-after .case-label { color: var(--gold-soft); }
+    .case-numbers .case-label { color: var(--gold); }
+    .case-col p { color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .case-after p { color: #d8d4c7; }
+    .case-numbers { padding: 18px 22px 22px; border-top: 1px solid var(--line); background: rgba(212, 175, 55, 0.045); }
+    .case-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 4px; }
+    .case-metrics strong { display: block; color: var(--gold-soft); font: 600 19px/1.2 var(--mono); letter-spacing: -0.02em; }
+    .case-metrics span { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; line-height: 1.45; }
+
+    .platform-section { border-block: 1px solid var(--line); background: #0d0e12; }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .platform-layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr); gap: clamp(16px, 2vw, 24px); align-items: start; }
+    .platform-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .master-card { display: flex; flex-direction: column; min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); transition: border-color 160ms ease, background-color 160ms ease; }
+    .master-card[hidden] { display: none; }
+    .master-card:hover { border-color: var(--gold-line); }
+    .master-card.is-selected { border-color: var(--gold-line); background: #1a1813; }
+    .master-top { display: flex; align-items: center; gap: 12px; }
+    .master-avatar { display: grid; width: 46px; height: 46px; flex: none; place-items: center; border: 1px solid var(--gold-line); border-radius: 10px; background: var(--gold-wash); color: var(--gold-soft); font: 600 13px/1 var(--mono); }
+    .master-cat { color: var(--gold-soft); font: 500 10px/1.5 var(--mono); letter-spacing: 0.055em; text-transform: uppercase; }
+    .master-top h3 { margin-top: 2px; font-size: 17px; font-weight: 800; line-height: 1.25; }
+    .master-meta { margin-top: 3px; color: var(--muted); font-size: 11px; }
+    .master-desc { margin-top: 13px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .master-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 16px; }
+    .master-tags li { padding: 3px 7px; border: 1px solid var(--line); border-radius: 5px; background: var(--panel-raised); color: #c3c2bd; font: 500 10px/1.4 var(--mono); }
+    .master-bottom { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: auto; padding-top: 13px; border-top: 1px solid var(--line); }
+    .master-price { color: var(--text); font: 500 11px/1.5 var(--mono); white-space: nowrap; }
+    .master-order { min-height: 38px; padding: 0 14px; font-size: 12px; }
+
+    .platform-order { position: sticky; top: 92px; scroll-margin-top: 92px; padding: 24px; border: 1px solid var(--gold-line); border-radius: var(--radius); background: #101115; box-shadow: 0 20px 55px rgba(0, 0, 0, 0.28); }
+    .platform-order h3 { margin-top: 12px; font-size: 22px; font-weight: 800; line-height: 1.25; letter-spacing: -0.03em; }
+    .order-hint { margin-top: 8px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .order-form { display: grid; gap: 12px; margin-top: 18px; }
+    .field { display: grid; gap: 6px; color: var(--muted); font: 500 10px/1.5 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; }
+    .field input, .field select, .field textarea { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--panel); color: var(--text); font: 500 13px/1.4 "Manrope", sans-serif; letter-spacing: 0; text-transform: none; }
+    .field textarea { min-height: 78px; resize: vertical; }
+    .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+    .order-total { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .order-total strong { color: var(--gold-soft); font: 600 13px/1.4 var(--mono); white-space: nowrap; }
+    .order-submit { width: 100%; }
+    .order-status { padding: 11px 12px; border: 1px solid var(--gold-line); border-radius: 8px; background: var(--gold-wash); color: var(--gold-soft); font-size: 12px; line-height: 1.55; }
+    .order-status:empty { display: none; }
+
+    @media (max-width: 1050px) {
+      .platform-layout { grid-template-columns: 1fr; }
+      .platform-order { position: static; }
+    }
+    @media (max-width: 900px) {
+      .case-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .platform-grid { grid-template-columns: 1fr; }
+      .case-body { grid-template-columns: 1fr; }
+      .case-after { border-top: 1px solid var(--line); border-left: 0; }
+      .case-metrics { grid-template-columns: 1fr; gap: 0; }
+      .case-metrics li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-block: 7px; border-bottom: 1px solid var(--line); }
+      .case-metrics li:last-child { border-bottom: 0; }
+      .case-metrics strong { font-size: 16px; }
+      .case-metrics span { margin-top: 0; text-align: right; }
+      .platform-order { padding: 20px; }
+    }
+  </style>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" data-lucide-script async></script>
+  <script src="data.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <header class="site-header" data-site-header>
+    <div class="shell header-inner">
+      <a class="brand" href="index.html" aria-label="CODE &amp; FLOW — главная">
+        <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+        <span>CODE <span class="brand-amp">&amp;</span> FLOW</span>
+      </a>
+      <button class="menu-toggle button button-outline" type="button" aria-expanded="false" aria-controls="primary-nav" data-menu-toggle hidden>
+        <i data-lucide="menu" aria-hidden="true"></i> Меню
+      </button>
+      <nav class="site-nav" aria-label="Основная навигация" id="primary-nav">
+        <a href="index.html">Главная</a>
+        <a href="solutions.html">Решения</a>
+        <a href="cases.html" aria-current="page">Кейсы</a>
+        <a href="services.html">Услуги</a>
+        <a href="seo-payments.html">SEO и оплата</a>
+        <a href="company.html">Компания</a>
+      </nav>
+      <a class="button button-outline header-cta" href="https://wa.me/79259268297">
+        Обсудить проект <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="catalog-hero">
+      <div class="shell">
+        <nav class="breadcrumbs crumbs" aria-label="Путь к странице">
+          <a href="index.html">Главная</a>
+          <i data-lucide="chevron-right" aria-hidden="true"></i>
+          <span aria-current="page">Кейсы</span>
+        </nav>
+        <p class="eyebrow"><span></span> Кейсы студии</p>
+        <h1>Кейсы и <em>Городская платформа</em></h1>
+        <p class="catalog-lede">Шесть глубоких бизнес-разборов по схеме «Было / Стало / Цифры» и рабочий прототип городской онлайн-платформы домашних мастеров и мам в декрете.</p>
+      </div>
+    </section>
+
+    <section class="section-block" id="cases" aria-labelledby="cases-title">
+      <div class="shell">
+        <div class="section-head">
+          <p class="eyebrow"><span></span> Глубокие бизнес-разборы</p>
+          <h2 id="cases-title">Было / Стало / <em>Цифры</em></h2>
+          <p>Что мешало продажам до запуска, что именно изменили и какой результат это дало. Показатели — ориентиры пилотных запусков: в каждом проекте фиксируем метрики до старта.</p>
+        </div>
+
+        <div class="case-grid">
+          <article class="case-card">
+            <header class="case-head">
+              <div>
+                <p class="case-niche">Бьюти-студия и маникюр</p>
+                <h3>FORMA</h3>
+              </div>
+              <a class="demo-link" href="demo-beauty.html" aria-label="Открыть макет FORMA">Макет <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+            </header>
+            <div class="case-body">
+              <div class="case-col case-before">
+                <span class="case-label">Было</span>
+                <p>Запись через Direct и звонки. Администратор вручную согласует мастера, время и предоплату, а отмены в последний момент оставляют окна в расписании.</p>
+              </div>
+              <div class="case-col case-after">
+                <span class="case-label">Стало</span>
+                <p>Сайт с прайсом, выбором мастера, филиала и времени. Предоплата онлайн закрепляет бронь, клиент сразу получает подтверждение.</p>
+              </div>
+            </div>
+            <div class="case-numbers">
+              <span class="case-label">Цифры</span>
+              <ul class="case-metrics">
+                <li><strong>−38%</strong><span>отмен после введения предоплаты</span></li>
+                <li><strong>24/7</strong><span>приём записей без администратора</span></li>
+                <li><strong>+27%</strong><span>загрузки мастеров в счастливые часы</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <header class="case-head">
+              <div>
+                <p class="case-niche">Домашняя выпечка и услуги</p>
+                <h3>Сахар дома</h3>
+              </div>
+              <a class="demo-link" href="demo-home.html" aria-label="Открыть макет Сахар дома">Макет <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+            </header>
+            <div class="case-body">
+              <div class="case-col case-before">
+                <span class="case-label">Было</span>
+                <p>Заказы терялись в переписке: начинку, дату и предоплату согласовывали в десятке сообщений, а клиент не видел состав и сроки.</p>
+              </div>
+              <div class="case-col case-after">
+                <span class="case-label">Стало</span>
+                <p>Витрина десертов и мастер-классов, выбор начинки и даты, автоматический расчёт предоплаты 30% и готовое сообщение в WhatsApp.</p>
+              </div>
+            </div>
+            <div class="case-numbers">
+              <span class="case-label">Цифры</span>
+              <ul class="case-metrics">
+                <li><strong>30%</strong><span>предоплата фиксируется до начала работы</span></li>
+                <li><strong>−2 ч</strong><span>в день на согласование заказов</span></li>
+                <li><strong>+34%</strong><span>повторных заказов</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <header class="case-head">
+              <div>
+                <p class="case-niche">Медицина и стоматология</p>
+                <h3>Белая линия</h3>
+              </div>
+              <a class="demo-link" href="demo-dental.html" aria-label="Открыть макет Белая линия">Макет <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+            </header>
+            <div class="case-body">
+              <div class="case-col case-before">
+                <span class="case-label">Было</span>
+                <p>Пациент не видел стоимость и не знал, к какому врачу записаться. Администратор пересказывал прайс и расписание по телефону.</p>
+              </div>
+              <div class="case-col case-after">
+                <span class="case-label">Стало</span>
+                <p>Страницы процедур с ценами, профили врачей и запись на приём с выбором даты и времени. Первичная консультация понятна с первого экрана.</p>
+              </div>
+            </div>
+            <div class="case-numbers">
+              <span class="case-label">Цифры</span>
+              <ul class="case-metrics">
+                <li><strong>−45%</strong><span>звонков с уточнением цен</span></li>
+                <li><strong>3</strong><span>специалиста с онлайн-расписанием</span></li>
+                <li><strong>800 сом</strong><span>прозрачная стартовая цена консультации</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <header class="case-head">
+              <div>
+                <p class="case-niche">Магазин, шоурум и доставка</p>
+                <h3>Полка</h3>
+              </div>
+              <a class="demo-link" href="demo-shop.html" aria-label="Открыть макет Полка">Макет <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+            </header>
+            <div class="case-body">
+              <div class="case-col case-before">
+                <span class="case-label">Было</span>
+                <p>Наличие размеров и условия доставки уточняли вручную. Покупатель прерывал оформление на этапе переписки и уходил к конкурентам.</p>
+              </div>
+              <div class="case-col case-after">
+                <span class="case-label">Стало</span>
+                <p>Каталог с вариантами товара, корзина, выбор способа получения и онлайн-оплата с экраном подтверждения заказа.</p>
+              </div>
+            </div>
+            <div class="case-numbers">
+              <span class="case-label">Цифры</span>
+              <ul class="case-metrics">
+                <li><strong>−60%</strong><span>уточнений по наличию и размерам</span></li>
+                <li><strong>4</strong><span>способа онлайн-оплаты на выбор</span></li>
+                <li><strong>1 экран</strong><span>от корзины до подтверждения оплаты</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <header class="case-head">
+              <div>
+                <p class="case-niche">Образование и консультации</p>
+                <h3>Школа практики</h3>
+              </div>
+              <a class="demo-link" href="demo-courses.html" aria-label="Открыть макет Школа практики">Макет <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+            </header>
+            <div class="case-body">
+              <div class="case-col case-before">
+                <span class="case-label">Было</span>
+                <p>Программы и даты старта были разбросаны по постам, а координатор вручную сверял заявки и переводы за обучение.</p>
+              </div>
+              <div class="case-col case-after">
+                <span class="case-label">Стало</span>
+                <p>Страницы программ с тарифами, расписание потоков и запись, в которой сразу видно ближайшее занятие.</p>
+              </div>
+            </div>
+            <div class="case-numbers">
+              <span class="case-label">Цифры</span>
+              <ul class="case-metrics">
+                <li><strong>3</strong><span>программы в одном расписании</span></li>
+                <li><strong>−70%</strong><span>ручной проверки заявок</span></li>
+                <li><strong>от 2 200 сом</strong><span>понятная стоимость каждого формата</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <header class="case-head">
+              <div>
+                <p class="case-niche">Туризм, автопрокат и СТО</p>
+                <h3>Выше гор</h3>
+              </div>
+              <a class="demo-link" href="demo-travel.html" aria-label="Открыть макет Выше гор">Макет <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+            </header>
+            <div class="case-body">
+              <div class="case-col case-before">
+                <span class="case-label">Было</span>
+                <p>Маршруты, автопарк и отзывы жили в разных каналах. Наличие мест и стоимость аренды уточняли у менеджера в переписке.</p>
+              </div>
+              <div class="case-col case-after">
+                <span class="case-label">Стало</span>
+                <p>Витрина маршрутов, автомобилей и услуг СТО с фильтрами, расчёт аренды по датам и бронирование с выбором участников.</p>
+              </div>
+            </div>
+            <div class="case-numbers">
+              <span class="case-label">Цифры</span>
+              <ul class="case-metrics">
+                <li><strong>4</strong><span>продукта в одной витрине</span></li>
+                <li><strong>−50%</strong><span>уточнений в личных сообщениях</span></li>
+                <li><strong>от 1 600 сом</strong><span>стартовая цена услуг СТО</span></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+        <p class="catalog-note">Хотите такой же разбор для своей ниши? Напишите в WhatsApp — покажем сценарий на примере вашего продукта.</p>
+      </div>
+    </section>
+
+    <section class="section-block platform-section" id="platform" aria-labelledby="platform-title" data-platform>
+      <div class="shell">
+        <div class="section-head">
+          <p class="eyebrow"><span></span> Интерактивный прототип</p>
+          <h2 id="platform-title">Городская онлайн-платформа <em>домашних мастеров и мам в декрете</em></h2>
+          <p>Проверенные мастера рядом с домом: выпечка, бьюти-услуги, рукоделие и занятия с репетитором. Выберите категорию, изучите карточку и нажмите «Заказать» — заявка соберётся в форме справа.</p>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div class="filter-row" role="group" aria-label="Фильтр мастеров по категории" data-platform-filters>
+            <button type="button" class="filter-button" data-platform-filter="all" aria-pressed="true">Все</button>
+            <button type="button" class="filter-button" data-platform-filter="bakery" aria-pressed="false">Выпечка</button>
+            <button type="button" class="filter-button" data-platform-filter="beauty" aria-pressed="false">Бьюти на дому</button>
+            <button type="button" class="filter-button" data-platform-filter="craft" aria-pressed="false">Рукоделие</button>
+            <button type="button" class="filter-button" data-platform-filter="tutor" aria-pressed="false">Репетиторы</button>
+          </div>
+          <p class="catalog-status" role="status" data-platform-status>Показано 8 из 8</p>
+        </div>
+
+        <div class="platform-layout">
+          <div class="platform-grid" data-platform-grid>
+            <article class="master-card" data-category="bakery" data-master-id="bakery-aigul">
+              <div class="master-top">
+                <span class="master-avatar" aria-hidden="true">АК</span>
+                <div>
+                  <p class="master-cat">Выпечка</p>
+                  <h3>Айгуль К.</h3>
+                  <p class="master-meta">Бишкек, Асанбай · стаж 4 года</p>
+                </div>
+              </div>
+              <p class="master-desc">Бенто-торты, капкейки и домашние пироги на заказ. Готовит из дома, принимает заказы за два дня.</p>
+              <ul class="master-tags"><li>Бенто-торты</li><li>Капкейки</li></ul>
+              <div class="master-bottom">
+                <span class="master-price">от 1 200 сом</span>
+                <button class="button button-outline master-order" type="button" data-order-btn>Заказать</button>
+              </div>
+            </article>
+
+            <article class="master-card" data-category="bakery" data-master-id="bakery-nurzat">
+              <div class="master-top">
+                <span class="master-avatar" aria-hidden="true">НС</span>
+                <div>
+                  <p class="master-cat">Выпечка</p>
+                  <h3>Нурзат С.</h3>
+                  <p class="master-meta">Бишкек, Восток-5 · стаж 6 лет</p>
+                </div>
+              </div>
+              <p class="master-desc">Домашний хлеб, самса и сладкая выпечка к завтраку. Заказы на следующий день принимает до 18:00.</p>
+              <ul class="master-tags"><li>Хлеб</li><li>Самса</li></ul>
+              <div class="master-bottom">
+                <span class="master-price">от 450 сом</span>
+                <button class="button button-outline master-order" type="button" data-order-btn>Заказать</button>
+              </div>
+            </article>
+
+            <article class="master-card" data-category="beauty" data-master-id="beauty-alina">
+              <div class="master-top">
+                <span class="master-avatar" aria-hidden="true">АМ</span>
+                <div>
+                  <p class="master-cat">Бьюти на дому</p>
+                  <h3>Алина М.</h3>
+                  <p class="master-meta">Бишкек, Центр · стаж 5 лет</p>
+                </div>
+              </div>
+              <p class="master-desc">Маникюр и покрытие гель-лаком с выездом на дом. Работает в первой половине дня, пока ребёнок в садике.</p>
+              <ul class="master-tags"><li>Маникюр</li><li>Гель-лак</li></ul>
+              <div class="master-bottom">
+                <span class="master-price">от 1 500 сом</span>
+                <button class="button button-outline master-order" type="button" data-order-btn>Заказать</button>
+              </div>
+            </article>
+
+            <article class="master-card" data-category="beauty" data-master-id="beauty-jamila">
+              <div class="master-top">
+                <span class="master-avatar" aria-hidden="true">ЖТ</span>
+                <div>
+                  <p class="master-cat">Бьюти на дому</p>
+                  <h3>Жамиля Т.</h3>
+                  <p class="master-meta">Бишкек, Джал · стаж 3 года</p>
+                </div>
+              </div>
+              <p class="master-desc">Брови, ресницы и дневной макияж с выездом по городу. Стерильные инструменты и работа по записи.</p>
+              <ul class="master-tags"><li>Брови</li><li>Ресницы</li></ul>
+              <div class="master-bottom">
+                <span class="master-price">от 900 сом</span>
+                <button class="button button-outline master-order" type="button" data-order-btn>Заказать</button>
+              </div>
+            </article>
+
+            <article class="master-card" data-category="craft" data-master-id="craft-gulmira">
+              <div class="master-top">
+                <span class="master-avatar" aria-hidden="true">ГО</span>
+                <div>
+                  <p class="master-cat">Рукоделие</p>
+                  <h3>Гульмира О.</h3>
+                  <p class="master-meta">Бишкек, Кок-Жар · стаж 7 лет</p>
+                </div>
+              </div>
+              <p class="master-desc">Вязаные пледы, детские шапочки и деревянный декор. Работает на заказ по эскизу или фото.</p>
+              <ul class="master-tags"><li>Вязание</li><li>Декор</li></ul>
+              <div class="master-bottom">
+                <span class="master-price">от 650 сом</span>
+                <button class="button button-outline master-order" type="button" data-order-btn>Заказать</button>
+              </div>
+            </article>
+
+            <article class="master-card" data-category="craft" data-master-id="craft-asel">
+              <div class="master-top">
+                <span class="master-avatar" aria-hidden="true">АБ</span>
+                <div>
+                  <p class="master-cat">Рукоделие</p>
+                  <h3>Асель Б.</h3>
+                  <p class="master-meta">Бишкек, Тунгуч · стаж 2 года</p>
+                </div>
+              </div>
+              <p class="master-desc">Свечи из соевого воска, натуральное мыло и подарочные наборы ручной работы к празднику.</p>
+              <ul class="master-tags"><li>Свечи</li><li>Подарочные наборы</li></ul>
+              <div class="master-bottom">
+                <span class="master-price">от 550 сом</span>
+                <button class="button button-outline master-order" type="button" data-order-btn>Заказать</button>
+              </div>
+            </article>
+
+            <article class="master-card" data-category="tutor" data-master-id="tutor-aizhan">
+              <div class="master-top">
+                <span class="master-avatar" aria-hidden="true">АР</span>
+                <div>
+                  <p class="master-cat">Репетиторы</p>
+                  <h3>Айжан Р.</h3>
+                  <p class="master-meta">Бишкек, Онлайн и на дому</p>
+                </div>
+              </div>
+              <p class="master-desc">Подготовка к школе: чтение, счёт и письмо для детей 5–8 лет. Занятия проходят дома у ученика или онлайн.</p>
+              <ul class="master-tags"><li>Подготовка к школе</li><li>60 минут</li></ul>
+              <div class="master-bottom">
+                <span class="master-price">от 600 сом / занятие</span>
+                <button class="button button-outline master-order" type="button" data-order-btn>Заказать</button>
+              </div>
+            </article>
+
+            <article class="master-card" data-category="tutor" data-master-id="tutor-daniyar">
+              <div class="master-top">
+                <span class="master-avatar" aria-hidden="true">ДЭ</span>
+                <div>
+                  <p class="master-cat">Репетиторы</p>
+                  <h3>Данияр Э.</h3>
+                  <p class="master-meta">Бишкек, онлайн · стаж 4 года</p>
+                </div>
+              </div>
+              <p class="master-desc">Математика для 5–9 классов: разбор домашних заданий, пробелов и подготовка к контрольным. Онлайн, 60 минут.</p>
+              <ul class="master-tags"><li>Математика</li><li>Онлайн</li></ul>
+              <div class="master-bottom">
+                <span class="master-price">от 700 сом / занятие</span>
+                <button class="button button-outline master-order" type="button" data-order-btn>Заказать</button>
+              </div>
+            </article>
+          </div>
+
+          <aside class="platform-order" id="order-panel" aria-labelledby="order-title">
+            <form class="order-form" data-order-form novalidate>
+              <p class="eyebrow"><span></span> Оформление заказа</p>
+              <h3 id="order-title">Заказ на платформе</h3>
+              <p class="order-hint">Нажмите «Заказать» на карточке мастера или выберите его в списке, укажите дату — и заявка готова.</p>
+              <label class="field">Мастер и услуга
+                <select name="master" required data-order-master>
+                  <option value="bakery-aigul" data-price="1200">Айгуль К. — выпечка, от 1 200 сом</option>
+                  <option value="bakery-nurzat" data-price="450">Нурзат С. — выпечка, от 450 сом</option>
+                  <option value="beauty-alina" data-price="1500">Алина М. — бьюти на дому, от 1 500 сом</option>
+                  <option value="beauty-jamila" data-price="900">Жамиля Т. — бьюти на дому, от 900 сом</option>
+                  <option value="craft-gulmira" data-price="650">Гульмира О. — рукоделие, от 650 сом</option>
+                  <option value="craft-asel" data-price="550">Асель Б. — рукоделие, от 550 сом</option>
+                  <option value="tutor-aizhan" data-price="600">Айжан Р. — репетитор, от 600 сом</option>
+                  <option value="tutor-daniyar" data-price="700">Данияр Э. — репетитор, от 700 сом</option>
+                </select>
+              </label>
+              <label class="field">Дата
+                <input type="date" name="date" required data-order-date>
+              </label>
+              <label class="field">Комментарий
+                <textarea name="comment" rows="3" placeholder="Адрес, пожелания, формат занятия"></textarea>
+              </label>
+              <label class="field">Онлайн-оплата
+                <select name="payment">
+                  <option>MBank</option>
+                  <option>О!Деньги</option>
+                  <option>Элкарт</option>
+                  <option>единый Finik QR</option>
+                </select>
+              </label>
+              <p class="order-total"><span>К оплате после подтверждения</span><strong data-order-total>от 1 200 сом</strong></p>
+              <button class="button button-gold order-submit" type="submit">Оформить заказ <i data-lucide="arrow-right" aria-hidden="true"></i></button>
+              <p class="order-status" role="status" data-order-status></p>
+            </form>
+          </aside>
+        </div>
+
+        <p class="catalog-note">Прототип показывает сценарий платформы: категории, карточки мастеров, заказ и выбор способа оплаты. Подключим онлайн-оплату: MBank, О!Деньги, Элкарт и единый Finik QR — статус заказа обновляется автоматически, без ручной сверки чеков.</p>
+      </div>
+    </section>
+
+    <section class="catalog-contact">
+      <div class="shell catalog-contact-inner">
+        <div>
+          <h2>Запустим платформу или сайт для вашей ниши</h2>
+          <p>Опишите продукт и мастеров. Соберём каталог с фильтрами, заказом и онлайн-оплатой от 3–5 рабочих дней.</p>
+        </div>
+        <a class="button button-gold" href="https://wa.me/79259268297" target="_blank" rel="noopener">Написать в WhatsApp <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contacts">
+    <div class="shell">
+      <div class="footer-main">
+        <div>
+          <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">&lt;/&gt;</span><span>CODE <span class="brand-amp">&amp;</span> FLOW</span></a>
+          <p>Веб-студия для бизнеса Кыргызстана и СНГ</p>
+        </div>
+        <address class="footer-contacts">
+          <a href="https://whatsapp.com" target="_blank" rel="noopener"><i data-lucide="message-circle" aria-hidden="true"></i><span><small>WhatsApp</small>+7 925 926-82-97</span></a>
+          <a href="https://t.me" target="_blank" rel="noopener"><i data-lucide="send" aria-hidden="true"></i><span><small>Telegram</small>@thewomanx</span></a>
+          <a href="https://instagram.com" target="_blank" rel="noopener"><i data-lucide="instagram" aria-hidden="true"></i><span><small>Instagram</small>@the.womanx</span></a>
+        </address>
+      </div>
+      <p class="footer-bottom">© CODE &amp; FLOW</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var root = document.querySelector("[data-platform]");
+      if (!root) return;
+
+      var grid = root.querySelector("[data-platform-grid]");
+      var cards = Array.prototype.slice.call(grid.querySelectorAll(".master-card"));
+      var filterButtons = Array.prototype.slice.call(root.querySelectorAll("[data-platform-filter]"));
+      var status = root.querySelector("[data-platform-status]");
+      var form = root.querySelector("[data-order-form]");
+      var masterSelect = form.querySelector("[data-order-master]");
+      var dateInput = form.querySelector("[data-order-date]");
+      var total = form.querySelector("[data-order-total]");
+      var orderStatus = form.querySelector("[data-order-status]");
+      var hint = form.querySelector(".order-hint");
+      var orderPanel = root.querySelector("#order-panel");
+      var numberFormat = new Intl.NumberFormat("ru-KG");
+      var dateFormat = new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+
+      function isoDate(offset) {
+        var date = new Date();
+        date.setDate(date.getDate() + offset);
+        var month = String(date.getMonth() + 1).padStart(2, "0");
+        var day = String(date.getDate()).padStart(2, "0");
+        return date.getFullYear() + "-" + month + "-" + day;
+      }
+      dateInput.min = isoDate(0);
+
+      function currentCard(id) {
+        return cards.find(function (card) { return card.dataset.masterId === id; });
+      }
+
+      function applySelection(id) {
+        var card = currentCard(id);
+        cards.forEach(function (item) {
+          item.classList.toggle("is-selected", item === card);
+        });
+        var option = masterSelect.options[masterSelect.selectedIndex];
+        if (option && option.dataset.price) {
+          total.textContent = "от " + numberFormat.format(Number(option.dataset.price)) + " сом";
+        }
+      }
+
+      function selectCategory(category) {
+        var shown = 0;
+        cards.forEach(function (card) {
+          card.hidden = category !== "all" && card.dataset.category !== category;
+          if (!card.hidden) shown += 1;
+        });
+        filterButtons.forEach(function (button) {
+          button.setAttribute("aria-pressed", String(button.dataset.platformFilter === category));
+        });
+        status.textContent = "Показано " + shown + " из " + cards.length;
+      }
+
+      filterButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          selectCategory(button.dataset.platformFilter);
+        });
+      });
+
+      grid.addEventListener("click", function (event) {
+        var button = event.target.closest("[data-order-btn]");
+        if (!button) return;
+        var card = button.closest(".master-card");
+        masterSelect.value = card.dataset.masterId;
+        applySelection(card.dataset.masterId);
+        orderStatus.textContent = "Выбран мастер: " + card.querySelector("h3").textContent + ". Укажите дату и оформите заказ.";
+        if (window.matchMedia("(max-width: 1050px)").matches) {
+          var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          orderPanel.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+        }
+      });
+
+      masterSelect.addEventListener("change", function () {
+        applySelection(masterSelect.value);
+        orderStatus.textContent = "";
+      });
+
+      form.addEventListener("input", function (event) {
+        if (event.target !== masterSelect) orderStatus.textContent = "";
+      });
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+        var masterName = masterSelect.options[masterSelect.selectedIndex].textContent.split(" — ")[0];
+        var payment = form.elements.payment.value;
+        var dateText = dateFormat.format(new Date(dateInput.value + "T00:00:00Z")).replace(/\s*г\.$/, "");
+        var orderNumber = "CF-" + Math.floor(1000 + Math.random() * 9000);
+        orderStatus.textContent = "Заказ №" + orderNumber + " принят: " + masterName + ", " + dateText + ". Способ оплаты — " + payment + ". Мастер свяжется для подтверждения.";
+        hint.hidden = true;
+      });
+
+      selectCategory("all");
+      applySelection(masterSelect.value);
+    })();
+  </script>
+  <script src="admin.js"></script>
+</body>
+</html>

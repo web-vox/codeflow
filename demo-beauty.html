@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FORMA — студия маникюра в Бишкеке</title>
+  <meta name="description" content="Маникюр и педикюр от 1 200 сом. Сравните цены мастеров, выберите филиал и запишитесь с предоплатой.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_KG">
+  <meta property="og:title" content="FORMA — студия маникюра в Бишкеке">
+  <meta property="og:description" content="Маникюр и педикюр от 1 200 сом. Сравните цены мастеров, выберите филиал и запишитесь с предоплатой.">
+  <meta property="og:image" content="assets/demos/beauty-card.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FORMA — студия маникюра в Бишкеке">
+  <meta name="twitter:description" content="Маникюр и педикюр от 1 200 сом. Сравните цены мастеров, выберите филиал и запишитесь с предоплатой.">
+  <meta name="twitter:image" content="assets/demos/beauty-card.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.compiled.css">
+  <link rel="stylesheet" href="demos.css">
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" data-lucide-script async></script>
+  <script src="data.js" defer></script>
+  <script src="demos.js" defer></script>
+</head>
+<body class="demo-page theme-beauty" id="top">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <aside data-demo-preview></aside>
+  <header class="d-header">
+    <div class="d-wrap d-header-inner">
+      <a class="d-brand" href="#top">FORMA<span>.</span></a>
+      <nav class="d-nav" aria-label="Разделы макета">
+        <a href="#price">Прайс</a>
+        <a href="#branches">Филиалы</a>
+      </nav>
+      <a class="d-button d-button-quiet" href="#booking">Записаться <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+    </div>
+  </header>
+  <main id="main">
+
+    <section class="d-wrap beauty-hero">
+      <div class="beauty-copy">
+        <p class="d-kicker">Нейл-студия · Бишкек</p>
+        <h1>Маникюр, который <em>вам идёт.</em></h1>
+        <p class="d-intro">От чистого нюда до выразительного дизайна. Выберите мастера, филиал и время в одной форме.</p>
+        <div class="d-actions"><a class="d-button" href="#booking">Записаться <i data-lucide="arrow-up-right" aria-hidden="true"></i></a> <a class="d-button d-button-quiet" href="#price">Смотреть прайс <i data-lucide="arrow-down" aria-hidden="true"></i></a></div>
+      </div>
+      <figure class="beauty-photo">
+        <img src="assets/demos/beauty.webp" alt="Аккуратный маникюр с тёмным покрытием" fetchpriority="high">
+        <figcaption class="beauty-promo"><strong>−15%</strong><span>Счастливые часы</span><small>Пн–Чт, с 11:00 до 15:00</small></figcaption>
+      </figure>
+    </section>
+    <section class="d-rule-section" id="price">
+      <div class="d-wrap d-split">
+        <div>
+          <div class="d-section-heading"><p class="d-kicker">Прайс</p><h2>Меню услуг</h2></div>
+          <div class="d-toggle" role="group" aria-label="Уровень мастера" data-tiers>
+            <button type="button" data-tier="master" aria-pressed="true">Мастер</button>
+            <button type="button" data-tier="top" aria-pressed="false">Топ-мастер</button>
+          </div>
+          <table class="d-table">
+            <thead><tr><th scope="col">Услуга</th><th scope="col">Время</th><th scope="col">Цена</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Маникюр без покрытия</th><td>45 мин</td><td data-master="1200" data-top="1500">1 200 сом</td></tr>
+                <tr><th scope="row">Маникюр с гель-лаком</th><td>90 мин</td><td data-master="1800" data-top="2200">1 800 сом</td></tr>
+                <tr><th scope="row">Укрепление и покрытие</th><td>105 мин</td><td data-master="2300" data-top="2750">2 300 сом</td></tr>
+                <tr><th scope="row">Педикюр с покрытием</th><td>110 мин</td><td data-master="2700" data-top="3200">2 700 сом</td></tr>
+            </tbody>
+          </table>
+          <p class="d-muted d-note">В счастливые часы скидка действует на услуги по записи. Прайс указан до скидки.</p>
+        </div>
+        <div id="booking">
+          
+      <form class="d-panel d-form" data-confirm="Демо-запись на маникюр оформлена." >
+        <div><h3>Выберите время</h3><p class="d-muted">Предоплата для брони в макете — 500 сом.</p></div>
+        <label class="d-field">Услуга<select name="item" data-choice><option>Маникюр без покрытия</option><option>Маникюр с гель-лаком</option><option>Укрепление и покрытие</option><option>Педикюр с покрытием</option></select></label>
+        <div class="d-fields"><label class="d-field">Уровень<select name="level" data-level><option>Мастер</option><option>Топ-мастер</option></select></label><label class="d-field">Филиал<select name="branch" ><option>Центр</option><option>Южный</option></select></label></div>
+        <div class="d-fields"><label class="d-field">Дата<input type="date" name="date" data-lead="0" required></label><label class="d-field">Время<select name="time"><option>10:00</option><option>11:30</option><option>13:00</option><option>15:30</option><option>17:00</option><option>18:30</option></select></label></div>
+        <label class="d-field">Способ предоплаты<select name="payment" ><option>MBank</option><option>О!Деньги</option><option>Элкарт</option><option>единый Finik QR</option></select></label>
+        <button class="d-button d-button-quiet" type="button" data-payment="500">Предоплата · 500 сом <i data-lucide="qr-code" aria-hidden="true"></i></button>
+        <button class="d-button" type="submit">Подтвердить запись <i data-lucide="arrow-right" aria-hidden="true"></i></button>
+        <p class="d-status" data-status role="status"></p>
+      </form>
+        </div>
+      </div>
+    </section>
+    <section class="d-wrap d-section" id="branches">
+      <div class="d-section-heading"><p class="d-kicker">Адреса</p><h2>Два филиала в Бишкеке</h2></div>
+      <div class="branch-grid" data-branches>
+        <div class="branch-list">
+          <button type="button" class="branch-option" data-branch="42.8732,74.6104" aria-pressed="true">
+              <i data-lucide="map-pin" aria-hidden="true"></i><span><strong>Центр</strong><small>ул. Киевская, 62 · 10:00–20:00</small></span><i data-lucide="arrow-up-right" aria-hidden="true"></i>
+            </button>
+          <button type="button" class="branch-option" data-branch="42.8301,74.6193" aria-pressed="false">
+              <i data-lucide="map-pin" aria-hidden="true"></i><span><strong>Южный</strong><small>ул. Сухэ-Батора, 12 · 10:00–20:00</small></span><i data-lucide="arrow-up-right" aria-hidden="true"></i>
+            </button>
+          <a class="d-text-link" href="https://www.openstreetmap.org/?mlat=42.8732&amp;mlon=74.6104#map=16/42.8732/74.6104" target="_blank" rel="noopener" data-map-link>Открыть на карте <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+        </div>
+        <iframe class="branch-map" title="Карта филиалов FORMA в Бишкеке" src="https://www.openstreetmap.org/export/embed.html?bbox=74.5934%2C42.8642%2C74.6274%2C42.8822&amp;layer=mapnik&amp;marker=42.8732%2C74.6104" loading="lazy" data-map></iframe>
+      </div>
+    </section>
+  </main>
+  <footer class="d-footer">
+    <div class="d-wrap d-footer-inner">
+      <div><a class="d-brand" href="#top">FORMA<span>.</span></a><p>Маникюр и педикюр · Бишкек</p></div>
+      <div class="d-footer-links"><a href="https://unsplash.com/">Фото с Unsplash</a><a href="solutions.html">Все макеты студии <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+    </div>
+  </footer>
+  <script src="admin.js"></script>
+</body>
+</html>

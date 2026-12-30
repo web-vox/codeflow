@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Школа практики — курсы и консультации</title>
+  <meta name="description" content="Практические курсы по дизайну и личному бренду, консультации, расписание занятий и запись на программу.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_KG">
+  <meta property="og:title" content="Школа практики — курсы и консультации">
+  <meta property="og:description" content="Практические курсы по дизайну и личному бренду, консультации, расписание занятий и запись на программу.">
+  <meta property="og:image" content="assets/demos/courses-card.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Школа практики — курсы и консультации">
+  <meta name="twitter:description" content="Практические курсы по дизайну и личному бренду, консультации, расписание занятий и запись на программу.">
+  <meta name="twitter:image" content="assets/demos/courses-card.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.compiled.css">
+  <link rel="stylesheet" href="demos.css">
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" data-lucide-script async></script>
+  <script src="data.js" defer></script>
+  <script src="demos.js" defer></script>
+</head>
+<body class="demo-page theme-courses" id="top">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <aside data-demo-preview></aside>
+  <header class="d-header">
+    <div class="d-wrap d-header-inner">
+      <a class="d-brand" href="#top">Школа <span>практики</span></a>
+      <nav class="d-nav" aria-label="Разделы макета">
+        <a href="#programs">Программы</a>
+        <a href="#schedule">Расписание</a>
+      </nav>
+      <a class="d-button d-button-quiet" href="#enroll">Записаться <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+    </div>
+  </header>
+  <main id="main">
+
+    <section class="d-wrap courses-hero">
+      <div class="courses-title"><p class="d-kicker">Курсы и консультации · Бишкек и онлайн</p>
+        <h1>Учимся<br>на <em>своих проектах</em></h1>
+      </div>
+      <figure><img src="assets/demos/courses.webp" alt="Участники курса обсуждают проект за общим столом" fetchpriority="high"></figure>
+      <div class="courses-lead"><p>Ведите свой проект с первой встречи. Преподаватель даёт обратную связь и помогает подготовить итоговую работу.</p><a class="d-button" href="#programs">Выбрать программу <i data-lucide="arrow-down" aria-hidden="true"></i></a></div>
+    </section>
+    <section class="d-wrap d-section" id="programs">
+      <div class="d-section-heading"><h2>Программы</h2></div>
+      <div class="course-list">          <article class="course-row">
+            <div><p class="d-kicker">4 недели · вечерняя группа</p><h3>Дизайн первого сайта</h3><p>Прототип, сетка и типографика. На финале — готовая страница в Figma.</p></div>
+            <div class="course-row-action"><strong>9 800 сом</strong><a class="d-text-link" href="#enroll" data-pick="Дизайн первого сайта">Записаться <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+          </article>
+          <article class="course-row">
+            <div><p class="d-kicker">2 недели · онлайн</p><h3>Запуск личного бренда</h3><p>Аудитория, позиционирование и план публикаций на первый месяц.</p></div>
+            <div class="course-row-action"><strong>6 500 сом</strong><a class="d-text-link" href="#enroll" data-pick="Запуск личного бренда">Записаться <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+          </article>
+          <article class="course-row">
+            <div><p class="d-kicker">60 минут · индивидуально</p><h3>Личная консультация</h3><p>Разбор вашей задачи и план следующих шагов после встречи.</p></div>
+            <div class="course-row-action"><strong>2 200 сом</strong><a class="d-text-link" href="#enroll" data-pick="Личная консультация">Записаться <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+          </article>
+      </div>
+    </section>
+    <section class="d-rule-section" id="schedule">
+      <div class="d-wrap d-split">
+        <div><div class="d-section-heading"><p class="d-kicker">Расписание</p><h2>Ближайшие занятия</h2></div>
+          <table class="d-table" data-schedule>
+            <thead><tr><th scope="col">Программа</th><th scope="col">Начало</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Дизайн первого сайта</th><td>Ближайший вторник, 19:00</td></tr>
+            <tr><th scope="row">Запуск личного бренда</th><td>Ближайший четверг, 19:00</td></tr>
+            <tr><th scope="row">Личная консультация</th><td>Ближайшая суббота, 12:00</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="enroll">
+      <form class="d-panel d-form" data-confirm="Демо-запись на программу оформлена." >
+        <div><h3>Запись на программу</h3><p class="d-muted">Время указано по Бишкеку. После выбора видно ближайшее занятие.</p></div>
+        <label class="d-field">Программа<select name="item" data-choice data-course><option>Дизайн первого сайта</option><option>Запуск личного бренда</option><option>Личная консультация</option></select></label>
+        <p class="d-summary" data-course-slot aria-live="polite">Ближайший вторник, 19:00</p>
+        <button class="d-button" type="submit">Записаться <i data-lucide="arrow-right" aria-hidden="true"></i></button>
+        <p class="d-status" data-status role="status"></p>
+      </form></div>
+      </div>
+    </section>
+  </main>
+  <footer class="d-footer">
+    <div class="d-wrap d-footer-inner">
+      <div><a class="d-brand" href="#top">Школа <span>практики</span></a><p>Практические курсы · Бишкек и онлайн</p></div>
+      <div class="d-footer-links"><a href="https://unsplash.com/">Фото с Unsplash</a><a href="solutions.html">Все макеты студии <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+    </div>
+  </footer>
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090A0D">
+  <title>О студии, этапы запуска и FAQ — CODE &amp; FLOW</title>
+  <meta name="application-name" content="CODE &amp; FLOW">
+  <meta name="description" content="CODE &amp; FLOW — веб-студия для бизнеса Кыргызстана и СНГ. Прозрачная работа в сомах, ориентация на мобильный трафик, 5 этапов запуска от 3–5 рабочих дней, FAQ и контакты.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_KG">
+  <meta property="og:site_name" content="CODE &amp; FLOW">
+  <meta property="og:title" content="О студии, этапы запуска и FAQ — CODE &amp; FLOW">
+  <meta property="og:description" content="Кто мы, как работаем и сколько занимает запуск. Пять этапов от 3–5 рабочих дней, восемь ответов в базе знаний и реальные контакты студии.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111318'/%3E%3Cpath d='m23 23-10 9 10 9m18-18 10 9-10 9m-5-23-8 28' fill='none' stroke='%23D4AF37' stroke-linecap='round' stroke-linejoin='round' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
+    ul, ol { padding: 0; list-style: none; }
+    img { display: block; max-width: 100%; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    h2 em { color: var(--gold); font-style: normal; }
+
+    .crumbs { display: flex; align-items: center; gap: 8px; }
+    .crumbs a { text-decoration: none; }
+    .crumbs a:hover { color: var(--gold-soft); }
+
+    .stages-section { border-block: 1px solid var(--line); background: #0d0e12; }
+    .stage-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+    .stage-card { display: flex; flex-direction: column; min-width: 0; padding: 22px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); transition: border-color 180ms ease, background-color 180ms ease; }
+    .stage-card:hover { border-color: var(--gold-line); background: #15161b; }
+    .stage-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .stage-num { color: var(--gold); font: 600 22px/1 var(--mono); letter-spacing: -0.03em; }
+    .stage-day { padding: 3px 7px; border: 1px solid var(--gold-line); border-radius: 5px; background: var(--gold-wash); color: var(--gold-soft); font: 500 9px/1.4 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; }
+    .stage-card h3 { margin-top: 17px; font-size: 17px; font-weight: 800; line-height: 1.3; letter-spacing: -0.02em; }
+    .stage-card p { margin-top: 8px; margin-bottom: 16px; color: var(--muted); font-size: 12px; line-height: 1.58; }
+    .stage-result { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); color: var(--gold-soft); font-size: 11px; line-height: 1.5; }
+
+    .faq-layout { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.35fr); gap: clamp(20px, 3vw, 44px); align-items: start; }
+    .faq-layout .section-head { position: sticky; top: 96px; margin-bottom: 0; }
+    .faq-layout .section-link { margin-top: 18px; }
+    .faq-list { display: grid; gap: 10px; }
+    .faq-item { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); transition: border-color 160ms ease; }
+    .faq-item:hover, .faq-item[open] { border-color: var(--gold-line); }
+    .faq-item summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 19px 22px; color: var(--text); font-size: 15px; font-weight: 800; line-height: 1.4; list-style: none; cursor: pointer; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: "+"; flex: none; color: var(--gold); font: 500 18px/1 var(--mono); }
+    .faq-item[open] summary { color: var(--gold-soft); }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-answer { padding: 0 22px 20px; color: var(--muted); font-size: 13px; line-height: 1.65; }
+    .faq-answer p { max-width: 78ch; }
+    .faq-answer a { color: var(--gold-soft); text-underline-offset: 0.2em; }
+
+    .contact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .contact-card { display: flex; align-items: center; gap: 14px; min-width: 0; padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); text-decoration: none; transition: border-color 160ms ease, background-color 160ms ease; }
+    .contact-card:hover, .contact-card:focus-visible { border-color: var(--gold-line); background: #1a1813; }
+    .contact-icon { display: grid; width: 42px; height: 42px; flex: none; place-items: center; border: 1px solid var(--gold-line); border-radius: 9px; background: var(--gold-wash); color: var(--gold-soft); }
+    .contact-icon svg { width: 18px; height: 18px; }
+    .contact-info { min-width: 0; }
+    .contact-info small { display: block; color: var(--muted); font: 400 10px/1.5 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; }
+    .contact-info strong { display: block; margin-top: 3px; font-size: 15px; font-weight: 800; white-space: nowrap; }
+    .contact-info span { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; }
+    .contact-arrow { width: 16px; height: 16px; flex: none; margin-left: auto; color: var(--gold-soft); }
+
+    @media (max-width: 1120px) {
+      .stage-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 960px) {
+      .faq-layout { grid-template-columns: 1fr; }
+      .faq-layout .section-head { position: static; }
+    }
+    @media (max-width: 820px) {
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 700px) {
+      .stage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .stage-grid { grid-template-columns: 1fr; }
+      .faq-item summary { padding: 16px 18px; font-size: 14px; }
+      .faq-answer { padding: 0 18px 18px; }
+    }
+  </style>
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Сколько стоит сайт и от чего зависит цена?","acceptedAnswer":{"@type":"Answer","text":"Стартовая стоимость отраслевых решений — от 29 000 до 49 000 сом в зависимости от ниши. Итоговая смета зависит от объёма страниц, контента и интеграций. Состав работ и сумму фиксируем до старта."}},{"@type":"Question","name":"Сколько занимает запуск?","acceptedAnswer":{"@type":"Answer","text":"Типовой проект запускаем от 3–5 рабочих дней. Календарный план согласуем на брифинге и фиксируем в смете."}},{"@type":"Question","name":"Какие способы оплаты вы подключаете?","acceptedAnswer":{"@type":"Answer","text":"Подключим онлайн-оплату: MBank, О!Деньги, Элкарт и единый Finik QR. Статус заказа обновляется автоматически, без ручной сверки чеков."}}]}
+  </script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" data-lucide-script async></script>
+  <script src="data.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <header class="site-header" data-site-header>
+    <div class="shell header-inner">
+      <a class="brand" href="index.html" aria-label="CODE &amp; FLOW — главная">
+        <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+        <span>CODE <span class="brand-amp">&amp;</span> FLOW</span>
+      </a>
+      <button class="menu-toggle button button-outline" type="button" aria-expanded="false" aria-controls="primary-nav" data-menu-toggle hidden>
+        <i data-lucide="menu" aria-hidden="true"></i> Меню
+      </button>
+      <nav class="site-nav" aria-label="Основная навигация" id="primary-nav">
+        <a href="index.html">Главная</a>
+        <a href="solutions.html">Решения</a>
+        <a href="cases.html">Кейсы</a>
+        <a href="services.html">Услуги</a>
+        <a href="seo-payments.html">SEO и оплата</a>
+        <a href="company.html" aria-current="page">Компания</a>
+      </nav>
+      <a class="button button-outline header-cta" href="https://wa.me/79259268297">
+        Обсудить проект <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="catalog-hero">
+      <div class="shell">
+        <nav class="breadcrumbs crumbs" aria-label="Путь к странице">
+          <a href="index.html">Главная</a>
+          <i data-lucide="chevron-right" aria-hidden="true"></i>
+          <span aria-current="page">Компания</span>
+        </nav>
+        <p class="eyebrow"><span></span> О студии CODE &amp; FLOW</p>
+        <h1>Студия, которая строит <em>каналы продаж</em></h1>
+        <p class="catalog-lede">Проектируем сайты, торговые витрины и Telegram-приложения для бизнеса Кыргызстана и СНГ. Работаем прозрачно, считаем в сомах и проектируем от мобильного экрана — потому что большинство клиентов приходит со смартфона.</p>
+      </div>
+    </section>
+
+    <section class="section-block" id="about" aria-labelledby="about-title">
+      <div class="shell">
+        <div class="section-head">
+          <p class="eyebrow"><span></span> Кто мы и чем занимаемся</p>
+          <h2 id="about-title">Сайты, которые приводят <em>оплаченные заявки</em></h2>
+          <p>CODE &amp; FLOW — веб-студия полного цикла: от структуры и дизайна до онлайн-оплаты, SEO и аналитики. Нам важно не просто «сделать сайт», а собрать работающий канал продаж.</p>
+        </div>
+        <div class="loss-grid">
+          <article class="detail-panel">
+            <span class="panel-icon"><i data-lucide="building-2" aria-hidden="true"></i></span>
+            <h3>Кто мы</h3>
+            <p>Веб-студия CODE &amp; FLOW. Делаем сайты услуг, торговые витрины, лендинги и Telegram-приложения: структура, дизайн, вёрстка, оплата, SEO и аналитика в одном проекте.</p>
+          </article>
+          <article class="detail-panel">
+            <span class="panel-icon"><i data-lucide="file-check" aria-hidden="true"></i></span>
+            <h3>Прозрачность</h3>
+            <p>Фиксируем состав работ, сроки и стоимость до старта. Вы видите этапы, макет и промежуточный результат — без скрытых доплат и размытых формулировок.</p>
+          </article>
+          <article class="detail-panel">
+            <span class="panel-icon"><i data-lucide="wallet" aria-hidden="true"></i></span>
+            <h3>Работа в сомах</h3>
+            <p>Стоимость и расчёты — в кыргызских сомах. Подключаем локальные способы оплаты: MBank, О!Деньги, Элкарт и единый Finik QR.</p>
+          </article>
+          <article class="detail-panel">
+            <span class="panel-icon"><i data-lucide="smartphone" aria-hidden="true"></i></span>
+            <h3>Ориентация на мобильный трафик</h3>
+            <p>Проектируем от смартфона: быстрый первый экран, крупные кнопки, короткая форма заказа и понятный следующий шаг на каждом экране.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="value-strip">
+      <div class="shell value-grid">
+        <div><i data-lucide="timer" aria-hidden="true"></i><p><span>Запуск под ключ</span><strong>От 3–5 рабочих дней</strong></p></div>
+        <div><i data-lucide="wallet" aria-hidden="true"></i><p><span>Работаем в сомах</span><strong>Смета без скрытых доплат</strong></p></div>
+        <div><i data-lucide="credit-card" aria-hidden="true"></i><p><span>Онлайн-оплата</span><strong>MBank, О!Деньги, Элкарт и единый Finik QR</strong></p></div>
+      </div>
+    </div>
+
+    <section class="section-block stages-section" id="stages" aria-labelledby="stages-title">
+      <div class="shell">
+        <div class="section-head">
+          <p class="eyebrow"><span></span> Процесс запуска</p>
+          <h2 id="stages-title">5 этапов запуска <em>от 3–5 рабочих дней</em></h2>
+          <p>Типовой проект с готовыми материалами проходим за 3–5 рабочих дней. Сроки и состав работ фиксируем до старта, чтобы вы понимали, что происходит на каждом шаге.</p>
+        </div>
+        <ol class="stage-grid">
+          <li class="stage-card">
+            <div class="stage-top"><span class="stage-num">01</span><span class="stage-day">День 1</span></div>
+            <h3>Брифинг и цели</h3>
+            <p>Обсуждаем продукт, аудиторию, возражения и целевое действие. Фиксируем состав работ, сроки и стоимость в сомах.</p>
+            <span class="stage-result">Итог: согласованная смета и план</span>
+          </li>
+          <li class="stage-card">
+            <div class="stage-top"><span class="stage-num">02</span><span class="stage-day">Дни 1–2</span></div>
+            <h3>Структура и контент</h3>
+            <p>Собираем структуру страниц, тексты и офферы. Подбираем отраслевой макет или проектируем индивидуальный сценарий.</p>
+            <span class="stage-result">Итог: прототип и контент-план</span>
+          </li>
+          <li class="stage-card">
+            <div class="stage-top"><span class="stage-num">03</span><span class="stage-day">Дни 2–4</span></div>
+            <h3>Дизайн и сборка</h3>
+            <p>Оформляем интерфейс в едином стиле и собираем адаптивную вёрстку: сначала мобильная версия, затем планшет и десктоп.</p>
+            <span class="stage-result">Итог: готовый сайт или приложение</span>
+          </li>
+          <li class="stage-card">
+            <div class="stage-top"><span class="stage-num">04</span><span class="stage-day">Дни 3–4</span></div>
+            <h3>Оплата, SEO и аналитика</h3>
+            <p>Подключим онлайн-оплату: MBank, О!Деньги, Элкарт и единый Finik QR. Настраиваем Schema.org, метатеги, sitemap и события аналитики.</p>
+            <span class="stage-result">Итог: оплата, поиск и метрики работают</span>
+          </li>
+          <li class="stage-card">
+            <div class="stage-top"><span class="stage-num">05</span><span class="stage-day">День 5</span></div>
+            <h3>Тест и запуск</h3>
+            <p>Проверяем сценарии на смартфонах, формы, оплату и скорость. Публикуем проект, передаём доступы и короткую инструкцию.</p>
+            <span class="stage-result">Итог: запуск под ключ и передача проекта</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section-block" id="faq" aria-labelledby="faq-title">
+      <div class="shell">
+        <div class="faq-layout">
+          <div class="section-head">
+            <p class="eyebrow"><span></span> База знаний</p>
+            <h2 id="faq-title">Частые вопросы <em>FAQ</em></h2>
+            <p>Восемь ответов о стоимости, сроках, оплате, SEO и запуске. Не нашли свой вопрос — напишите нам в мессенджер.</p>
+            <a class="section-link" href="#contact">Задать свой вопрос <i data-lucide="arrow-down" aria-hidden="true"></i></a>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>Сколько стоит сайт и от чего зависит цена?</summary>
+              <div class="faq-answer"><p>Стартовая стоимость отраслевых решений — от 29 000 до 49 000 сом в зависимости от ниши. Итоговая смета зависит от объёма страниц, контента, интеграций и срочности. Состав работ и сумму фиксируем до старта — в сомах и без скрытых доплат.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>Сколько занимает запуск?</summary>
+              <div class="faq-answer"><p>Типовой проект с готовыми материалами запускаем от 3–5 рабочих дней. Срок зависит от сложности функций и объёма контента; календарный план согласуем на брифинге и фиксируем в смете.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>Какие способы оплаты вы подключаете?</summary>
+              <div class="faq-answer"><p>Подключим онлайн-оплату: MBank, О!Деньги, Элкарт и единый Finik QR. После оплаты статус заказа обновляется автоматически, клиент получает подтверждение, а менеджер — уведомление. Ручная сверка чеков не требуется.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>В какой валюте вы работаете и как устроена оплата работ?</summary>
+              <div class="faq-answer"><p>Стоимость и расчёты — в кыргызских сомах. Условия оплаты фиксируем в смете: аванс на старте и остаток после сдачи проекта. Все суммы и этапы согласуются заранее.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>Нужны ли готовые тексты и фотографии?</summary>
+              <div class="faq-answer"><p>Если материалы есть — используем их и приводим к структуре продающей страницы. Если нет — помогаем собрать тексты на брифинге и подбираем визуалы. Фото ваших работ, мастеров или команды делают страницу убедительнее.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>Поможете ли вы с продвижением в Google и Яндексе?</summary>
+              <div class="faq-answer"><p>Да. Техническое SEO закладываем с первого релиза: семантические заголовки, метатеги, Schema.org, sitemap.xml, robots.txt, скорость и мобильную версию. Дальше наполняем страницы и отслеживаем позиции в Google Search Console и Яндекс Вебмастере.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>Что входит в запуск и что происходит после него?</summary>
+              <div class="faq-answer"><p>В запуск входят проверка сценариев на смартфонах, подключение оплаты и аналитики, публикация, передача доступов и короткая инструкция по управлению. Доработки после запуска выполняем по согласованному регламенту.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>Как начать работу?</summary>
+              <div class="faq-answer"><p>Напишите в WhatsApp или Telegram, расскажите о бизнесе и пришлите понравившийся макет из <a href="solutions.html">каталога решений</a>. После короткого брифа предложим состав, срок и стоимость в сомах.</p></div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="contact" aria-labelledby="contact-title">
+      <div class="shell">
+        <div class="section-head">
+          <p class="eyebrow"><span></span> Контакты</p>
+          <h2 id="contact-title">Обсудим ваш проект</h2>
+          <p>Напишите в удобный мессенджер: расскажите о бизнесе и пришлите понравившийся макет. Ответим и предложим состав, срок и стоимость в сомах.</p>
+        </div>
+        <div class="contact-grid">
+          <a class="contact-card" href="https://whatsapp.com" target="_blank" rel="noopener">
+            <span class="contact-icon"><i data-lucide="message-circle" aria-hidden="true"></i></span>
+            <span class="contact-info"><small>WhatsApp</small><strong>+7 925 926-82-97</strong><span>Написать в WhatsApp</span></span>
+            <i class="contact-arrow" data-lucide="arrow-up-right" aria-hidden="true"></i>
+          </a>
+          <a class="contact-card" href="https://t.me" target="_blank" rel="noopener">
+            <span class="contact-icon"><i data-lucide="send" aria-hidden="true"></i></span>
+            <span class="contact-info"><small>Telegram</small><strong>@thewomanx</strong><span>Написать в Telegram</span></span>
+            <i class="contact-arrow" data-lucide="arrow-up-right" aria-hidden="true"></i>
+          </a>
+          <a class="contact-card" href="https://instagram.com" target="_blank" rel="noopener">
+            <span class="contact-icon"><i data-lucide="instagram" aria-hidden="true"></i></span>
+            <span class="contact-info"><small>Instagram</small><strong>@the.womanx</strong><span>Открыть профиль</span></span>
+            <i class="contact-arrow" data-lucide="arrow-up-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contacts">
+    <div class="shell">
+      <div class="footer-main">
+        <div>
+          <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">&lt;/&gt;</span><span>CODE <span class="brand-amp">&amp;</span> FLOW</span></a>
+          <p>Веб-студия для бизнеса Кыргызстана и СНГ</p>
+        </div>
+        <address class="footer-contacts">
+          <a href="https://whatsapp.com" target="_blank" rel="noopener"><i data-lucide="message-circle" aria-hidden="true"></i><span><small>WhatsApp</small>+7 925 926-82-97</span></a>
+          <a href="https://t.me" target="_blank" rel="noopener"><i data-lucide="send" aria-hidden="true"></i><span><small>Telegram</small>@thewomanx</span></a>
+          <a href="https://instagram.com" target="_blank" rel="noopener"><i data-lucide="instagram" aria-hidden="true"></i><span><small>Instagram</small>@the.womanx</span></a>
+        </address>
+      </div>
+      <p class="footer-bottom">© CODE &amp; FLOW</p>
+    </div>
+  </footer>
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тихий двор — кофейня, кухня и доставка</title>
+  <meta name="description" content="Кофе, выпечка, завтраки и обеды. Листайте меню, собирайте корзину и выбирайте самовывоз или доставку.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_KG">
+  <meta property="og:title" content="Тихий двор — кофейня, кухня и доставка">
+  <meta property="og:description" content="Кофе, выпечка, завтраки и обеды. Листайте меню, собирайте корзину и выбирайте самовывоз или доставку.">
+  <meta property="og:image" content="assets/demos/cafe-card.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Тихий двор — кофейня, кухня и доставка">
+  <meta name="twitter:description" content="Кофе, выпечка, завтраки и обеды. Листайте меню, собирайте корзину и выбирайте самовывоз или доставку.">
+  <meta name="twitter:image" content="assets/demos/cafe-card.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;family=PT+Serif:ital,wght@0,700;1,400&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.compiled.css">
+  <link rel="stylesheet" href="demos.css">
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" data-lucide-script async></script>
+  <script src="data.js" defer></script>
+  <script src="demos.js" defer></script>
+</head>
+<body class="demo-page theme-cafe" id="top">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <aside data-demo-preview></aside>
+  <header class="d-header">
+    <div class="d-wrap d-header-inner">
+      <a class="d-brand" href="#top"><i data-lucide="cup-soda" aria-hidden="true"></i> Тихий двор</a>
+      <nav class="d-nav" aria-label="Разделы макета">
+        <a href="#menu">Меню</a>
+        <a href="#visit">Часы работы</a>
+      </nav>
+      <a class="d-button d-button-quiet" href="#cart">Мой заказ <i data-lucide="shopping-bag" aria-hidden="true"></i></a>
+    </div>
+  </header>
+  <main id="main">
+
+    <section class="cafe-hero">
+      <div class="d-wrap cafe-hero-inner">
+        <figure><img src="assets/demos/cafe.webp" alt="Тёплый интерьер кофейни с подвесными светильниками" fetchpriority="high"></figure>
+        <div class="cafe-copy"><p class="d-kicker">Кофейня и кухня · Бишкек</p>
+          <h1>Кофе с утра.<br><em>Кухня весь день.</em></h1>
+          <p class="d-intro">Круассаны из печи, крепкий кофе и завтраки до 16:00. Можно заказать с собой.</p>
+          <a class="d-button" href="#menu">Листать меню <i data-lucide="arrow-down" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </section>
+    <section class="d-wrap d-section" id="menu">
+      <div class="commerce-layout">
+        <div class="cafe-menu" data-menu-slider>
+          <div class="cafe-menu-header">
+            <div class="d-section-heading"><h2>Меню «Тихого двора»</h2></div>
+            <div class="d-nav-buttons" role="group" aria-label="Листать меню">
+              <button type="button" data-prev aria-label="Предыдущие позиции"><i data-lucide="arrow-left" aria-hidden="true"></i></button>
+              <button type="button" data-next aria-label="Следующие позиции"><i data-lucide="arrow-right" aria-hidden="true"></i></button>
+            </div>
+          </div>
+          <div class="cafe-slider" tabindex="0" role="region" aria-label="Напитки и блюда" data-slide-track>
+          <article class="d-card product-card" data-product data-name="Капучино" data-price="220">
+            <img src="assets/demos/coffee.webp" alt="Кофе с молочной пеной" loading="lazy" decoding="async">
+            <div class="d-card-body">
+              <p class="d-muted">250 мл · эспрессо и молоко</p><h3>Капучино</h3>
+              <strong>220 сом</strong>
+              <form class="product-actions" data-add>
+                
+                <button class="d-button d-button-quiet" type="submit">В корзину <i data-lucide="plus" aria-hidden="true"></i></button>
+              </form>
+            </div>
+          </article>
+          <article class="d-card product-card" data-product data-name="Тост с яйцом" data-price="390">
+            <img src="assets/demos/cafe-brunch.webp" alt="Тост с яйцом и зеленью" loading="lazy" decoding="async">
+            <div class="d-card-body">
+              <p class="d-muted">Хлеб на закваске · 220 г</p><h3>Тост с яйцом</h3>
+              <strong>390 сом</strong>
+              <form class="product-actions" data-add>
+                
+                <button class="d-button d-button-quiet" type="submit">В корзину <i data-lucide="plus" aria-hidden="true"></i></button>
+              </form>
+            </div>
+          </article>
+          <article class="d-card product-card" data-product data-name="Масляный круассан" data-price="190">
+            <img src="assets/demos/cafe-pastry.webp" alt="Слоёный круассан" loading="lazy" decoding="async">
+            <div class="d-card-body">
+              <p class="d-muted">Выпекаем утром · 80 г</p><h3>Масляный круассан</h3>
+              <strong>190 сом</strong>
+              <form class="product-actions" data-add>
+                
+                <button class="d-button d-button-quiet" type="submit">В корзину <i data-lucide="plus" aria-hidden="true"></i></button>
+              </form>
+            </div>
+          </article>
+          <article class="d-card product-card" data-product data-name="Овощной боул" data-price="460">
+            <img src="assets/demos/cafe-lunch.webp" alt="Боул с овощами и нутом" loading="lazy" decoding="async">
+            <div class="d-card-body">
+              <p class="d-muted">Нут, авокадо и зелень · 310 г</p><h3>Овощной боул</h3>
+              <strong>460 сом</strong>
+              <form class="product-actions" data-add>
+                
+                <button class="d-button d-button-quiet" type="submit">В корзину <i data-lucide="plus" aria-hidden="true"></i></button>
+              </form>
+            </div>
+          </article>
+          </div>
+        </div>
+        
+        <section id="cart" class="d-panel d-cart" data-cart="cafe" aria-labelledby="cart-title">
+          <div class="d-cart-heading"><i data-lucide="shopping-bag" aria-hidden="true"></i><h2 id="cart-title">Корзина</h2></div>
+          <p class="d-muted" data-cart-empty>Добавьте позиции из меню.</p>
+          <ul class="d-cart-items" data-cart-items></ul>
+          <p class="d-cart-total"><span>Итого</span><strong data-cart-total>0 сом</strong></p>
+                <label class="d-field">Получение<select name="fulfillment" ><option>Самовывоз</option><option>Доставка</option></select></label>
+          <button class="d-button" type="button" data-checkout disabled>Подтвердить заказ <i data-lucide="arrow-right" aria-hidden="true"></i></button>
+          <p class="d-status" data-status role="status"></p>
+        </section>
+      </div>
+    </section>
+    <section class="d-strip" id="visit">
+      <div class="d-wrap d-strip-inner"><h2>Работаем каждый день</h2><p>08:00–21:00 · завтраки до 16:00 · доставка по Бишкеку</p></div>
+    </section>
+  </main>
+  <footer class="d-footer">
+    <div class="d-wrap d-footer-inner">
+      <div><a class="d-brand" href="#top"><i data-lucide="cup-soda" aria-hidden="true"></i> Тихий двор</a><p>Кофе, завтраки и доставка · Бишкек</p></div>
+      <div class="d-footer-links"><a href="https://unsplash.com/">Фото с Unsplash</a><a href="solutions.html">Все макеты студии <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+    </div>
+  </footer>
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Выше гор — маршруты по Кыргызстану и автопрокат</title>
+  <meta name="description" content="Поездки на Иссык-Куль и в Ала-Арчу, аренда авто и проверка на СТО. Выберите даты и рассчитайте стоимость в сомах.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_KG">
+  <meta property="og:title" content="Выше гор — маршруты по Кыргызстану и автопрокат">
+  <meta property="og:description" content="Поездки на Иссык-Куль и в Ала-Арчу, аренда авто и проверка на СТО. Выберите даты и рассчитайте стоимость в сомах.">
+  <meta property="og:image" content="assets/demos/travel-card.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Выше гор — маршруты по Кыргызстану и автопрокат">
+  <meta name="twitter:description" content="Поездки на Иссык-Куль и в Ала-Арчу, аренда авто и проверка на СТО. Выберите даты и рассчитайте стоимость в сомах.">
+  <meta name="twitter:image" content="assets/demos/travel-card.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Overpass:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.compiled.css">
+  <link rel="stylesheet" href="demos.css">
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" data-lucide-script async></script>
+  <script src="data.js" defer></script>
+  <script src="demos.js" defer></script>
+</head>
+<body class="demo-page theme-travel" id="top">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <aside data-demo-preview></aside>
+  <header class="d-header">
+    <div class="d-wrap d-header-inner">
+      <a class="d-brand" href="#top"><i data-lucide="mountain-snow" aria-hidden="true"></i> Выше гор</a>
+      <nav class="d-nav" aria-label="Разделы макета">
+        <a href="#trips">Маршруты и авто</a>
+        <a href="#reserve">Даты</a>
+      </nav>
+      <a class="d-button d-button-quiet" href="#reserve">Бронировать <i data-lucide="calendar-days" aria-hidden="true"></i></a>
+    </div>
+  </header>
+  <main id="main">
+
+    <section class="travel-hero">
+      <img src="assets/demos/travel.webp" alt="Горная долина и хвойный лес под синим небом" fetchpriority="high">
+      <div class="d-wrap travel-hero-content">
+        <p class="d-kicker"><i data-lucide="map-pin" aria-hidden="true"></i> Выезд из Бишкека</p>
+        <h1>Кыргызстан<br>на ваших условиях</h1>
+        <p class="d-intro">Съездите в Ала-Арчу с группой или возьмите кроссовер и составьте свой маршрут.</p>
+        <a class="d-button" href="#trips">Смотреть маршруты <i data-lucide="arrow-down" aria-hidden="true"></i></a>
+      </div>
+    </section>
+    <section class="d-wrap d-section" id="trips">
+      <div class="d-section-heading"><p class="d-kicker">Маршруты и автопарк</p><h2>Куда вы хотите поехать?</h2></div>
+      <div data-travel-list>
+        <div class="d-toggle" role="group" aria-label="Раздел витрины">
+          <button type="button" data-travel-filter="trip" aria-pressed="true">Маршруты</button>
+          <button type="button" data-travel-filter="car" aria-pressed="false">Автопарк</button>
+          <button type="button" data-travel-filter="service" aria-pressed="false">СТО</button>
+        </div>
+        <div class="travel-grid">
+          <article class="d-card travel-card" data-travel-card="trip">
+            <img src="assets/demos/travel-lake.webp" alt="Озеро на фоне горных склонов" loading="lazy" decoding="async">
+            <div class="d-card-body">
+              <p class="d-kicker">2 дня · из Бишкека</p><h3>Южный берег Иссык-Куля</h3><p>Сказка, каньон и берег озера. В цену входит трансфер из города.</p>
+              <div class="d-card-line"><strong>6 900 сом / чел.</strong><a class="d-text-link" href="#reserve" data-pick="Южный берег Иссык-Куля">Выбрать <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+            </div>
+          </article>
+          <article class="d-card travel-card" data-travel-card="trip">
+            <img src="assets/demos/travel-valley.webp" alt="Горный склон и зелёная долина" loading="lazy" decoding="async">
+            <div class="d-card-body">
+              <p class="d-kicker">1 день · из Бишкека</p><h3>Ущелье Ала-Арча</h3><p>Выезд утром, прогулка по ущелью и возвращение к вечеру.</p>
+              <div class="d-card-line"><strong>2 500 сом / чел.</strong><a class="d-text-link" href="#reserve" data-pick="Ущелье Ала-Арча">Выбрать <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+            </div>
+          </article>
+          <article class="d-card travel-card" data-travel-card="car">
+            <img src="assets/demos/travel-car.webp" alt="Белый кроссовер на дороге в горах" loading="lazy" decoding="async">
+            <div class="d-card-body">
+              <p class="d-kicker">5 мест · автомат</p><h3>Кроссовер 4×4</h3><p>Выдача в Бишкеке. В стоимость входит до 250 км пробега в сутки.</p>
+              <div class="d-card-line"><strong>5 200 сом / сутки</strong><a class="d-text-link" href="#reserve" data-pick="Кроссовер 4×4">Выбрать <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+            </div>
+          </article>
+          <article class="d-card travel-card" data-travel-card="service">
+            
+            <div class="d-card-body">
+              <p class="d-kicker">СТО · Бишкек</p><h3>Проверка перед поездкой</h3><p>Проверка шин, тормозов и основных жидкостей перед выездом.</p>
+              <div class="d-card-line"><strong>1 600 сом</strong><a class="d-text-link" href="#reserve" data-pick="Проверка перед поездкой">Выбрать <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="d-rule-section" id="reserve">
+      <div class="d-wrap d-split">
+        <div><div class="d-section-heading"><p class="d-kicker">Поездка из Бишкека</p><h2>Выберите даты</h2></div>
+          <p class="d-intro">Цена маршрута указана за участника. Для автопроката стоимость рассчитывается по числу суток между датами.</p>
+          <p class="d-note d-muted">Фотографии в витрине иллюстративные.</p>
+        </div>
+        
+      <form class="d-panel d-form" data-confirm="Демо-бронирование оформлено." data-travel-booking>
+        <div><h3>Бронирование</h3><p class="d-muted">Укажите дату начала. Для проката выберите также дату возврата.</p></div>
+        <label class="d-field">Маршрут, авто или СТО<select name="item" data-choice><option data-price="6900" data-kind="trip">Южный берег Иссык-Куля</option><option data-price="2500" data-kind="trip">Ущелье Ала-Арча</option><option data-price="5200" data-kind="car">Кроссовер 4×4</option><option data-price="1600" data-kind="service">Проверка перед поездкой</option></select></label>
+        <div class="d-fields"><label class="d-field">Дата начала<input type="date" name="date" data-lead="0" required></label><div data-return><label class="d-field">Дата возврата<input type="date" name="return" data-lead="1" required></label></div></div>
+        <label class="d-field" data-guests>Участники<select name="guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+        <p class="d-summary" data-travel-total aria-live="polite">6 900 сом · 1 участник</p>
+        <button class="d-button" type="submit">Подтвердить бронь <i data-lucide="arrow-right" aria-hidden="true"></i></button>
+        <p class="d-status" data-status role="status"></p>
+      </form>
+      </div>
+    </section>
+  </main>
+  <footer class="d-footer">
+    <div class="d-wrap d-footer-inner">
+      <div><a class="d-brand" href="#top"><i data-lucide="mountain-snow" aria-hidden="true"></i> Выше гор</a><p>Поездки, прокат и проверка автомобиля · Кыргызстан</p></div>
+      <div class="d-footer-links"><a href="https://unsplash.com/">Фото с Unsplash</a><a href="solutions.html">Все макеты студии <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+    </div>
+  </footer>
+  <script src="admin.js"></script>
+</body>
+</html>

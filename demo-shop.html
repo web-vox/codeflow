@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Полка — шоурум одежды и аксессуаров</title>
+  <meta name="description" content="Базовая одежда и аксессуары в Бишкеке. Выберите размер, соберите корзину и откройте демо-онлайн-оплату.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_KG">
+  <meta property="og:title" content="Полка — шоурум одежды и аксессуаров">
+  <meta property="og:description" content="Базовая одежда и аксессуары в Бишкеке. Выберите размер, соберите корзину и откройте демо-онлайн-оплату.">
+  <meta property="og:image" content="assets/demos/shop-card.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Полка — шоурум одежды и аксессуаров">
+  <meta name="twitter:description" content="Базовая одежда и аксессуары в Бишкеке. Выберите размер, соберите корзину и откройте демо-онлайн-оплату.">
+  <meta name="twitter:image" content="assets/demos/shop-card.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Roboto:wdth,wght@75,700;75,800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.compiled.css">
+  <link rel="stylesheet" href="demos.css">
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" data-lucide-script async></script>
+  <script src="data.js" defer></script>
+  <script src="demos.js" defer></script>
+</head>
+<body class="demo-page theme-shop" id="top">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <aside data-demo-preview></aside>
+  <header class="d-header">
+    <div class="d-wrap d-header-inner">
+      <a class="d-brand" href="#top">ПОЛКА<span>®</span></a>
+      <nav class="d-nav" aria-label="Разделы макета">
+        <a href="#collection">Каталог</a>
+        <a href="#delivery">Получение</a>
+      </nav>
+      <a class="d-button d-button-quiet" href="#cart">Корзина <i data-lucide="shopping-bag" aria-hidden="true"></i></a>
+    </div>
+  </header>
+  <main id="main">
+
+    <section class="shop-hero">
+      <img src="assets/demos/shop.webp" alt="Стойки с повседневной одеждой в шоуруме" fetchpriority="high">
+      <div class="d-wrap shop-hero-content">
+        <p class="d-kicker">Шоурум · Бишкек</p>
+        <h1>Соберите<br>свой базовый<br>гардероб</h1>
+        <p class="d-intro">Футболки, деним и аксессуары для города.</p>
+        <a class="d-button" href="#collection">В каталог <i data-lucide="arrow-down" aria-hidden="true"></i></a>
+      </div>
+    </section>
+    <section class="d-wrap d-section" id="collection">
+      <div class="commerce-layout">
+        <div>
+          <div class="d-section-heading"><h2>Базовая коллекция</h2></div>
+          <div class="shop-products">          <article class="d-card product-card" data-product data-name="Футболка «База»" data-price="1490">
+            <img src="assets/demos/shop-shirt.webp" alt="Белая футболка на модели" loading="lazy" decoding="async">
+            <div class="d-card-body">
+              <p class="d-muted">Белый · плотный хлопок</p><h3>Футболка «База»</h3>
+              <strong>1 490 сом</strong>
+              <form class="product-actions" data-add>
+                <label class="d-field">Размер<select name="variant"><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option></select></label>
+                <button class="d-button d-button-quiet" type="submit">В корзину <i data-lucide="plus" aria-hidden="true"></i></button>
+              </form>
+            </div>
+          </article>
+          <article class="d-card product-card" data-product data-name="Куртка «Север»" data-price="3990">
+            <img src="assets/demos/shop-jacket.webp" alt="Джинсовая куртка на крючке" loading="lazy" decoding="async">
+            <div class="d-card-body">
+              <p class="d-muted">Синий · деним</p><h3>Куртка «Север»</h3>
+              <strong>3 990 сом</strong>
+              <form class="product-actions" data-add>
+                <label class="d-field">Размер<select name="variant"><option>S</option><option>M</option><option>L</option><option>XL</option></select></label>
+                <button class="d-button d-button-quiet" type="submit">В корзину <i data-lucide="plus" aria-hidden="true"></i></button>
+              </form>
+            </div>
+          </article>
+          <article class="d-card product-card" data-product data-name="Рюкзак «Город»" data-price="2750">
+            <img src="assets/demos/shop-bag.webp" alt="Тёмно-синий городской рюкзак" loading="lazy" decoding="async">
+            <div class="d-card-body">
+              <p class="d-muted">Индиго · 18 л</p><h3>Рюкзак «Город»</h3>
+              <strong>2 750 сом</strong>
+              <form class="product-actions" data-add>
+                <label class="d-field">Размер<select name="variant"><option>Единый</option></select></label>
+                <button class="d-button d-button-quiet" type="submit">В корзину <i data-lucide="plus" aria-hidden="true"></i></button>
+              </form>
+            </div>
+          </article>
+          </div>
+        </div>
+        
+        <section id="cart" class="d-panel d-cart" data-cart="shop" aria-labelledby="cart-title">
+          <div class="d-cart-heading"><i data-lucide="shopping-bag" aria-hidden="true"></i><h2 id="cart-title">Корзина</h2></div>
+          <p class="d-muted" data-cart-empty>Добавьте позиции из каталога.</p>
+          <ul class="d-cart-items" data-cart-items></ul>
+          <p class="d-cart-total"><span>Итого</span><strong data-cart-total>0 сом</strong></p>
+                <label class="d-field">Способ оплаты<select name="payment"><option>MBank</option><option>О!Деньги</option><option>Элкарт</option><option>единый Finik QR</option></select></label>
+          <button class="d-button" type="button" data-checkout disabled>Оплатить онлайн <i data-lucide="qr-code" aria-hidden="true"></i></button>
+          <p class="d-status" data-status role="status"></p>
+        </section>
+      </div>
+    </section>
+    <section class="d-strip" id="delivery">
+      <div class="d-wrap d-strip-inner"><h2>Примерка и получение</h2><p>Самовывоз из шоурума или доставка по Бишкеку. Размер можно сверить при примерке.</p></div>
+    </section>
+  </main>
+  <footer class="d-footer">
+    <div class="d-wrap d-footer-inner">
+      <div><a class="d-brand" href="#top">ПОЛКА<span>®</span></a><p>Одежда и аксессуары · Бишкек</p></div>
+      <div class="d-footer-links"><a href="https://unsplash.com/">Фото с Unsplash</a><a href="solutions.html">Все макеты студии <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+    </div>
+  </footer>
+  <script src="admin.js"></script>
+</body>
+</html>

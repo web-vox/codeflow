@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вертикаль — ремонт и мебель на заказ в Бишкеке</title>
+  <meta name="description" content="Ремонт квартир и изготовление мебели. Рассчитайте ориентировочную смету по площади и выберите время выезда замерщика.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_KG">
+  <meta property="og:title" content="Вертикаль — ремонт и мебель на заказ в Бишкеке">
+  <meta property="og:description" content="Ремонт квартир и изготовление мебели. Рассчитайте ориентировочную смету по площади и выберите время выезда замерщика.">
+  <meta property="og:image" content="assets/demos/build-card.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Вертикаль — ремонт и мебель на заказ в Бишкеке">
+  <meta name="twitter:description" content="Ремонт квартир и изготовление мебели. Рассчитайте ориентировочную смету по площади и выберите время выезда замерщика.">
+  <meta name="twitter:image" content="assets/demos/build-card.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Old+Standard+TT:ital,wght@0,700;1,400&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.compiled.css">
+  <link rel="stylesheet" href="demos.css">
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" data-lucide-script async></script>
+  <script src="data.js" defer></script>
+  <script src="demos.js" defer></script>
+</head>
+<body class="demo-page theme-build" id="top">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <aside data-demo-preview></aside>
+  <header class="d-header">
+    <div class="d-wrap d-header-inner">
+      <a class="d-brand" href="#top">ВЕРТИКАЛЬ<span> / </span></a>
+      <nav class="d-nav" aria-label="Разделы макета">
+        <a href="#works">Работы</a>
+        <a href="#estimate">Калькулятор</a>
+      </nav>
+      <a class="d-button d-button-quiet" href="#survey">Вызвать замерщика <i data-lucide="ruler" aria-hidden="true"></i></a>
+    </div>
+  </header>
+  <main id="main">
+
+    <section class="d-wrap build-hero">
+      <div class="build-heading">
+        <p class="d-kicker">Ремонт и мебель на заказ · Бишкек</p>
+        <h1>От чертежа<br>до <em>чистовой.</em></h1>
+        <p class="d-intro">Ремонтируем квартиры и проектируем мебель под ниши, стены и высоту потолка.</p>
+        <a class="d-button" href="#estimate">Рассчитать стоимость <i data-lucide="arrow-down" aria-hidden="true"></i></a>
+      </div>
+      <figure><img src="assets/demos/build.webp" alt="Интерьер гостиной с панорамными окнами и деревянной отделкой" fetchpriority="high"></figure>
+    </section>
+    <section class="d-wrap d-section" id="works">
+      <div class="build-work">
+        <figure><img src="assets/demos/build-detail.webp" alt="Светлая гостиная с мебелью и настенной композицией" loading="lazy" decoding="async"></figure>
+        <div><div class="d-section-heading"><p class="d-kicker">Наши работы</p><h2>Ремонт и встроенная мебель</h2></div>
+          <dl>
+            <dt>Ремонт квартир</dt><dd>Черновые работы, инженерия, отделка и монтаж освещения.</dd>
+            <dt>Кухни и шкафы</dt><dd>Замер, проект, подбор материалов, изготовление и монтаж.</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+    <section class="d-rule-section" id="estimate">
+      <div class="d-wrap d-split">
+        <div>
+          <div class="d-section-heading"><p class="d-kicker">Калькулятор</p><h2>Предварительная смета</h2><p class="d-intro">Укажите площадь пола при ремонте или площадь фасадов при заказе мебели.</p></div>
+          <form class="d-form build-calculator" data-estimate>
+            <label class="d-field">Вид работ<select name="kind">
+              <option value="4900">Косметический ремонт</option><option value="8400">Капитальный ремонт</option>
+              <option value="12500">Кухня на заказ</option><option value="9800">Шкаф или гардеробная</option>
+            </select></label>
+            <label class="d-field">Площадь, м²<input name="area" type="number" min="0.5" max="1000" step="0.1" value="45" inputmode="decimal" required></label>
+            <div class="build-total"><span data-rate>4 900 сом/м²</span><strong data-estimate-total role="status">220 500 сом</strong></div>
+            <p class="d-muted">Точная стоимость зависит от объекта и материалов. Итоговую смету составляем после замера.</p>
+          </form>
+        </div>
+        <div id="survey">
+      <form class="d-panel d-form" data-confirm="Демо-заявка на замер оформлена." >
+        <div><h3>Выезд замерщика</h3><p class="d-muted">Выберите район и подходящее время выезда в Бишкеке.</p></div>
+        <label class="d-field">Что измеряем<select name="item" ><option>Квартира</option><option>Кухня</option><option>Шкаф или гардеробная</option></select></label>
+        <div class="d-fields"><label class="d-field">Дата выезда<input type="date" name="date" data-lead="0" required></label><label class="d-field">Время<select name="time"><option>10:00</option><option>11:30</option><option>13:00</option><option>15:30</option><option>17:00</option><option>18:30</option></select></label></div>
+        <label class="d-field">Район<select name="district"><option>Ленинский</option><option>Октябрьский</option><option>Первомайский</option><option>Свердловский</option></select></label>
+        <button class="d-button" type="submit">Вызвать замерщика <i data-lucide="arrow-right" aria-hidden="true"></i></button>
+        <p class="d-status" data-status role="status"></p>
+      </form></div>
+      </div>
+    </section>
+  </main>
+  <footer class="d-footer">
+    <div class="d-wrap d-footer-inner">
+      <div><a class="d-brand" href="#top">ВЕРТИКАЛЬ<span> / </span></a><p>Ремонт, отделка и столярные работы · Бишкек</p></div>
+      <div class="d-footer-links"><a href="https://unsplash.com/">Фото с Unsplash</a><a href="solutions.html">Все макеты студии <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+    </div>
+  </footer>
+  <script src="admin.js"></script>
+</body>
+</html>
