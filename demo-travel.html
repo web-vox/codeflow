@@ -14,104 +14,801 @@
   <meta name="twitter:title" content="Выше гор — маршруты по Кыргызстану и автопрокат">
   <meta name="twitter:description" content="Поездки на Иссык-Куль и в Ала-Арчу, аренда авто и проверка на СТО. Выберите даты и рассчитайте стоимость в сомах.">
   <meta name="twitter:image" content="assets/demos/travel-card.webp">
+  <meta name="theme-color" content="#13252a">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Overpass:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.compiled.css">
-  <link rel="stylesheet" href="demos.css">
-  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" data-lucide-script async></script>
+  <style>
+    :root { --dp-h: 65px; --paper: #f3eee3; --paper-2: #fbf8f1; --ink: #13252a; --muted: #5c6d6f; --line: rgba(19, 37, 42, .16); --line-2: rgba(19, 37, 42, .3); --accent: #cf6f28; --accent-ink: #fff7ee; --teal: #1f6f78; --dark: #0f2025; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--dp-h) + 80px); }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 500 15px/1.62 Manrope, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    button, select, input { font: inherit; color: inherit; }
+    h1, h2, h3, p, figure, ul, ol, dl, dd { margin: 0; }
+    ul, ol { padding: 0; list-style: none; }
+    [hidden] { display: none !important; }
+    ::selection { background: var(--accent); color: var(--accent-ink); }
+    body :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .trv-wrap { width: min(100% - clamp(32px, 6vw, 88px), 1240px); margin-inline: auto; }
+    .trv-kicker { font: 600 10.5px/1.5 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
+    .trv-h2 { margin-top: 8px; font: 600 clamp(30px, 4vw, 54px)/1.06 "Playfair Display", Georgia, serif; letter-spacing: -.01em; }
+    .trv-h2 em { font-style: italic; font-weight: 500; color: var(--accent); }
+    .trv-lead { margin-top: 12px; max-width: 58ch; font-size: 15px; line-height: 1.66; color: var(--muted); }
+    .trv-sec-head { max-width: 760px; margin-bottom: clamp(22px, 3vw, 38px); }
+
+    /* buttons */
+    .trv-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 26px; border: 1px solid var(--ink); border-radius: 999px; background: var(--ink); color: var(--paper-2); font: 700 13.5px/1 Manrope, sans-serif; letter-spacing: .01em; text-decoration: none; cursor: pointer; transition: background .18s, color .18s, border-color .18s, transform .18s; }
+    .trv-btn:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .trv-btn:active { transform: translateY(1px); }
+    .trv-btn-accent { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .trv-btn-accent:hover { background: var(--ink); border-color: var(--ink); color: var(--paper-2); }
+    .trv-btn-light { background: transparent; border-color: rgba(255, 255, 255, .6); color: #fff; }
+    .trv-btn-light:hover { background: #fff; border-color: #fff; color: var(--dark); }
+
+    /* header */
+    .trv-top { position: sticky; top: var(--dp-h); z-index: 30; background: rgba(243, 238, 227, .94); -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); border-bottom: 1px solid var(--line); }
+    .trv-top-in { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; min-height: 66px; }
+    .trv-brand { display: inline-flex; align-items: center; gap: 9px; font: 700 25px/1 "Playfair Display", Georgia, serif; letter-spacing: -.01em; text-decoration: none; white-space: nowrap; }
+    .trv-brand svg { color: var(--accent); flex: none; }
+    .trv-brand i { font-style: italic; color: var(--accent); }
+    .trv-nav { display: flex; align-items: center; gap: clamp(14px, 2.2vw, 30px); font: 700 11.5px/1 Manrope, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+    .trv-nav a { color: var(--muted); text-decoration: none; padding: 6px 0; transition: color .16s; }
+    .trv-nav a:hover { color: var(--ink); }
+    .trv-top-cta { min-height: 40px; padding: 9px 18px; font-size: 12.5px; }
+
+    /* hero */
+    .trv-hero { position: relative; isolation: isolate; display: flex; align-items: flex-end; overflow: hidden; min-height: clamp(470px, 72vh, 700px); color: #fff; }
+    .trv-hero-bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 52%; }
+    .trv-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(15, 32, 37, .18) 0%, rgba(15, 32, 37, .3) 40%, rgba(15, 32, 37, .86) 100%); pointer-events: none; }
+    .trv-hero-in { position: relative; padding-block: clamp(34px, 5vw, 60px) clamp(26px, 3.6vw, 44px); }
+    .trv-hero .trv-kicker { color: #ffd9b0; }
+    .trv-hero h1 { margin-top: 12px; max-width: 14ch; font: 600 clamp(36px, 6vw, 82px)/1.02 "Playfair Display", Georgia, serif; letter-spacing: -.015em; text-shadow: 0 2px 30px rgba(0, 0, 0, .3); }
+    .trv-hero h1 em { display: block; font-weight: 500; font-style: italic; color: #ffd2a0; }
+    .trv-hero-lead { margin-top: 16px; max-width: 52ch; font-size: 15.5px; line-height: 1.64; color: rgba(255, 255, 255, .88); }
+    .trv-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .trv-hero-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(26px, 3.6vw, 46px); border-top: 1px solid rgba(255, 255, 255, .28); }
+    .trv-hero-facts > div { padding: 14px 16px 0 0; }
+    .trv-hero-facts > div + div { padding-left: 16px; border-left: 1px solid rgba(255, 255, 255, .2); }
+    .trv-hero-facts dt { font: 600 9.5px/1.4 "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .66); }
+    .trv-hero-facts dd { margin-top: 4px; font: 600 clamp(17px, 2vw, 23px)/1.15 "Playfair Display", Georgia, serif; }
+
+    /* strip */
+    .trv-strip { background: var(--paper-2); border-bottom: 1px solid var(--line); }
+    .trv-strip ul { display: flex; flex-wrap: wrap; align-items: center; row-gap: 6px; padding-block: 12px; }
+    .trv-strip li { display: inline-flex; align-items: center; gap: 12px; padding-right: 12px; font: 600 10px/1 "JetBrains Mono", monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+    .trv-strip li::after { content: "◆"; font-size: 7px; color: var(--accent); }
+
+    /* routes */
+    .trv-routes { padding-block: clamp(44px, 5.6vw, 88px); }
+    .travel-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(14px, 2vw, 26px); align-items: stretch; }
+    .travel-card { grid-column: span 4; position: relative; display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: var(--paper-2); transition: border-color .2s, box-shadow .2s, transform .2s; }
+    .travel-card:hover { border-color: var(--line-2); box-shadow: 0 30px 50px -34px rgba(15, 32, 37, .55); transform: translateY(-3px); }
+    .trv-media { position: relative; aspect-ratio: 4 / 4.1; overflow: hidden; background: #d9d2c2; }
+    .trv-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+    .travel-card:hover .trv-media img { transform: scale(1.045); }
+    .trv-num { position: absolute; top: 12px; left: 12px; z-index: 2; padding: 6px 9px; border-radius: 999px; background: rgba(15, 32, 37, .72); color: #fff; font: 600 10px/1 "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+    .travel-card .d-card-body { display: flex; flex-direction: column; gap: 8px; flex: 1; padding: clamp(16px, 1.8vw, 24px); }
+    .travel-card .d-kicker { font: 600 10px/1.5 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .15em; text-transform: uppercase; color: var(--teal); }
+    .travel-card h3 { font: 600 clamp(21px, 2vw, 26px)/1.14 "Playfair Display", Georgia, serif; letter-spacing: -.005em; }
+    .travel-card .d-card-body > p:not(.d-kicker) { flex: 1; font-size: 13.5px; line-height: 1.62; color: var(--muted); }
+    .travel-card .d-card-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 12px; margin-top: 4px; padding-top: 14px; border-top: 1px dashed var(--line-2); }
+    .travel-card .d-card-line strong { font: 800 16px/1.2 Manrope, sans-serif; letter-spacing: -.01em; white-space: nowrap; }
+    .trv-pick { min-height: 40px; padding: 9px 16px; border: 1px solid var(--ink); border-radius: 999px; background: transparent; font: 700 12.5px/1 Manrope, sans-serif; cursor: pointer; white-space: nowrap; transition: background .18s, color .18s, border-color .18s; }
+    .trv-pick:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+    /* feature card */
+    .travel-card.is-feature { grid-column: span 12; display: grid; grid-template-columns: minmax(0, 1.16fr) minmax(0, .84fr); }
+    .is-feature .trv-media { aspect-ratio: auto; height: 100%; min-height: 340px; }
+    .is-feature .d-card-body { justify-content: center; gap: 12px; padding: clamp(22px, 3vw, 44px); }
+    .is-feature h3 { font-size: clamp(28px, 3.4vw, 46px); line-height: 1.04; }
+    .is-feature .d-card-body > p:not(.d-kicker) { flex: none; font-size: 15px; line-height: 1.66; max-width: 46ch; }
+    .is-feature .d-card-line { margin-top: 8px; align-items: baseline; }
+    .is-feature .d-card-line strong { font-size: clamp(20px, 2vw, 26px); }
+    .trv-feature-note { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 2px; font: 600 10px/1.5 "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .trv-feature-note span { display: inline-flex; align-items: center; gap: 6px; }
+    .trv-feature-note span::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+
+    /* car & service cards */
+    .travel-card[data-travel-card="car"] { grid-column: span 7; }
+    .travel-card[data-travel-card="car"] .trv-media { aspect-ratio: 16 / 8.6; }
+    .travel-card[data-travel-card="service"] { grid-column: span 5; background: var(--ink); color: var(--paper-2); border-color: var(--ink); }
+    .travel-card[data-travel-card="service"] .d-kicker { color: #ffd2a0; }
+    .travel-card[data-travel-card="service"] .d-card-body > p:not(.d-kicker) { color: rgba(251, 248, 241, .74); }
+    .travel-card[data-travel-card="service"] .d-card-line { border-top-color: rgba(251, 248, 241, .24); }
+    .travel-card[data-travel-card="service"] .trv-pick { border-color: var(--paper-2); color: var(--paper-2); }
+    .travel-card[data-travel-card="service"] .trv-pick:hover { background: var(--accent); border-color: var(--accent); }
+    .trv-serv-ico { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: rgba(251, 248, 241, .1); color: #ffd2a0; }
+    .trv-fineprint { margin-top: 16px; font-size: 12px; color: var(--muted); }
+
+    /* days */
+    .trv-days-sec { padding-block: 0 clamp(46px, 6vw, 92px); }
+    .trv-days { padding: clamp(20px, 3vw, 40px); border: 1px solid var(--line); border-radius: 26px; background: var(--paper-2); }
+    .trv-route-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .trv-route-tabs button { min-height: 44px; padding: 10px 20px; border: 1px solid var(--line-2); border-radius: 999px; background: transparent; font: 700 13.5px/1 Manrope, sans-serif; cursor: pointer; transition: background .18s, color .18s, border-color .18s; }
+    .trv-route-tabs button:hover { border-color: var(--ink); }
+    .trv-route-tabs button[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper-2); }
+    .trv-day-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin-top: 20px; }
+    .trv-day-tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: #e8e1d2; }
+    .trv-day-tab { min-height: 40px; padding: 8px 22px; border: 0; border-radius: 999px; background: transparent; font: 700 13px/1 Manrope, sans-serif; cursor: pointer; transition: background .18s, box-shadow .18s; }
+    .trv-day-tab:hover { background: rgba(251, 248, 241, .6); }
+    .trv-day-tab[aria-selected="true"] { background: var(--paper-2); box-shadow: 0 2px 10px rgba(19, 37, 42, .14); }
+    .trv-day-meta { font: 600 10.5px/1.6 "JetBrains Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    .trv-day-panel { margin-top: 18px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .trv-day-title { font: 600 clamp(21px, 2.5vw, 30px)/1.2 "Playfair Display", Georgia, serif; }
+    .trv-day-title em { font-style: italic; font-weight: 500; color: var(--accent); }
+    .trv-timeline { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(20px, 4vw, 56px); margin-top: 10px; }
+    .trv-timeline li { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 10px; padding: 14px 0; border-top: 1px dashed var(--line-2); }
+    .trv-timeline li:nth-child(-n+2) { border-top: 0; }
+    .trv-time { font: 600 11px/1.7 "JetBrains Mono", monospace; letter-spacing: .04em; color: var(--accent); }
+    .trv-timeline strong { display: block; font: 700 15px/1.35 Manrope, sans-serif; }
+    .trv-timeline p { margin-top: 3px; font-size: 13px; line-height: 1.58; color: var(--muted); }
+    .trv-day-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 18px; }
+    .trv-day-cta p { font-size: 12.5px; color: var(--muted); }
+
+    /* reserve */
+    .trv-reserve { padding-block: clamp(46px, 6vw, 94px); background: var(--dark); color: var(--paper-2); }
+    .trv-reserve-grid { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
+    .trv-reserve .trv-h2 em { color: #ffd2a0; }
+    .trv-reserve-lead { margin-top: 14px; max-width: 46ch; font-size: 15px; line-height: 1.68; color: rgba(251, 248, 241, .78); }
+    .trv-paynote { display: grid; gap: 6px; margin-top: 24px; padding: 16px 18px; border: 1px solid rgba(251, 248, 241, .22); border-left: 3px solid var(--accent); border-radius: 0 14px 14px 0; background: rgba(251, 248, 241, .05); }
+    .trv-paynote strong { font: 600 10.5px/1.5 "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: #ffd2a0; }
+    .trv-paynote p { font-size: 13.5px; line-height: 1.6; color: rgba(251, 248, 241, .82); }
+    .trv-res-facts { display: grid; gap: 0; margin-top: 22px; }
+    .trv-res-facts li { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid rgba(251, 248, 241, .14); font-size: 13.5px; }
+    .trv-res-facts li span { color: rgba(251, 248, 241, .62); }
+    .trv-res-facts li strong { font-weight: 700; }
+    .trv-form { display: grid; gap: 15px; padding: clamp(20px, 2.8vw, 36px); border-radius: 26px; background: var(--paper-2); color: var(--ink); box-shadow: 0 40px 70px -40px rgba(0, 0, 0, .7); }
+    .trv-form-head h3 { font: 600 24px/1.15 "Playfair Display", Georgia, serif; }
+    .trv-form-head p { margin-top: 4px; font-size: 13px; color: var(--muted); }
+    .trv-form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .trv-field { display: grid; gap: 7px; min-width: 0; }
+    .trv-field label { font: 600 10px/1.4 "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    .trv-field select, .trv-field input { width: 100%; min-height: 48px; padding: 11px 13px; border: 1px solid var(--line-2); border-radius: 12px; background-color: #fff; color: var(--ink); font: 600 14.5px Manrope, sans-serif; }
+    .trv-field select { -webkit-appearance: none; appearance: none; padding-right: 40px; background-image: linear-gradient(45deg, transparent 50%, var(--accent) 50%), linear-gradient(135deg, var(--accent) 50%, transparent 50%); background-position: calc(100% - 20px) 21px, calc(100% - 14px) 21px; background-size: 6px 6px; background-repeat: no-repeat; cursor: pointer; }
+    .trv-field input:focus, .trv-field select:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px rgba(207, 111, 40, .16); }
+    .trv-total { padding: 13px 15px; border-radius: 14px; background: #efe8da; font: 700 15px/1.5 Manrope, sans-serif; }
+    .trv-hint { font-size: 12.5px; line-height: 1.58; color: var(--muted); }
+    .trv-status { font: 600 13.5px/1.55 Manrope, sans-serif; }
+    .trv-status:empty { display: none; }
+    .trv-status.is-ok { padding: 12px 14px; border-radius: 14px; border: 1px solid #b9d4b4; background: #eaf3e6; color: #1f3d1e; }
+    .trv-status.is-err { padding: 12px 14px; border-radius: 14px; border: 1px solid #e2b3a0; background: #fbeee8; color: #7c2d12; }
+    .trv-form .trv-btn { width: 100%; }
+
+    /* footer */
+    .trv-footer { padding-block: 24px 28px; border-top: 1px solid rgba(251, 248, 241, .16); background: var(--dark); color: var(--paper-2); }
+    .trv-foot-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+    .trv-foot-in .trv-brand { font-size: 22px; }
+    .trv-foot-in p { margin-top: 6px; font-size: 12.5px; color: rgba(251, 248, 241, .62); }
+    .trv-foot-links { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13px; font-weight: 700; }
+    .trv-foot-links a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .trv-foot-links a:hover { color: #ffd2a0; }
+
+    @media (max-width: 1020px) {
+      .travel-card { grid-column: span 6; }
+      .travel-card.is-feature { grid-column: span 12; }
+      .travel-card[data-travel-card="car"] { grid-column: span 7; }
+      .travel-card[data-travel-card="service"] { grid-column: span 5; }
+      .trv-reserve-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 900px) { .trv-nav { display: none; } }
+    @media (max-width: 820px) {
+      .travel-card.is-feature { grid-template-columns: minmax(0, 1fr); }
+      .is-feature .trv-media { aspect-ratio: 16 / 9.6; min-height: 0; }
+      .travel-card[data-travel-card="car"], .travel-card[data-travel-card="service"] { grid-column: span 12; }
+      .travel-card[data-travel-card="car"] .trv-media { aspect-ratio: 16 / 9.6; }
+    }
+    @media (max-width: 640px) {
+      .trv-top-in { min-height: 58px; }
+      .trv-brand { font-size: 21px; }
+      .trv-top-cta { min-height: 36px; padding: 8px 13px; font-size: 11.5px; }
+      .trv-hero { min-height: 0; }
+      .trv-hero h1 { font-size: clamp(34px, 10.6vw, 50px); }
+      .trv-hero-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .trv-hero-facts > div { padding: 12px 12px 0 0; }
+      .trv-hero-facts > div + div { padding-left: 0; border-left: 0; }
+      .trv-hero-facts > div:nth-child(even) { padding-left: 12px; border-left: 1px solid rgba(255, 255, 255, .2); }
+      .trv-hero-actions .trv-btn { flex: 1 1 100%; }
+      .travel-card { grid-column: span 12; }
+      .trv-media { aspect-ratio: 4 / 3.4; }
+      .trv-timeline { grid-template-columns: minmax(0, 1fr); }
+      .trv-timeline li:nth-child(2) { border-top: 1px dashed var(--line-2); }
+      .trv-form-row { grid-template-columns: minmax(0, 1fr); }
+      .trv-day-bar { align-items: flex-start; flex-direction: column; }
+      .trv-day-tabs { width: 100%; }
+      .trv-day-tab { flex: 1; padding-inline: 10px; }
+      .trv-day-cta .trv-btn { width: 100%; }
+    }
+    @media (max-width: 380px) {
+      .trv-route-tabs button { padding: 9px 14px; font-size: 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+  </style>
   <script src="data.js" defer></script>
-  <script src="demos.js" defer></script>
 </head>
 <body class="demo-page theme-travel" id="top">
   <a class="skip-link" href="#main">Перейти к содержанию</a>
   <aside data-demo-preview></aside>
-  <header class="d-header">
-    <div class="d-wrap d-header-inner">
-      <a class="d-brand" href="#top"><i data-lucide="mountain-snow" aria-hidden="true"></i> Выше гор</a>
-      <nav class="d-nav" aria-label="Разделы макета">
-        <a href="#trips">Маршруты и авто</a>
-        <a href="#reserve">Даты</a>
+
+  <header class="trv-top">
+    <div class="trv-wrap trv-top-in">
+      <a class="trv-brand" href="#top">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M2 19 9 7l4 6 2.5-3.5L22 19z"/></svg>
+        Выше гор<i>.</i>
+      </a>
+      <nav class="trv-nav" aria-label="Разделы макета">
+        <a href="#routes">Маршруты</a>
+        <a href="#days">По дням</a>
+        <a href="#reserve">Бронирование</a>
       </nav>
-      <a class="d-button d-button-quiet" href="#reserve">Бронировать <i data-lucide="calendar-days" aria-hidden="true"></i></a>
+      <a class="trv-btn trv-top-cta" href="#reserve">Забронировать</a>
     </div>
   </header>
-  <main id="main">
 
-    <section class="travel-hero">
-      <img src="assets/demos/travel.webp" alt="Горная долина и хвойный лес под синим небом" fetchpriority="high">
-      <div class="d-wrap travel-hero-content">
-        <p class="d-kicker"><i data-lucide="map-pin" aria-hidden="true"></i> Выезд из Бишкека</p>
-        <h1>Кыргызстан<br>на ваших условиях</h1>
-        <p class="d-intro">Съездите в Ала-Арчу с группой или возьмите кроссовер и составьте свой маршрут.</p>
-        <a class="d-button" href="#trips">Смотреть маршруты <i data-lucide="arrow-down" aria-hidden="true"></i></a>
+  <main id="main">
+    <section class="trv-hero" aria-labelledby="hero-title">
+      <img class="trv-hero-bg" src="assets/demos/travel.webp" alt="Горная долина и хвойный лес под синим небом" width="1440" height="960" fetchpriority="high">
+      <div class="trv-wrap trv-hero-in">
+        <p class="trv-kicker">Тревел-журнал · выезд из Бишкека · сезон май–октябрь</p>
+        <h1 id="hero-title">Кыргызстан <em>на ваших условиях</em></h1>
+        <p class="trv-hero-lead">Съездите в Ала-Арчу с группой или возьмите кроссовер и составьте свой маршрут. Маршруты по дням, прокат и проверка автомобиля — в одном месте.</p>
+        <div class="trv-hero-actions">
+          <a class="trv-btn trv-btn-accent" href="#routes">Выбрать маршрут <span aria-hidden="true">→</span></a>
+          <a class="trv-btn trv-btn-light" href="#days">Посмотреть по дням</a>
+        </div>
+        <dl class="trv-hero-facts">
+          <div><dt>Маршрутов</dt><dd>4 направления</dd></div>
+          <div><dt>Группы</dt><dd>7–14 человек</dd></div>
+          <div><dt>Автопрокат</dt><dd>4×4 · автомат</dd></div>
+          <div><dt>Подготовка</dt><dd>проверка на СТО</dd></div>
+        </dl>
       </div>
     </section>
-    <section class="d-wrap d-section" id="trips">
-      <div class="d-section-heading"><p class="d-kicker">Маршруты и автопарк</p><h2>Куда вы хотите поехать?</h2></div>
-      <div data-travel-list>
-        <div class="d-toggle" role="group" aria-label="Раздел витрины">
-          <button type="button" data-travel-filter="trip" aria-pressed="true">Маршруты</button>
-          <button type="button" data-travel-filter="car" aria-pressed="false">Автопарк</button>
-          <button type="button" data-travel-filter="service" aria-pressed="false">СТО</button>
+
+    <div class="trv-strip" aria-hidden="true">
+      <div class="trv-wrap">
+        <ul>
+          <li>Иссык-Куль</li>
+          <li>Сон-Куль</li>
+          <li>Ала-Арча</li>
+          <li>Каракол</li>
+          <li>Автопрокат 4×4</li>
+          <li>Проверка перед выездом</li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="trv-routes" id="routes" aria-labelledby="routes-title">
+      <div class="trv-wrap">
+        <div class="trv-sec-head">
+          <p class="trv-kicker">01 — Маршруты</p>
+          <h2 class="trv-h2" id="routes-title">Куда поедем <em>в этот раз</em></h2>
+          <p class="trv-lead">Четыре направления сезона и всё для поездки: трансфер, ночёвки и сопровождение. Нажмите «Забронировать» на карточке — позиция подставится в форму.</p>
         </div>
         <div class="travel-grid">
-          <article class="d-card travel-card" data-travel-card="trip">
-            <img src="assets/demos/travel-lake.webp" alt="Озеро на фоне горных склонов" loading="lazy" decoding="async">
+          <article class="travel-card is-feature" data-travel-card="trip">
+            <div class="trv-media">
+              <img src="assets/demos/travel-lake.webp" alt="Озеро на фоне горных склонов" loading="lazy" decoding="async">
+              <span class="trv-num">Маршрут · всё включено</span>
+            </div>
             <div class="d-card-body">
-              <p class="d-kicker">2 дня · из Бишкека</p><h3>Южный берег Иссык-Куля</h3><p>Сказка, каньон и берег озера. В цену входит трансфер из города.</p>
-              <div class="d-card-line"><strong>6 900 сом / чел.</strong><a class="d-text-link" href="#reserve" data-pick="Южный берег Иссык-Куля">Выбрать <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+              <p class="d-kicker">3 дня · из Бишкека</p>
+              <h3>Южный берег Иссык-Куля</h3>
+              <p>Каньон Сказка, пляжи Тамги и водопады Барскауна. В цену входит трансфер из города и две ночи в гостевом доме.</p>
+              <div class="trv-feature-note"><span>Трансфер включён</span><span>2 ночи в гостевом доме</span><span>Гид на маршруте</span></div>
+              <div class="d-card-line">
+                <strong>6 900 сом / чел.</strong>
+                <button type="button" class="trv-pick" data-pick="Южный берег Иссык-Куля" data-price="6900" data-kind="trip">Забронировать</button>
+              </div>
             </div>
           </article>
-          <article class="d-card travel-card" data-travel-card="trip">
-            <img src="assets/demos/travel-valley.webp" alt="Горный склон и зелёная долина" loading="lazy" decoding="async">
+
+          <article class="travel-card" data-travel-card="trip">
+            <div class="trv-media">
+              <img src="assets/demos/travel.webp" alt="Высокогорная долина с хвойным лесом" loading="lazy" decoding="async" style="object-position: 50% 78%">
+              <span class="trv-num">Маршрут · высокогорье</span>
+            </div>
             <div class="d-card-body">
-              <p class="d-kicker">1 день · из Бишкека</p><h3>Ущелье Ала-Арча</h3><p>Выезд утром, прогулка по ущелью и возвращение к вечеру.</p>
-              <div class="d-card-line"><strong>2 500 сом / чел.</strong><a class="d-text-link" href="#reserve" data-pick="Ущелье Ала-Арча">Выбрать <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+              <p class="d-kicker">3 дня · ночёвка в юртах</p>
+              <h3>Озеро Сон-Куль</h3>
+              <p>Озеро на высоте 3 016 м: перевал Кызарт, конная прогулка вдоль берега и ночь в юрточном лагере.</p>
+              <div class="d-card-line">
+                <strong>7 900 сом / чел.</strong>
+                <button type="button" class="trv-pick" data-pick="Озеро Сон-Куль" data-price="7900" data-kind="trip">Забронировать</button>
+              </div>
             </div>
           </article>
-          <article class="d-card travel-card" data-travel-card="car">
-            <img src="assets/demos/travel-car.webp" alt="Белый кроссовер на дороге в горах" loading="lazy" decoding="async">
+
+          <article class="travel-card" data-travel-card="trip">
+            <div class="trv-media">
+              <img src="assets/demos/travel-valley.webp" alt="Горный склон и зелёная долина" loading="lazy" decoding="async" style="object-position: 50% 42%">
+              <span class="trv-num">Маршрут · ущелье</span>
+            </div>
             <div class="d-card-body">
-              <p class="d-kicker">5 мест · автомат</p><h3>Кроссовер 4×4</h3><p>Выдача в Бишкеке. В стоимость входит до 250 км пробега в сутки.</p>
-              <div class="d-card-line"><strong>5 200 сом / сутки</strong><a class="d-text-link" href="#reserve" data-pick="Кроссовер 4×4">Выбрать <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+              <p class="d-kicker">3 дня · из Бишкека</p>
+              <h3>Ущелье Ала-Арча</h3>
+              <p>Водопад, эко-тропа и радиальный выход к леднику. Выезд из города утром, ночёвки на турбазе в ущелье.</p>
+              <div class="d-card-line">
+                <strong>2 500 сом / чел.</strong>
+                <button type="button" class="trv-pick" data-pick="Ущелье Ала-Арча" data-price="2500" data-kind="trip">Забронировать</button>
+              </div>
             </div>
           </article>
-          <article class="d-card travel-card" data-travel-card="service">
-            
+
+          <article class="travel-card" data-travel-card="trip">
+            <div class="trv-media">
+              <img src="assets/demos/travel-card.webp" alt="Панорама горной долины с хвойным лесом" loading="lazy" decoding="async" style="object-position: 30% 60%">
+              <span class="trv-num">Маршрут · восток</span>
+            </div>
             <div class="d-card-body">
-              <p class="d-kicker">СТО · Бишкек</p><h3>Проверка перед поездкой</h3><p>Проверка шин, тормозов и основных жидкостей перед выездом.</p>
-              <div class="d-card-line"><strong>1 600 сом</strong><a class="d-text-link" href="#reserve" data-pick="Проверка перед поездкой">Выбрать <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+              <p class="d-kicker">3 дня · восточный берег</p>
+              <h3>Каракол и Алтын-Арашан</h3>
+              <p>Северный берег, долина Алтын-Арашан с горячими источниками и рынок Каракола. Ночёвки в гостевом доме.</p>
+              <div class="d-card-line">
+                <strong>8 400 сом / чел.</strong>
+                <button type="button" class="trv-pick" data-pick="Каракол и Алтын-Арашан" data-price="8400" data-kind="trip">Забронировать</button>
+              </div>
             </div>
           </article>
+
+          <article class="travel-card" data-travel-card="car">
+            <div class="trv-media">
+              <img src="assets/demos/travel-car.webp" alt="Белый кроссовер на дороге в горах" loading="lazy" decoding="async">            </div>
+            <div class="d-card-body">
+              <p class="d-kicker">5 мест · автомат</p>
+              <h3>Кроссовер 4×4</h3>
+              <p>Выдача в Бишкеке. В стоимость входит до 250 км пробега в сутки, полная страховка и второй водитель.</p>
+              <div class="d-card-line">
+                <strong>5 200 сом / сутки</strong>
+                <button type="button" class="trv-pick" data-pick="Кроссовер 4×4" data-price="5200" data-kind="car">Забронировать</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="travel-card" data-travel-card="service">
+            <div class="d-card-body">
+              <span class="trv-serv-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.1-.5-.5-2.1z"/></svg>
+              </span>
+              <p class="d-kicker">СТО · Бишкек</p>
+              <h3>Проверка перед поездкой</h3>
+              <p>Проверка шин, тормозов и основных жидкостей перед выездом. Мастер распишет рекомендации, если что-то требует замены.</p>
+              <div class="d-card-line">
+                <strong>1 600 сом</strong>
+                <button type="button" class="trv-pick" data-pick="Проверка перед поездкой" data-price="1600" data-kind="service">Записаться на СТО</button>
+              </div>
+            </div>
+          </article>
+        </div>
+        <p class="trv-fineprint">Фотографии в витрине иллюстративные. Возраст и состав группы уточняются при бронировании.</p>
+      </div>
+    </section>
+
+    <section class="trv-days-sec" id="days" aria-labelledby="days-title">
+      <div class="trv-wrap">
+        <div class="trv-sec-head">
+          <p class="trv-kicker">02 — По дням</p>
+          <h2 class="trv-h2" id="days-title">Маршрут <em>по дням</em></h2>
+          <p class="trv-lead">Выберите направление и день — покажем программу: время, остановки и что входит в поездку.</p>
+        </div>
+        <div class="trv-days" data-days>
+          <div class="trv-route-tabs" role="tablist" aria-label="Выбор маршрута">
+            <button type="button" role="tab" data-route="issyk" aria-selected="true">Иссык-Куль</button>
+            <button type="button" role="tab" data-route="sonkul" aria-selected="false">Сон-Куль</button>
+            <button type="button" role="tab" data-route="alaarcha" aria-selected="false">Ала-Арча</button>
+            <button type="button" role="tab" data-route="karakol" aria-selected="false">Каракол</button>
+          </div>
+          <div class="trv-day-bar">
+            <div class="trv-day-tabs" role="tablist" aria-label="День маршрута" data-day-tabs></div>
+            <p class="trv-day-meta" data-day-meta></p>
+          </div>
+          <div class="trv-day-panel" data-day-panel aria-live="polite"></div>
+          <div class="trv-day-cta">
+            <button type="button" class="trv-btn trv-btn-accent" data-day-book>Забронировать этот маршрут <span aria-hidden="true">→</span></button>
+            <p>Старт из Бишкека · сбор группы утром · места ограничены</p>
+          </div>
         </div>
       </div>
     </section>
-    <section class="d-rule-section" id="reserve">
-      <div class="d-wrap d-split">
-        <div><div class="d-section-heading"><p class="d-kicker">Поездка из Бишкека</p><h2>Выберите даты</h2></div>
-          <p class="d-intro">Цена маршрута указана за участника. Для автопроката стоимость рассчитывается по числу суток между датами.</p>
-          <p class="d-note d-muted">Фотографии в витрине иллюстративные.</p>
+
+    <section class="trv-reserve" id="reserve" aria-labelledby="reserve-title">
+      <div class="trv-wrap trv-reserve-grid">
+        <div>
+          <p class="trv-kicker">03 — Бронирование</p>
+          <h2 class="trv-h2" id="reserve-title">Забронируйте <em>места</em></h2>
+          <p class="trv-reserve-lead">Выберите маршрут или услугу, даты и количество участников — стоимость посчитается автоматически. Бронь действует 24 часа, менеджер свяжется для подтверждения.</p>
+          <div class="trv-paynote">
+            <strong>Оплата онлайн</strong>
+            <p>MBank, О!Деньги, Элкарт и единый Finik QR — оплатить можно сразу при подтверждении брони.</p>
+          </div>
+          <ul class="trv-res-facts">
+            <li><span>Группы</span><strong>7–14 человек</strong></li>
+            <li><span>Автопрокат</span><strong>от 2 суток · до 250 км в сутки</strong></li>
+            <li><span>Проверка на СТО</span><strong>по записи, 60 минут</strong></li>
+          </ul>
         </div>
-        
-      <form class="d-panel d-form" data-confirm="Демо-бронирование оформлено." data-travel-booking>
-        <div><h3>Бронирование</h3><p class="d-muted">Укажите дату начала. Для проката выберите также дату возврата.</p></div>
-        <label class="d-field">Маршрут, авто или СТО<select name="item" data-choice><option data-price="6900" data-kind="trip">Южный берег Иссык-Куля</option><option data-price="2500" data-kind="trip">Ущелье Ала-Арча</option><option data-price="5200" data-kind="car">Кроссовер 4×4</option><option data-price="1600" data-kind="service">Проверка перед поездкой</option></select></label>
-        <div class="d-fields"><label class="d-field">Дата начала<input type="date" name="date" data-lead="0" required></label><div data-return><label class="d-field">Дата возврата<input type="date" name="return" data-lead="1" required></label></div></div>
-        <label class="d-field" data-guests>Участники<select name="guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
-        <p class="d-summary" data-travel-total aria-live="polite">6 900 сом · 1 участник</p>
-        <button class="d-button" type="submit">Подтвердить бронь <i data-lucide="arrow-right" aria-hidden="true"></i></button>
-        <p class="d-status" data-status role="status"></p>
-      </form>
+        <form class="trv-form" id="reserve-form" novalidate>
+          <div class="trv-form-head">
+            <h3>Форма брони</h3>
+            <p>Все поля обязательны. Время указано по Бишкеку.</p>
+          </div>
+          <div class="trv-field">
+            <label for="trv-item">Маршрут или услуга</label>
+            <select id="trv-item" name="item">
+              <option data-price="6900" data-kind="trip" selected>Южный берег Иссык-Куля</option>
+              <option data-price="2500" data-kind="trip">Ущелье Ала-Арча</option>
+              <option data-price="5200" data-kind="car">Кроссовер 4×4</option>
+              <option data-price="1600" data-kind="service">Проверка перед поездкой</option>
+            </select>
+          </div>
+          <div class="trv-form-row">
+            <div class="trv-field">
+              <label for="trv-date">Дата выезда</label>
+              <input id="trv-date" type="date" name="date" required>
+            </div>
+            <div class="trv-field">
+              <label for="trv-return">Дата возврата</label>
+              <input id="trv-return" type="date" name="return" required>
+            </div>
+          </div>
+          <div class="trv-form-row">
+            <div class="trv-field">
+              <label for="trv-guests">Участники</label>
+              <select id="trv-guests" name="guests">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+              </select>
+            </div>
+            <div class="trv-field">
+              <label for="trv-payment">Оплата</label>
+              <select id="trv-payment" name="payment">
+                <option>MBank</option>
+                <option>О!Деньги</option>
+                <option>Элкарт</option>
+                <option selected>единый Finik QR</option>
+              </select>
+            </div>
+          </div>
+          <p class="trv-total" data-travel-total aria-live="polite"></p>
+          <p class="trv-hint">Цена маршрута указана за участника. Для автопроката стоимость рассчитывается по числу суток между датами.</p>
+          <button type="submit" class="trv-btn">Забронировать места <span aria-hidden="true">→</span></button>
+          <p class="trv-status" data-status role="status"></p>
+        </form>
       </div>
     </section>
   </main>
-  <footer class="d-footer">
-    <div class="d-wrap d-footer-inner">
-      <div><a class="d-brand" href="#top"><i data-lucide="mountain-snow" aria-hidden="true"></i> Выше гор</a><p>Поездки, прокат и проверка автомобиля · Кыргызстан</p></div>
-      <div class="d-footer-links"><a href="https://unsplash.com/">Фото с Unsplash</a><a href="solutions.html">Все макеты студии <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+
+  <footer class="trv-footer">
+    <div class="trv-wrap trv-foot-in">
+      <div>
+        <a class="trv-brand" href="#top">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M2 19 9 7l4 6 2.5-3.5L22 19z"/></svg>
+          Выше гор<i>.</i>
+        </a>
+        <p>Поездки, прокат и проверка автомобиля · Кыргызстан</p>
+      </div>
+      <div class="trv-foot-links">
+        <a href="https://unsplash.com/">Фото с Unsplash</a>
+        <a href="solutions.html">Все макеты студии <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      function setDpH() {
+        var bar = document.querySelector(".demo-preview");
+        document.documentElement.style.setProperty("--dp-h", (bar ? bar.offsetHeight : 0) + "px");
+      }
+      function fmt(n) {
+        n = Math.round(Number(n) || 0);
+        return (typeof somFormat !== "undefined" ? somFormat.format(n) : String(n)) + " сом";
+      }
+      function plural(n, a) {
+        var m = Math.abs(n) % 100, m1 = m % 10;
+        if (m > 10 && m < 20) return a[2];
+        if (m1 > 1 && m1 < 5) return a[1];
+        if (m1 === 1) return a[0];
+        return a[2];
+      }
+      var ROUTES = {
+        issyk: {
+          short: "Иссык-Куль",
+          option: "Южный берег Иссык-Куля",
+          price: 6900,
+          meta: "2 ночи в гостевом доме · 260 км от Бишкека",
+          days: [
+            { theme: "Дорога и каньон Сказка", items: [
+              ["07:00", "Выезд из Бишкека", "Сбор группы в центре города, кофе и завтрак в дорогу."],
+              ["10:30", "Каньон Сказка", "Красные скалы и прогулка по дну каньона — вход включён."],
+              ["13:30", "Обед в Боконбаево", "Домашняя кухня у озера и свежие лепёшки из тандыра."],
+              ["17:00", "Заселение в Тамге", "Гостевой дом в яблоневом саду, вечер свободный."]
+            ] },
+            { theme: "Озеро и ягодные сады", items: [
+              ["09:00", "Пляж Тамга", "Купание и свободное время у воды."],
+              ["13:00", "Ягодные сады", "Экскурсия по саду и дегустация варенья из местных ягод."],
+              ["18:30", "Закат на берегу", "Пикник с видом на заснеженные вершины."]
+            ] },
+            { theme: "Водопады и возвращение", items: [
+              ["08:30", "Ущелье Барскаун", "Водопады «Слёзы барса» и лёгкий треккинг."],
+              ["12:30", "Обед и рынок", "Свободное время в Боконбаево: мёд, кумыс, сувениры."],
+              ["15:00", "Возвращение в Бишкек", "Приезд в город к 20:00, трансфер до места сбора."]
+            ] }
+          ]
+        },
+        sonkul: {
+          short: "Сон-Куль",
+          option: "Озеро Сон-Куль",
+          price: 7900,
+          meta: "2 ночи в юрточном лагере · 3 016 м над уровнем моря",
+          days: [
+            { theme: "Перевал Кызарт", items: [
+              ["08:00", "Выезд из Бишкека", "Сбор группы, инструктаж и выезд в сторону Кочкора."],
+              ["11:00", "Перевал Кызарт, 2 664 м", "Остановка на панораму и фото у перевала."],
+              ["14:00", "Озеро Сон-Куль", "Приезд в юрточный лагерь, размещение и обед."],
+              ["18:00", "Закат у воды", "Свободное время и чай с горными травами."]
+            ] },
+            { theme: "Конный день", items: [
+              ["09:00", "Конная прогулка", "Два часа верхом вдоль берега, инструктаж для новичков."],
+              ["13:00", "Обед в лагере", "Шорпо и лепёшки, приготовленные на месте."],
+              ["16:00", "Наблюдение за птицами", "На озере гнездятся горные гуси и журавли-красавки."],
+              ["20:00", "Звёздное небо", "Вечер у костра вдали от городской подсветки."]
+            ] },
+            { theme: "Утро в горах", items: [
+              ["08:00", "Утренний туман", "Прогулка к смотровой площадке и фото на рассвете."],
+              ["11:00", "Выезд из лагеря", "Сборы и обратная дорога через Кочкор."],
+              ["15:00", "Обед в Кочкоре", "Остановка в городке, свободное время."],
+              ["19:00", "Бишкек", "Возвращение в город."]
+            ] }
+          ]
+        },
+        alaarcha: {
+          short: "Ала-Арча",
+          option: "Ущелье Ала-Арча",
+          price: 2500,
+          meta: "2 ночи на турбазе в ущелье · 40 км от Бишкека",
+          days: [
+            { theme: "Въезд в ущелье", items: [
+              ["08:30", "Выезд из Бишкека", "Дорога до ущелья занимает около часа."],
+              ["10:00", "Эко-тропа", "Лёгкая прогулка по ущелью вдоль реки Ала-Арча."],
+              ["13:00", "Обед на турбазе", "Заселение и свободное время."],
+              ["16:00", "Водопад", "Выход к водопаду на реке Адыгене вместе с гидом."]
+            ] },
+            { theme: "К леднику", items: [
+              ["07:30", "Завтрак и выход", "Радиальный маршрут к морене ледника, с собой — перекус и вода."],
+              ["13:00", "Пикник в горах", "Привал с видом на вершины ущелья."],
+              ["17:00", "Возвращение на турбазу", "Отдых, баня по желанию."]
+            ] },
+            { theme: "Утро и возвращение", items: [
+              ["09:00", "Смотровая площадка", "Короткая прогулка перед выездом."],
+              ["11:00", "Выезд", "Сборы и выезд из ущелья."],
+              ["13:00", "Бишкек", "Приезд в город после обеда."]
+            ] }
+          ]
+        },
+        karakol: {
+          short: "Каракол",
+          option: "Каракол и Алтын-Арашан",
+          price: 8400,
+          meta: "2 ночи в гостевом доме · 400 км от Бишкека",
+          days: [
+            { theme: "Северный берег", items: [
+              ["07:00", "Выезд из Бишкека", "Сбор группы и выезд по северному берегу."],
+              ["10:00", "Чолпон-Ата", "Культурный центр «Рух Ордо» и набережная."],
+              ["13:00", "Обед по пути", "Кафе у озера, свободное время."],
+              ["17:00", "Каракол", "Заселение в гостевой дом и вечерняя прогулка по городу."]
+            ] },
+            { theme: "Долина Алтын-Арашан", items: [
+              ["08:00", "Дорога в ущелье", "Внедорожный подъём вдоль горной реки."],
+              ["10:30", "Горячие источники", "Треккинг к источникам или верхом — по желанию."],
+              ["14:00", "Обед в долине", "Пикник с видом на водопад."],
+              ["18:00", "Возвращение в Каракол", "Свободный вечер в городе."]
+            ] },
+            { theme: "Источники и дорога домой", items: [
+              ["09:00", "Ак-Суу", "Тёплые источники и отдых после треккинга."],
+              ["12:00", "Обед и рынок", "Свободное время: мёд, травы, сувениры."],
+              ["14:00", "Выезд в Бишкек", "Обратная дорога вдоль озера."],
+              ["21:00", "Бишкек", "Приезд в город."]
+            ] }
+          ]
+        }
+      };
+
+      document.addEventListener("DOMContentLoaded", function () {
+        setDpH();
+        window.addEventListener("resize", function () { setDpH(); setTimeout(setDpH, 120); });
+        window.addEventListener("load", setDpH);
+        if (window.ResizeObserver) { var dpBar = document.querySelector(".demo-preview"); if (dpBar) new ResizeObserver(setDpH).observe(dpBar); }
+
+        /* ---------- форма бронирования ---------- */
+        var form = document.getElementById("reserve-form");
+        var itemSel = form ? form.querySelector('select[name="item"]') : null;
+        var dateInp = form ? form.querySelector('input[name="date"]') : null;
+        var retInp = form ? form.querySelector('input[name="return"]') : null;
+        var guestsSel = form ? form.querySelector('select[name="guests"]') : null;
+        var paySel = form ? form.querySelector('select[name="payment"]') : null;
+        var totalEl = form ? form.querySelector("[data-travel-total]") : null;
+        var status = form ? form.querySelector("[data-status]") : null;
+        var reserveSec = document.getElementById("reserve");
+
+        function iso(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+        function addDays(d, n) { var x = new Date(d.getTime()); x.setDate(x.getDate() + n); return x; }
+        function parseDate(v) { var t = new Date(v + "T00:00:00"); return isNaN(t.getTime()) ? null : t; }
+        function curOption() {
+          var o = itemSel && itemSel.options[itemSel.selectedIndex];
+          return o ? { name: o.textContent.trim(), price: Number(o.dataset.price) || 0, kind: o.dataset.kind || "trip" } : { name: "", price: 0, kind: "trip" };
+        }
+        function daysBetween(a, b) {
+          if (!a || !b) return 1;
+          var n = Math.round((b - a) / 86400000);
+          return n > 0 ? n : 1;
+        }
+        function quote() {
+          var o = curOption();
+          var guests = Math.max(1, parseInt(guestsSel ? guestsSel.value : "1", 10) || 1);
+          var d1 = parseDate(dateInp ? dateInp.value : "");
+          var d2 = parseDate(retInp ? retInp.value : "");
+          var days = daysBetween(d1, d2);
+          var total = o.price, detail = "";
+          if (o.kind === "trip") { total = o.price * guests; detail = guests + " чел."; }
+          else if (o.kind === "car") { total = o.price * days; detail = days + " " + plural(days, ["сутки", "суток", "суток"]); }
+          return { name: o.name, kind: o.kind, price: o.price, guests: guests, days: days, total: total, detail: detail, d1: d1, d2: d2 };
+        }
+        function sync() {
+          if (!totalEl) return;
+          var q = quote();
+          totalEl.textContent = "Итого: " + fmt(q.total) + " — " + q.name + (q.detail ? ", " + q.detail : "");
+        }
+        function pickToReserve(name, price, kind) {
+          if (!form || !itemSel || !name) return;
+          var opt = null;
+          Array.prototype.forEach.call(itemSel.options, function (o) {
+            if (o.textContent.trim() === name) opt = o;
+          });
+          if (!opt) {
+            opt = document.createElement("option");
+            opt.textContent = name;
+            opt.dataset.price = String(price || 0);
+            opt.dataset.kind = kind || "trip";
+            itemSel.appendChild(opt);
+          }
+          itemSel.value = name;
+          sync();
+          if (reserveSec && reserveSec.scrollIntoView) reserveSec.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        if (form && itemSel && dateInp && retInp && guestsSel) {
+          var now = new Date();
+          var todayIso = iso(now);
+          dateInp.min = todayIso;
+          retInp.min = todayIso;
+          if (!dateInp.value) dateInp.value = iso(addDays(now, 3));
+          if (!retInp.value) retInp.value = iso(addDays(now, 5));
+          if (retInp.value < dateInp.value) retInp.value = dateInp.value;
+
+          itemSel.addEventListener("change", sync);
+          guestsSel.addEventListener("change", sync);
+          dateInp.addEventListener("change", function () {
+            retInp.min = dateInp.value || todayIso;
+            if (retInp.value && dateInp.value && retInp.value < dateInp.value) retInp.value = dateInp.value;
+            sync();
+          });
+          retInp.addEventListener("change", function () {
+            if (dateInp.value && retInp.value && retInp.value < dateInp.value) retInp.value = dateInp.value;
+            sync();
+          });
+
+          form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            status.classList.remove("is-ok", "is-err");
+            var q = quote();
+            if (!q.d1 || !q.d2) {
+              status.textContent = "Укажите дату выезда и дату возврата.";
+              status.classList.add("is-err");
+              return;
+            }
+            if (q.d2 < q.d1) {
+              status.textContent = "Дата возврата не может быть раньше даты выезда.";
+              status.classList.add("is-err");
+              retInp.focus();
+              return;
+            }
+            var fd = function (d) { return d.toLocaleDateString("ru-RU", { day: "numeric", month: "long" }); };
+            var span = "";
+            if (q.kind === "trip") span = " · " + q.guests + " чел.";
+            else if (q.kind === "car") span = " · " + q.days + " " + plural(q.days, ["сутки", "суток", "суток"]);
+            status.textContent = "Демо-бронирование оформлено: " + q.name + " · " + fd(q.d1) + " — " + fd(q.d2) + span + " · итого " + fmt(q.total) + " · оплата — " + paySel.value + ". Менеджер свяжется с вами для подтверждения брони.";
+            status.classList.add("is-ok");
+          });
+          sync();
+        }
+
+        var grid = document.querySelector(".travel-grid");
+        if (grid) {
+          grid.addEventListener("click", function (e) {
+            var pick = e.target.closest("[data-pick]");
+            if (!pick) return;
+            pickToReserve(pick.getAttribute("data-pick"), pick.getAttribute("data-price"), pick.getAttribute("data-kind"));
+          });
+        }
+
+        /* ---------- маршрут по дням ---------- */
+        var daysWrap = document.querySelector("[data-days]");
+        if (daysWrap) {
+          var routeBtns = daysWrap.querySelectorAll("[data-route]");
+          var dayTabs = daysWrap.querySelector("[data-day-tabs]");
+          var dayMeta = daysWrap.querySelector("[data-day-meta]");
+          var panel = daysWrap.querySelector("[data-day-panel]");
+          var bookBtn = daysWrap.querySelector("[data-day-book]");
+          var cur = { route: "issyk", day: 0 };
+
+          var render = function () {
+            var r = ROUTES[cur.route] || ROUTES.issyk;
+            if (cur.day >= r.days.length) cur.day = 0;
+            routeBtns.forEach(function (b) {
+              b.setAttribute("aria-selected", String(b.dataset.route === cur.route));
+            });
+            dayTabs.innerHTML = "";
+            r.days.forEach(function (d, i) {
+              var b = document.createElement("button");
+              b.type = "button";
+              b.className = "trv-day-tab";
+              b.setAttribute("role", "tab");
+              b.setAttribute("aria-selected", String(i === cur.day));
+              b.textContent = "День " + (i + 1);
+              b.addEventListener("click", function () { cur.day = i; render(); });
+              dayTabs.appendChild(b);
+            });
+            if (dayMeta) dayMeta.textContent = r.short + " · " + r.days.length + " " + plural(r.days.length, ["день", "дня", "дней"]) + " · " + r.meta;
+            panel.innerHTML = "";
+            var d = r.days[cur.day];
+            var head = document.createElement("h3");
+            head.className = "trv-day-title";
+            head.textContent = "День " + (cur.day + 1) + " — " + d.theme;
+            panel.appendChild(head);
+            var ol = document.createElement("ol");
+            ol.className = "trv-timeline";
+            d.items.forEach(function (it) {
+              var li = document.createElement("li");
+              var tm = document.createElement("span");
+              tm.className = "trv-time";
+              tm.textContent = it[0];
+              var box = document.createElement("div");
+              var t = document.createElement("strong");
+              t.textContent = it[1];
+              var p = document.createElement("p");
+              p.textContent = it[2];
+              box.appendChild(t);
+              box.appendChild(p);
+              li.appendChild(tm);
+              li.appendChild(box);
+              ol.appendChild(li);
+            });
+            panel.appendChild(ol);
+          };
+          routeBtns.forEach(function (b) {
+            b.addEventListener("click", function () {
+              cur.route = b.dataset.route;
+              cur.day = 0;
+              render();
+            });
+          });
+          if (bookBtn) {
+            bookBtn.addEventListener("click", function () {
+              var r = ROUTES[cur.route] || ROUTES.issyk;
+              pickToReserve(r.option, r.price, "trip");
+            });
+          }
+          render();
+        }
+      });
+    })();
+  </script>
   <script src="admin.js"></script>
 </body>
 </html>

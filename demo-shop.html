@@ -4,110 +4,607 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Полка — шоурум одежды и аксессуаров</title>
-  <meta name="description" content="Базовая одежда и аксессуары в Бишкеке. Выберите размер, соберите корзину и откройте демо-онлайн-оплату.">
+  <meta name="description" content="Базовый гардероб и аксессуары в Бишкеке. Выберите размер и цвет, соберите корзину и оформите заказ с онлайн-оплатой.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_KG">
   <meta property="og:title" content="Полка — шоурум одежды и аксессуаров">
-  <meta property="og:description" content="Базовая одежда и аксессуары в Бишкеке. Выберите размер, соберите корзину и откройте демо-онлайн-оплату.">
+  <meta property="og:description" content="Базовый гардероб и аксессуары в Бишкеке. Выберите размер и цвет, соберите корзину и оформите заказ с онлайн-оплатой.">
   <meta property="og:image" content="assets/demos/shop-card.webp">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Полка — шоурум одежды и аксессуаров">
-  <meta name="twitter:description" content="Базовая одежда и аксессуары в Бишкеке. Выберите размер, соберите корзину и откройте демо-онлайн-оплату.">
+  <meta name="twitter:description" content="Базовый гардероб и аксессуары в Бишкеке. Выберите размер и цвет, соберите корзину и оформите заказ с онлайн-оплатой.">
   <meta name="twitter:image" content="assets/demos/shop-card.webp">
+  <meta name="theme-color" content="#f2efe9">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Roboto:wdth,wght@75,700;75,800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Manrope:wght@500;600;700;800&amp;family=Oswald:wght@500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.compiled.css">
-  <link rel="stylesheet" href="demos.css">
-  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" data-lucide-script async></script>
+  <style>
+    :root { --dp-h: 65px; --bone: #f2efe9; --paper: #f8f6f1; --ink: #141414; --muted: #6b675f; --line: #d6d1c7; --accent: #d98a3d; --accent-ink: #1c1208; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--dp-h) + 66px); }
+    body { margin: 0; background: var(--bone); color: var(--ink); font: 500 15px/1.62 Manrope, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    button, select, input { font: inherit; color: inherit; }
+    h1, h2, h3, p, figure, ul, dl, dd { margin: 0; }
+    [hidden] { display: none !important; }
+    ::selection { background: var(--ink); color: var(--paper); }
+    body :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .wrap { width: min(100% - clamp(32px, 7vw, 96px), 1240px); margin-inline: auto; }
+    .kicker { font: 600 10.5px/1.4 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+
+    /* header */
+    .shop-top { position: sticky; top: var(--dp-h); z-index: 30; background: rgba(242, 239, 233, .94); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-bottom: 1px solid var(--ink); }
+    .top-in { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; min-height: 64px; }
+    .shop-brand { font: 700 26px/1 Oswald, Manrope, sans-serif; letter-spacing: .05em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+    .shop-brand sup { font: 600 10px Manrope, sans-serif; letter-spacing: 0; vertical-align: top; margin-left: 2px; }
+    .top-nav { display: flex; align-items: center; gap: clamp(14px, 2.2vw, 30px); font: 600 12.5px Manrope, sans-serif; letter-spacing: .04em; text-transform: uppercase; }
+    .top-nav a { color: var(--muted); text-decoration: none; }
+    .top-nav a:hover { color: var(--ink); }
+    .top-cart { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 16px; border: 1px solid var(--ink); border-radius: 999px; background: transparent; font: 700 12px Manrope, sans-serif; letter-spacing: .04em; text-transform: uppercase; cursor: pointer; white-space: nowrap; transition: background .18s, color .18s; }
+    .top-cart:hover { background: var(--ink); color: var(--paper); }
+    .top-cart b { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: var(--ink); color: var(--paper); font: 800 11px Manrope, sans-serif; }
+    .top-cart:hover b { background: var(--accent); color: var(--accent-ink); }
+
+    /* lookbook hero */
+    .look { padding-block: clamp(16px, 2.4vw, 30px) clamp(34px, 4.6vw, 64px); }
+    .look-in { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, .68fr); gap: clamp(20px, 3vw, 46px); align-items: stretch; }
+    .look-main { position: relative; min-height: clamp(400px, 56vw, 620px); margin: 0; overflow: hidden; background: #d9d4ca; }
+    .look-main img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+    .look-tag { position: absolute; top: 14px; left: 14px; padding: 6px 10px; background: var(--paper); color: var(--ink); font: 600 10px "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; }
+    .look-copy { display: flex; flex-direction: column; justify-content: center; gap: 16px; min-width: 0; }
+    .look-copy h1 { font: 700 clamp(40px, 5.4vw, 78px)/.98 Oswald, Manrope, sans-serif; letter-spacing: .005em; text-transform: uppercase; }
+    .look-copy h1 em { font-style: normal; color: var(--accent); }
+    .look-copy > p:not(.kicker) { max-width: 36ch; font-size: 14.5px; line-height: 1.66; color: var(--muted); }
+    .look-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 2px; }
+    .btn-dark { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 24px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); font: 700 12.5px Manrope, sans-serif; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background .18s, border-color .18s, color .18s; }
+    .btn-dark:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .link-line { padding-bottom: 3px; border-bottom: 1px solid var(--ink); font: 700 12.5px Manrope, sans-serif; letter-spacing: .03em; text-decoration: none; }
+    .link-line:hover { color: var(--accent); border-color: var(--accent); }
+    .look-facts { display: flex; flex-wrap: wrap; gap: 12px clamp(18px, 2.4vw, 32px); margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .look-facts dt { font: 600 9.5px "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    .look-facts dd { margin-top: 3px; font: 600 17px/1.1 Oswald, Manrope, sans-serif; letter-spacing: .04em; text-transform: uppercase; }
+
+    /* catalog */
+    .catalog { padding-block: 0 clamp(46px, 5.6vw, 88px); }
+    .cat-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 24px; margin-bottom: clamp(18px, 2.6vw, 32px); padding-bottom: 14px; border-bottom: 1px solid var(--ink); }
+    .cat-head h2 { margin-top: 6px; font: 600 clamp(28px, 3.6vw, 46px)/1.02 Oswald, Manrope, sans-serif; letter-spacing: .015em; text-transform: uppercase; }
+    .cat-note { max-width: 340px; font-size: 12.5px; line-height: 1.5; color: var(--muted); text-align: right; }
+    .shop-products { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.2vw, 30px); align-items: start; }
+    .product-card { display: block; min-width: 0; }
+    .p-media { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #e4dfd6; }
+    .p-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: transform .55s cubic-bezier(.2, .7, .2, 1); }
+    .product-card:hover .p-media img { transform: scale(1.035); }
+    .p-index { position: absolute; top: 10px; left: 10px; padding: 5px 8px; background: var(--paper); font: 600 10px "JetBrains Mono", monospace; letter-spacing: .12em; }
+    .d-card-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; row-gap: 3px; align-items: baseline; padding-top: 12px; }
+    .d-muted { grid-column: 1 / -1; font: 600 9.5px "JetBrains Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    .d-card-body h3 { grid-column: 1; font: 800 16px/1.28 Manrope, sans-serif; letter-spacing: -.01em; }
+    .d-card-body > strong { grid-column: 2; justify-self: end; font: 800 15px Manrope, sans-serif; white-space: nowrap; }
+    .p-opts { grid-column: 1 / -1; display: grid; gap: 10px; margin-top: 9px; padding-top: 10px; border-top: 1px solid var(--line); }
+    .opt-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; }
+    .opt-label { font: 600 9.5px "JetBrains Mono", monospace; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); }
+    .opt-side { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+    .opt-val { font: 600 12px Manrope, sans-serif; color: var(--ink); white-space: nowrap; }
+    .swatches { display: inline-flex; align-items: center; gap: 7px; }
+    .swatch { width: 24px; height: 24px; padding: 0; border-radius: 50%; border: 1px solid rgba(20, 20, 20, .28); background: var(--sw, #ccc); cursor: pointer; transition: transform .15s; }
+    .swatch:hover { transform: scale(1.1); }
+    .swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bone), 0 0 0 3.5px var(--ink); }
+    .v-src { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+    .sizes { display: inline-flex; flex-wrap: wrap; justify-content: flex-end; gap: 5px; }
+    .size-btn { min-width: 38px; min-height: 34px; padding: 6px 9px; border: 1px solid var(--line); border-radius: 2px; background: transparent; font: 700 11.5px Manrope, sans-serif; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+    .size-btn:hover { border-color: var(--ink); }
+    .size-btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+    .add-btn { grid-column: 1 / -1; min-height: 46px; margin-top: 10px; padding: 11px 16px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); font: 700 12.5px Manrope, sans-serif; letter-spacing: .07em; text-transform: uppercase; cursor: pointer; transition: background .18s, border-color .18s, color .18s; }
+    .add-btn:hover, .add-btn.is-added { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    @media (min-width: 960px) {
+      .shop-products .product-card:nth-child(3n+2) { margin-top: clamp(24px, 3.4vw, 46px); }
+    }
+
+    /* delivery band */
+    .delivery { padding-block: clamp(34px, 4.4vw, 62px); background: var(--ink); color: #f2efe9; }
+    .delivery-in { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(20px, 3.4vw, 56px); align-items: start; }
+    .delivery .kicker { color: var(--accent); }
+    .delivery h2 { margin-top: 8px; font: 600 clamp(26px, 3.2vw, 42px)/1.04 Oswald, Manrope, sans-serif; letter-spacing: .015em; text-transform: uppercase; }
+    .del-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; }
+    .del-cols h3 { font: 600 16px/1.2 Oswald, Manrope, sans-serif; letter-spacing: .05em; text-transform: uppercase; color: var(--accent); }
+    .del-cols p { margin-top: 6px; font-size: 13.5px; line-height: 1.62; color: #cfc9be; }
+    .del-pay { grid-column: 1 / -1; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .16); font: 600 13px/1.55 Manrope, sans-serif; color: #f2efe9; }
+    .del-pay span { color: var(--accent); }
+
+    /* footer */
+    .shop-footer { padding-block: 22px 28px; border-top: 1px solid var(--ink); background: var(--bone); }
+    .foot-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; }
+    .foot-in p { font-size: 12.5px; color: var(--muted); }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 12.5px; font-weight: 700; }
+    .foot-links a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .foot-links a:hover { color: var(--accent); }
+
+    /* off-canvas cart */
+    .drawer { position: fixed; inset: 0 0 0 auto; width: min(100%, 430px); max-width: none; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0; border: 0; border-left: 1px solid var(--ink); background: var(--paper); color: var(--ink); overflow: hidden; }
+    .drawer[open] { display: flex; flex-direction: column; animation: drawerIn .28s cubic-bezier(.22, .7, .2, 1); }
+    .drawer::backdrop { background: rgba(16, 15, 13, .52); }
+    @keyframes drawerIn { from { transform: translateX(100%); } to { transform: none; } }
+    .drawer-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 18px 22px 14px; border-bottom: 1px solid var(--ink); }
+    .drawer-head h2 { margin-top: 5px; font: 600 26px/1 Oswald, Manrope, sans-serif; letter-spacing: .03em; text-transform: uppercase; }
+    .drawer-head h2 span { color: var(--accent); }
+    .drawer-close { flex: none; width: 38px; height: 38px; border: 1px solid var(--ink); border-radius: 50%; background: transparent; font-size: 19px; line-height: 1; cursor: pointer; transition: background .15s, color .15s; }
+    .drawer-close:hover { background: var(--ink); color: var(--paper); }
+    .drawer-body { flex: 1; overflow-y: auto; display: grid; gap: 14px; align-content: start; padding: 16px 22px; }
+    .drawer-empty { font-size: 13.5px; line-height: 1.6; color: var(--muted); }
+    .dlist { list-style: none; margin: 0; padding: 0; display: grid; }
+    .dlist:empty { display: none; }
+    .ditem { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .ditem:first-child { padding-top: 0; }
+    .ditem > img { width: 64px; height: 80px; object-fit: cover; background: #e4dfd6; }
+    .ditem-info { display: grid; gap: 2px; min-width: 0; }
+    .ditem-info strong { font: 800 13.5px/1.3 Manrope, sans-serif; }
+    .ditem-info small { font-size: 11.5px; line-height: 1.45; color: var(--muted); }
+    .qty { display: flex; align-items: center; gap: 7px; margin-top: 5px; }
+    .qty button { width: 28px; height: 28px; border: 1px solid var(--ink); border-radius: 50%; background: transparent; font-size: 14px; line-height: 1; cursor: pointer; transition: background .15s, color .15s; }
+    .qty button:hover { background: var(--ink); color: var(--paper); }
+    .qty span { min-width: 16px; text-align: center; font: 800 12.5px Manrope, sans-serif; }
+    .qty .rm { width: auto; height: auto; padding: 4px 2px; border: 0; border-radius: 0; background: transparent; font: 600 11px Manrope, sans-serif; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+    .qty .rm:hover { background: transparent; color: var(--ink); }
+    .ditem-sum { font: 800 13px Manrope, sans-serif; white-space: nowrap; text-align: right; }
+    .drawer-opts { display: grid; gap: 12px; }
+    .opt-block { min-width: 0; margin: 0; padding: 0; border: 0; }
+    .opt-block legend { margin-bottom: 8px; padding: 0; font: 600 9.5px "JetBrains Mono", monospace; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); }
+    .pills { display: flex; flex-wrap: wrap; gap: 7px; }
+    .pills label { position: relative; cursor: pointer; }
+    .pills input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .pills span { display: inline-flex; align-items: center; min-height: 36px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 2px; background: transparent; font: 700 12px Manrope, sans-serif; white-space: nowrap; transition: background .15s, color .15s, border-color .15s; }
+    .pills input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+    .pills input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .drawer-qr { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--ink); background: var(--bone); }
+    .drawer-qr img { flex: none; width: 100px; height: 100px; padding: 5px; background: #fff; border: 1px solid var(--line); }
+    .drawer-qr p { font-size: 12px; line-height: 1.5; color: var(--muted); }
+    .drawer-qr strong { display: block; margin-bottom: 2px; font: 800 12.5px Manrope, sans-serif; color: var(--ink); }
+    .drawer-status { font: 600 13px/1.55 Manrope, sans-serif; color: var(--ink); }
+    .drawer-status:empty { display: none; }
+    .drawer-status.is-ok { padding: 11px 12px; border: 1px solid var(--ink); background: var(--bone); }
+    .drawer-foot { display: grid; gap: 10px; padding: 14px 22px calc(16px + env(safe-area-inset-bottom)); border-top: 1px solid var(--ink); background: var(--paper); }
+    .drawer-total { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+    .drawer-total span { font: 600 10px "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    .drawer-total strong { font: 800 19px Manrope, sans-serif; white-space: nowrap; }
+    .pay-btn { min-height: 50px; padding: 13px 18px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); font: 700 13px Manrope, sans-serif; letter-spacing: .07em; text-transform: uppercase; cursor: pointer; transition: background .18s, border-color .18s, color .18s; }
+    .pay-btn:not(:disabled):hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .pay-btn:disabled { opacity: .4; cursor: default; }
+
+    @media (max-width: 980px) {
+      .look-in { grid-template-columns: minmax(0, 1fr); }
+      .look-main { min-height: 0; aspect-ratio: 16 / 10; }
+      .look-copy { gap: 12px; }
+      .delivery-in { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 900px) {
+      .shop-products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .top-nav { display: none; }
+    }
+    @media (max-width: 600px) {
+      .top-in { min-height: 56px; }
+      .shop-brand { font-size: 22px; }
+      .top-cart { min-height: 36px; padding: 7px 12px; font-size: 11px; }
+      .look-main { aspect-ratio: 4 / 5; }
+      .look-copy h1 { font-size: clamp(38px, 11.4vw, 52px); }
+      .cat-note { text-align: left; }
+      .shop-products { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+      .p-media { aspect-ratio: 4 / 4.4; }
+      .del-cols { grid-template-columns: minmax(0, 1fr); }
+      .drawer-head, .drawer-body, .drawer-foot { padding-inline: 16px; }
+    }
+    @media (max-width: 380px) {
+      .look-facts { gap: 10px 16px; }
+      .opt-row { flex-wrap: wrap; }
+    }
+  </style>
   <script src="data.js" defer></script>
-  <script src="demos.js" defer></script>
 </head>
 <body class="demo-page theme-shop" id="top">
   <a class="skip-link" href="#main">Перейти к содержанию</a>
   <aside data-demo-preview></aside>
-  <header class="d-header">
-    <div class="d-wrap d-header-inner">
-      <a class="d-brand" href="#top">ПОЛКА<span>®</span></a>
-      <nav class="d-nav" aria-label="Разделы макета">
-        <a href="#collection">Каталог</a>
+
+  <header class="shop-top">
+    <div class="wrap top-in">
+      <a class="shop-brand" href="#top">ПОЛКА<sup>®</sup></a>
+      <nav class="top-nav" aria-label="Разделы макета">
+        <a href="#collection">Коллекция</a>
         <a href="#delivery">Получение</a>
       </nav>
-      <a class="d-button d-button-quiet" href="#cart">Корзина <i data-lucide="shopping-bag" aria-hidden="true"></i></a>
+      <button type="button" class="top-cart" data-drawer-open aria-haspopup="dialog">Корзина <b data-top-count>0</b></button>
     </div>
   </header>
-  <main id="main">
 
-    <section class="shop-hero">
-      <img src="assets/demos/shop.webp" alt="Стойки с повседневной одеждой в шоуруме" fetchpriority="high">
-      <div class="d-wrap shop-hero-content">
-        <p class="d-kicker">Шоурум · Бишкек</p>
-        <h1>Соберите<br>свой базовый<br>гардероб</h1>
-        <p class="d-intro">Футболки, деним и аксессуары для города.</p>
-        <a class="d-button" href="#collection">В каталог <i data-lucide="arrow-down" aria-hidden="true"></i></a>
-      </div>
-    </section>
-    <section class="d-wrap d-section" id="collection">
-      <div class="commerce-layout">
-        <div>
-          <div class="d-section-heading"><h2>Базовая коллекция</h2></div>
-          <div class="shop-products">          <article class="d-card product-card" data-product data-name="Футболка «База»" data-price="1490">
-            <img src="assets/demos/shop-shirt.webp" alt="Белая футболка на модели" loading="lazy" decoding="async">
-            <div class="d-card-body">
-              <p class="d-muted">Белый · плотный хлопок</p><h3>Футболка «База»</h3>
-              <strong>1 490 сом</strong>
-              <form class="product-actions" data-add>
-                <label class="d-field">Размер<select name="variant"><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option></select></label>
-                <button class="d-button d-button-quiet" type="submit">В корзину <i data-lucide="plus" aria-hidden="true"></i></button>
-              </form>
-            </div>
-          </article>
-          <article class="d-card product-card" data-product data-name="Куртка «Север»" data-price="3990">
-            <img src="assets/demos/shop-jacket.webp" alt="Джинсовая куртка на крючке" loading="lazy" decoding="async">
-            <div class="d-card-body">
-              <p class="d-muted">Синий · деним</p><h3>Куртка «Север»</h3>
-              <strong>3 990 сом</strong>
-              <form class="product-actions" data-add>
-                <label class="d-field">Размер<select name="variant"><option>S</option><option>M</option><option>L</option><option>XL</option></select></label>
-                <button class="d-button d-button-quiet" type="submit">В корзину <i data-lucide="plus" aria-hidden="true"></i></button>
-              </form>
-            </div>
-          </article>
-          <article class="d-card product-card" data-product data-name="Рюкзак «Город»" data-price="2750">
-            <img src="assets/demos/shop-bag.webp" alt="Тёмно-синий городской рюкзак" loading="lazy" decoding="async">
-            <div class="d-card-body">
-              <p class="d-muted">Индиго · 18 л</p><h3>Рюкзак «Город»</h3>
-              <strong>2 750 сом</strong>
-              <form class="product-actions" data-add>
-                <label class="d-field">Размер<select name="variant"><option>Единый</option></select></label>
-                <button class="d-button d-button-quiet" type="submit">В корзину <i data-lucide="plus" aria-hidden="true"></i></button>
-              </form>
-            </div>
-          </article>
+  <main id="main">
+    <section class="look" aria-labelledby="look-title">
+      <div class="wrap look-in">
+        <figure class="look-main">
+          <img src="assets/demos/shop.webp" alt="Стойки с повседневной одеждой в шоуруме" width="1200" height="900" fetchpriority="high">
+          <span class="look-tag">Look 01 — Street</span>
+        </figure>
+        <div class="look-copy">
+          <p class="kicker">Осень–зима · Шоурум в Бишкеке</p>
+          <h1 id="look-title">Ваша <em>база</em> на каждый день</h1>
+          <p>Футболка, деним и рюкзак — три вещи, из которых собирается городской гардероб. Плотные ткани, спокойные цвета, честные цены.</p>
+          <div class="look-actions">
+            <a class="btn-dark" href="#collection">Смотреть коллекцию</a>
+            <a class="link-line" href="#delivery">Примерка и получение</a>
           </div>
+          <dl class="look-facts">
+            <div><dt>Вещи</dt><dd>3 модели</dd></div>
+            <div><dt>Размеры</dt><dd>XS–L</dd></div>
+            <div><dt>Примерка</dt><dd>в шоуруме</dd></div>
+          </dl>
         </div>
-        
-        <section id="cart" class="d-panel d-cart" data-cart="shop" aria-labelledby="cart-title">
-          <div class="d-cart-heading"><i data-lucide="shopping-bag" aria-hidden="true"></i><h2 id="cart-title">Корзина</h2></div>
-          <p class="d-muted" data-cart-empty>Добавьте позиции из каталога.</p>
-          <ul class="d-cart-items" data-cart-items></ul>
-          <p class="d-cart-total"><span>Итого</span><strong data-cart-total>0 сом</strong></p>
-                <label class="d-field">Способ оплаты<select name="payment"><option>MBank</option><option>О!Деньги</option><option>Элкарт</option><option>единый Finik QR</option></select></label>
-          <button class="d-button" type="button" data-checkout disabled>Оплатить онлайн <i data-lucide="qr-code" aria-hidden="true"></i></button>
-          <p class="d-status" data-status role="status"></p>
-        </section>
       </div>
     </section>
-    <section class="d-strip" id="delivery">
-      <div class="d-wrap d-strip-inner"><h2>Примерка и получение</h2><p>Самовывоз из шоурума или доставка по Бишкеку. Размер можно сверить при примерке.</p></div>
+
+    <section class="catalog" id="collection" aria-labelledby="collection-title">
+      <div class="wrap">
+        <div class="cat-head">
+          <div>
+            <p class="kicker">Каталог · 01</p>
+            <h2 id="collection-title">Базовая коллекция</h2>
+          </div>
+          <p class="cat-note">Выберите цвет и размер прямо на карточке — они сохранятся в корзине вместе с вещью.</p>
+        </div>
+        <div class="shop-products">
+          <article class="product-card" data-product data-name="Футболка «База»" data-price="1490">
+            <div class="p-media"><img src="assets/demos/shop-shirt.webp" alt="Белая футболка на модели" loading="lazy" decoding="async"><span class="p-index">01</span></div>
+            <div class="d-card-body">
+              <p class="d-muted">Белый · плотный хлопок</p>
+              <h3>Футболка «База»</h3>
+              <strong>1 490 сом</strong>
+              <div class="p-opts">
+                <div class="opt-row">
+                  <span class="opt-label">Цвет</span>
+                  <span class="opt-side">
+                    <span class="opt-val" data-color-label>Белый</span>
+                    <span class="swatches" role="group" aria-label="Цвет: Футболка «База»" data-swatches>
+                      <button type="button" class="swatch" data-color="Белый" style="--sw: #f1efe9" aria-pressed="true" aria-label="Белый" title="Белый"></button>
+                      <button type="button" class="swatch" data-color="Графит" style="--sw: #3c3f45" aria-pressed="false" aria-label="Графит" title="Графит"></button>
+                      <button type="button" class="swatch" data-color="Песок" style="--sw: #d6c3a5" aria-pressed="false" aria-label="Песок" title="Песок"></button>
+                    </span>
+                  </span>
+                </div>
+                <div class="opt-row">
+                  <span class="opt-label">Размер</span>
+                  <select name="variant" class="v-src" aria-label="Размер: Футболка «База»"><option>XS</option><option>S</option><option>M</option><option>L</option></select>
+                  <div class="sizes" role="group" aria-label="Размер: Футболка «База»" data-sizes></div>
+                </div>
+              </div>
+              <button type="button" class="add-btn" data-add>В корзину <span aria-hidden="true">+</span></button>
+            </div>
+          </article>
+          <article class="product-card" data-product data-name="Куртка «Север»" data-price="3990">
+            <div class="p-media"><img src="assets/demos/shop-jacket.webp" alt="Джинсовая куртка на крючке" loading="lazy" decoding="async" style="object-position: 50% 20%"><span class="p-index">02</span></div>
+            <div class="d-card-body">
+              <p class="d-muted">Индиго · деним</p>
+              <h3>Куртка «Север»</h3>
+              <strong>3 990 сом</strong>
+              <div class="p-opts">
+                <div class="opt-row">
+                  <span class="opt-label">Цвет</span>
+                  <span class="opt-side">
+                    <span class="opt-val" data-color-label>Индиго</span>
+                    <span class="swatches" role="group" aria-label="Цвет: Куртка «Север»" data-swatches>
+                      <button type="button" class="swatch" data-color="Индиго" style="--sw: #2f4566" aria-pressed="true" aria-label="Индиго" title="Индиго"></button>
+                      <button type="button" class="swatch" data-color="Чёрный" style="--sw: #222325" aria-pressed="false" aria-label="Чёрный" title="Чёрный"></button>
+                      <button type="button" class="swatch" data-color="Песочный" style="--sw: #c8b28d" aria-pressed="false" aria-label="Песочный" title="Песочный"></button>
+                    </span>
+                  </span>
+                </div>
+                <div class="opt-row">
+                  <span class="opt-label">Размер</span>
+                  <select name="variant" class="v-src" aria-label="Размер: Куртка «Север»"><option>XS</option><option>S</option><option>M</option><option>L</option></select>
+                  <div class="sizes" role="group" aria-label="Размер: Куртка «Север»" data-sizes></div>
+                </div>
+              </div>
+              <button type="button" class="add-btn" data-add>В корзину <span aria-hidden="true">+</span></button>
+            </div>
+          </article>
+          <article class="product-card" data-product data-name="Рюкзак «Город»" data-price="2750">
+            <div class="p-media"><img src="assets/demos/shop-bag.webp" alt="Тёмно-синий городской рюкзак" loading="lazy" decoding="async" style="object-position: 50% 50%"><span class="p-index">03</span></div>
+            <div class="d-card-body">
+              <p class="d-muted">Индиго · 18 л</p>
+              <h3>Рюкзак «Город»</h3>
+              <strong>2 750 сом</strong>
+              <div class="p-opts">
+                <div class="opt-row">
+                  <span class="opt-label">Цвет</span>
+                  <span class="opt-side">
+                    <span class="opt-val" data-color-label>Индиго</span>
+                    <span class="swatches" role="group" aria-label="Цвет: Рюкзак «Город»" data-swatches>
+                      <button type="button" class="swatch" data-color="Индиго" style="--sw: #26364f" aria-pressed="true" aria-label="Индиго" title="Индиго"></button>
+                      <button type="button" class="swatch" data-color="Чёрный" style="--sw: #1c1d20" aria-pressed="false" aria-label="Чёрный" title="Чёрный"></button>
+                      <button type="button" class="swatch" data-color="Олива" style="--sw: #5b5c46" aria-pressed="false" aria-label="Олива" title="Олива"></button>
+                    </span>
+                  </span>
+                </div>
+                <div class="opt-row">
+                  <span class="opt-label">Размер</span>
+                  <select name="variant" class="v-src" aria-label="Размер: Рюкзак «Город»"><option>Единый</option></select>
+                  <div class="sizes" role="group" aria-label="Размер: Рюкзак «Город»" data-sizes></div>
+                </div>
+              </div>
+              <button type="button" class="add-btn" data-add>В корзину <span aria-hidden="true">+</span></button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="delivery" id="delivery" aria-labelledby="delivery-title">
+      <div class="wrap delivery-in">
+        <div>
+          <p class="kicker">Получение · 02</p>
+          <h2 id="delivery-title">Примерка и получение</h2>
+        </div>
+        <div class="del-cols">
+          <div>
+            <h3>Самовывоз</h3>
+            <p>Из шоурума в центре Бишкека — в день заказа. Вещь отложим на примерку на 30 минут.</p>
+          </div>
+          <div>
+            <h3>Доставка</h3>
+            <p>По Бишкеку в течение 1–2 дней. Размер и цвет можно сверить при примерке перед оплатой.</p>
+          </div>
+          <p class="del-pay"><span>Онлайн-оплата:</span> MBank, О!Деньги, Элкарт и единый Finik QR.</p>
+        </div>
+      </div>
     </section>
   </main>
-  <footer class="d-footer">
-    <div class="d-wrap d-footer-inner">
-      <div><a class="d-brand" href="#top">ПОЛКА<span>®</span></a><p>Одежда и аксессуары · Бишкек</p></div>
-      <div class="d-footer-links"><a href="https://unsplash.com/">Фото с Unsplash</a><a href="solutions.html">Все макеты студии <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+
+  <footer class="shop-footer">
+    <div class="wrap foot-in">
+      <div>
+        <a class="shop-brand" href="#top">ПОЛКА<sup>®</sup></a>
+        <p>Одежда и аксессуары · Бишкек</p>
+      </div>
+      <div class="foot-links">
+        <a href="https://unsplash.com/">Фото с Unsplash</a>
+        <a href="solutions.html">Все макеты студии <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </footer>
+
+  <dialog class="drawer" id="cart" aria-labelledby="cart-title">
+    <div class="drawer-head">
+      <div>
+        <p class="kicker">Заказ</p>
+        <h2 id="cart-title">Корзина <span data-drawer-count>(0)</span></h2>
+      </div>
+      <button type="button" class="drawer-close" data-drawer-close aria-label="Закрыть корзину">×</button>
+    </div>
+    <div class="drawer-body">
+      <p class="drawer-empty" data-cart-empty>В корзине пока пусто. Выберите цвет и размер на карточке товара и нажмите «В корзину».</p>
+      <ul class="dlist" data-cart-items></ul>
+      <div class="drawer-opts">
+        <fieldset class="opt-block">
+          <legend>Получение</legend>
+          <div class="pills">
+            <label><input type="radio" name="fulfillment" value="Самовывоз из шоурума" checked><span>Самовывоз из шоурума</span></label>
+            <label><input type="radio" name="fulfillment" value="Доставка по Бишкеку"><span>Доставка по Бишкеку</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="opt-block">
+          <legend>Оплата: MBank, О!Деньги, Элкарт и единый Finik QR</legend>
+          <div class="pills">
+            <label><input type="radio" name="payment" value="MBank"><span>MBank</span></label>
+            <label><input type="radio" name="payment" value="О!Деньги"><span>О!Деньги</span></label>
+            <label><input type="radio" name="payment" value="Элкарт"><span>Элкарт</span></label>
+            <label><input type="radio" name="payment" value="единый Finik QR" checked><span>Finik QR</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="drawer-qr" data-qr hidden>
+        <img src="assets/demos/demo-qr.png" alt="Демонстрационный QR-код для оплаты" width="100" height="100">
+        <p><strong data-qr-title>Оплата · единый Finik QR</strong>Демонстрационный QR для макета: отсканируйте в демо-режиме, реальные списания не происходят.</p>
+      </div>
+      <p class="drawer-status" data-status role="status"></p>
+    </div>
+    <div class="drawer-foot">
+      <div class="drawer-total">
+        <span>Итого</span>
+        <strong data-cart-total>0 сом</strong>
+      </div>
+      <button type="button" class="pay-btn" data-checkout disabled>Оплатить онлайн</button>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      function setDpH() {
+        var bar = document.querySelector(".demo-preview");
+        document.documentElement.style.setProperty("--dp-h", (bar ? bar.offsetHeight : 0) + "px");
+      }
+      function fmt(n) {
+        n = Number(n) || 0;
+        return (typeof somFormat !== "undefined" ? somFormat.format(n) : String(n)) + " сом";
+      }
+      function esc(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+      function plural(n, a) {
+        var m = Math.abs(n) % 100, m1 = m % 10;
+        if (m > 10 && m < 20) return a[2];
+        if (m1 > 1 && m1 < 5) return a[1];
+        if (m1 === 1) return a[0];
+        return a[2];
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        setDpH();
+        window.addEventListener("resize", function () { setDpH(); setTimeout(setDpH, 120); });
+        window.addEventListener("load", setDpH);
+        if (window.ResizeObserver) { var dpBar = document.querySelector(".demo-preview"); if (dpBar) new ResizeObserver(setDpH).observe(dpBar); }
+
+        var grid = document.querySelector(".shop-products");
+        var list = document.querySelector("[data-cart-items]");
+        var emptyEl = document.querySelector("[data-cart-empty]");
+        var totalEl = document.querySelector("[data-cart-total]");
+        var topCount = document.querySelector("[data-top-count]");
+        var drawerCount = document.querySelector("[data-drawer-count]");
+        var submit = document.querySelector("[data-checkout]");
+        var status = document.querySelector("[data-status]");
+        var qr = document.querySelector("[data-qr]");
+        var qrTitle = document.querySelector("[data-qr-title]");
+        var drawer = document.getElementById("cart");
+        var cart = [];
+        var ordered = false;
+
+        function buildSizes(card) {
+          var sel = card.querySelector('select[name="variant"]');
+          var wrap = card.querySelector("[data-sizes]");
+          if (!sel || !wrap) return;
+          var opts = Array.prototype.map.call(sel.options, function (o) { return o.textContent.trim(); });
+          if (opts.indexOf("M") >= 0) sel.value = "M";
+          else if (opts.length) sel.selectedIndex = 0;
+          wrap.innerHTML = "";
+          opts.forEach(function (v) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "size-btn";
+            b.dataset.size = v;
+            b.textContent = v;
+            b.setAttribute("aria-pressed", String(v === sel.value));
+            wrap.appendChild(b);
+          });
+        }
+        grid.querySelectorAll("[data-product]").forEach(buildSizes);
+
+        function selectedColor(card) {
+          var sw = card.querySelector(".swatch[aria-pressed='true']");
+          return sw ? sw.dataset.color : "";
+        }
+        function totals() {
+          var count = 0, sum = 0;
+          cart.forEach(function (it) { count += it.qty; sum += it.qty * it.price; });
+          return { count: count, sum: sum };
+        }
+        function resetOrder() {
+          if (!ordered) return;
+          ordered = false;
+          submit.disabled = cart.length === 0;
+          submit.textContent = "Оплатить онлайн";
+          qr.hidden = true;
+          status.textContent = "";
+          status.classList.remove("is-ok");
+        }
+        function render() {
+          var t = totals();
+          topCount.textContent = t.count;
+          drawerCount.textContent = "(" + t.count + ")";
+          totalEl.textContent = fmt(t.sum);
+          emptyEl.hidden = cart.length > 0;
+          list.innerHTML = cart.map(function (it) {
+            return '<li class="ditem" data-key="' + esc(it.key) + '">' +
+              (it.img ? '<img src="' + esc(it.img) + '" alt="">' : "") +
+              '<div class="ditem-info"><strong>' + esc(it.name) + '</strong>' +
+              '<small>Размер ' + esc(it.size) + (it.color ? " · " + esc(it.color) : "") + '</small>' +
+              '<small>' + fmt(it.price) + ' × ' + it.qty + '</small>' +
+              '<div class="qty"><button type="button" data-dec aria-label="Убрать одну единицу">−</button><span>' + it.qty + '</span><button type="button" data-inc aria-label="Добавить единицу">+</button><button type="button" class="rm" data-remove>Удалить</button></div></div>' +
+              '<span class="ditem-sum">' + fmt(it.price * it.qty) + '</span></li>';
+          }).join("");
+          submit.disabled = t.count === 0;
+        }
+        function openDrawer() {
+          if (drawer.open) return;
+          if (drawer.showModal) drawer.showModal(); else drawer.setAttribute("open", "");
+        }
+        function closeDrawer() {
+          if (drawer.close) drawer.close(); else drawer.removeAttribute("open");
+        }
+
+        grid.addEventListener("click", function (e) {
+          var sizeBtn = e.target.closest(".size-btn");
+          if (sizeBtn) {
+            var card0 = sizeBtn.closest("[data-product]");
+            card0.querySelectorAll(".size-btn").forEach(function (b) {
+              b.setAttribute("aria-pressed", String(b === sizeBtn));
+            });
+            var sel = card0.querySelector('select[name="variant"]');
+            if (sel) sel.value = sizeBtn.dataset.size;
+            return;
+          }
+          var sw = e.target.closest(".swatch");
+          if (sw) {
+            sw.closest("[data-swatches]").querySelectorAll(".swatch").forEach(function (b) {
+              b.setAttribute("aria-pressed", String(b === sw));
+            });
+            var label = sw.closest(".opt-row").querySelector("[data-color-label]");
+            if (label) label.textContent = sw.dataset.color;
+            return;
+          }
+          var addBtn = e.target.closest("[data-add]");
+          if (!addBtn) return;
+          var card = addBtn.closest("[data-product]");
+          if (!card) return;
+          var selEl = card.querySelector('select[name="variant"]');
+          var size = selEl ? selEl.value : "Единый";
+          var color = selectedColor(card);
+          var name = card.dataset.name;
+          var price = Number(card.dataset.price) || 0;
+          var imgEl = card.querySelector("img");
+          var img = imgEl ? imgEl.getAttribute("src") : "";
+          var key = name + "|" + size + "|" + color;
+          var found = cart.find(function (it) { return it.key === key; });
+          if (found) found.qty += 1;
+          else cart.push({ key: key, name: name, size: size, color: color, price: price, img: img, qty: 1 });
+          resetOrder();
+          render();
+          addBtn.classList.add("is-added");
+          addBtn.textContent = "Добавлено ✓";
+          clearTimeout(addBtn._t);
+          addBtn._t = setTimeout(function () {
+            addBtn.classList.remove("is-added");
+            addBtn.innerHTML = 'В корзину <span aria-hidden="true">+</span>';
+          }, 900);
+          openDrawer();
+        });
+
+        list.addEventListener("click", function (e) {
+          var btn = e.target.closest("button");
+          var li = e.target.closest(".ditem");
+          if (!btn || !li) return;
+          var it = cart.find(function (x) { return x.key === li.dataset.key; });
+          if (!it) return;
+          if (btn.hasAttribute("data-inc")) it.qty += 1;
+          else if (btn.hasAttribute("data-remove")) it.qty = 0;
+          else it.qty -= 1;
+          if (it.qty <= 0) cart = cart.filter(function (x) { return x !== it; });
+          resetOrder();
+          render();
+        });
+
+        document.querySelectorAll("[data-drawer-open]").forEach(function (b) {
+          b.addEventListener("click", openDrawer);
+        });
+        document.querySelectorAll("[data-drawer-close]").forEach(function (b) {
+          b.addEventListener("click", closeDrawer);
+        });
+        drawer.addEventListener("click", function (e) {
+          if (e.target === drawer) closeDrawer();
+        });
+
+        submit.addEventListener("click", function () {
+          var t = totals();
+          if (t.count === 0) return;
+          var fulfillment = document.querySelector('input[name="fulfillment"]:checked').value;
+          var payment = document.querySelector('input[name="payment"]:checked').value;
+          status.textContent = "Демо-заказ оформлен: " + t.count + " " + plural(t.count, ["вещь", "вещи", "вещей"]) + " на " + fmt(t.sum) + " · " + fulfillment + " · оплата — " + payment + ".";
+          status.classList.add("is-ok");
+          qrTitle.textContent = "Оплата · " + payment;
+          qr.hidden = false;
+          ordered = true;
+          submit.disabled = true;
+          submit.textContent = "Заказ оформлен ✓";
+        });
+
+        render();
+      });
+    })();
+  </script>
   <script src="admin.js"></script>
 </body>
 </html>

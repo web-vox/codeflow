@@ -4,129 +4,615 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Тихий двор — кофейня, кухня и доставка</title>
-  <meta name="description" content="Кофе, выпечка, завтраки и обеды. Листайте меню, собирайте корзину и выбирайте самовывоз или доставку.">
+  <meta name="description" content="Кофе, выпечка, завтраки и обеды. Выбирайте категорию, собирайте заказ и оплачивайте онлайн с доставкой или самовывозом.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_KG">
   <meta property="og:title" content="Тихий двор — кофейня, кухня и доставка">
-  <meta property="og:description" content="Кофе, выпечка, завтраки и обеды. Листайте меню, собирайте корзину и выбирайте самовывоз или доставку.">
+  <meta property="og:description" content="Кофе, выпечка, завтраки и обеды. Выбирайте категорию, собирайте заказ и оплачивайте онлайн с доставкой или самовывозом.">
   <meta property="og:image" content="assets/demos/cafe-card.webp">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Тихий двор — кофейня, кухня и доставка">
-  <meta name="twitter:description" content="Кофе, выпечка, завтраки и обеды. Листайте меню, собирайте корзину и выбирайте самовывоз или доставку.">
+  <meta name="twitter:description" content="Кофе, выпечка, завтраки и обеды. Выбирайте категорию, собирайте заказ и оплачивайте онлайн с доставкой или самовывозом.">
   <meta name="twitter:image" content="assets/demos/cafe-card.webp">
+  <meta name="theme-color" content="#211612">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;family=PT+Serif:ital,wght@0,700;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Unbounded:wght@500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.compiled.css">
-  <link rel="stylesheet" href="demos.css">
-  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" data-lucide-script async></script>
+  <style>
+    :root { --dp-h: 65px; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--dp-h) + 66px); }
+    body { margin: 0; background: #211612; color: #f8ecdc; font: 500 15px/1.6 Manrope, Arial, sans-serif; -webkit-font-smoothing: antialiased; padding-bottom: 96px; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    button, select, input { font: inherit; color: inherit; }
+    h1, h2, h3, p, figure, ul { margin: 0; }
+    [hidden] { display: none !important; }
+    ::selection { background: #f2b37a; color: #211612; }
+    body :focus-visible { outline: 2px solid #ffd9a8; outline-offset: 3px; }
+    .wrap { width: min(100% - clamp(28px, 5vw, 64px), 1180px); margin-inline: auto; }
+    .kicker { font: 600 10.5px/1.4 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .18em; text-transform: uppercase; color: #f2b37a; }
+
+    /* top bar */
+    .top { background: #211612; }
+    .top-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 62px; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; font: 600 clamp(18px, 2.2vw, 24px)/1 Unbounded, Manrope, sans-serif; letter-spacing: -.02em; text-decoration: none; white-space: nowrap; }
+    .logo-dot { width: 13px; height: 13px; border-radius: 50%; background: #f2b37a; box-shadow: inset 0 0 0 3px #211612, inset 0 0 0 5px #f2b37a; flex: none; }
+    .top-right { display: flex; align-items: center; gap: 8px; }
+    .open-pill { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 999px; border: 1px solid #4e382c; font: 600 11px Manrope; color: #e8d3bd; white-space: nowrap; }
+    .open-pill i { width: 7px; height: 7px; border-radius: 50%; background: #8fce7a; flex: none; }
+    .top-cart { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 7px 14px; border-radius: 999px; border: 1px solid #f2b37a; background: transparent; color: #f2b37a; font: 800 12px Manrope; cursor: pointer; white-space: nowrap; transition: background .16s, color .16s; }
+    .top-cart:hover { background: #f2b37a; color: #211612; }
+    .top-cart span { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: #f2b37a; color: #211612; font: 800 11px Manrope; }
+
+    /* banner */
+    .banner { background: #2a1c16; border-block: 1px solid #3a281f; }
+    .banner-in { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: clamp(16px, 3vw, 40px); align-items: center; padding-block: clamp(16px, 2.4vw, 26px); }
+    .banner h1 { margin: 8px 0 10px; font: 600 clamp(27px, 3.9vw, 50px)/1.08 Unbounded, Manrope, sans-serif; letter-spacing: -.025em; }
+    .banner h1 em { font-style: normal; color: #f2b37a; }
+    .banner-lead { max-width: 46ch; font-size: 14.5px; line-height: 1.6; color: #c9b39c; }
+    .banner-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding: 0; list-style: none; }
+    .banner-chips li { padding: 6px 12px; border-radius: 999px; background: #3a261c; border: 1px solid #4e382c; font: 700 11.5px Manrope; color: #f1dcc4; white-space: nowrap; }
+    .banner-img { height: clamp(150px, 17vw, 212px); margin: 0; border-radius: 18px; overflow: hidden; }
+    .banner-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+
+    /* sticky categories */
+    .cats { position: sticky; top: var(--dp-h); z-index: 30; background: rgba(33, 22, 18, .94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid #4e382c; }
+    .cats-in { display: flex; align-items: center; gap: 8px; padding-block: 10px; overflow-x: auto; scrollbar-width: none; }
+    .cats-in::-webkit-scrollbar { display: none; }
+    .cat-btn { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 16px; border-radius: 999px; border: 1px solid #5a4030; background: transparent; color: #e8d3bd; font: 700 13px Manrope; cursor: pointer; white-space: nowrap; transition: background .16s, color .16s, border-color .16s; }
+    .cat-btn:hover { border-color: #f2b37a; }
+    .cat-btn[aria-pressed="true"] { background: #f2b37a; border-color: #f2b37a; color: #2a1a12; }
+    .cat-btn i { font: 600 10px "JetBrains Mono", monospace; font-style: normal; opacity: .7; }
+
+    /* menu */
+    .menu { padding-block: clamp(18px, 2.6vw, 30px) 40px; }
+    .menu-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 14px; }
+    .menu-head h2 { font: 600 clamp(20px, 2.4vw, 30px)/1.15 Unbounded, Manrope, sans-serif; letter-spacing: -.02em; }
+    .menu-count { font: 600 11px "JetBrains Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: #c9b39c; }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(212px, 1fr)); gap: 12px; }
+    .dish { position: relative; display: flex; flex-direction: column; background: #33231b; border: 1px solid #4e382c; border-radius: 14px; overflow: hidden; transition: transform .18s ease, border-color .18s ease; }
+    .dish:hover { transform: translateY(-3px); border-color: #8a5f44; }
+    .dish-img { aspect-ratio: 4 / 3; overflow: hidden; background: #3d2a20; }
+    .dish-img img { width: 100%; height: 100%; object-fit: cover; }
+    .dish-tag { position: absolute; top: 10px; left: 10px; z-index: 1; padding: 5px 10px; border-radius: 999px; background: #f2b37a; color: #2a1a12; font: 800 10px Manrope; letter-spacing: .06em; text-transform: uppercase; }
+    .d-card-body { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 8px; padding: 11px 13px 13px; }
+    .d-muted { grid-column: 1 / -1; font: 600 9.5px "JetBrains Mono", monospace; letter-spacing: .07em; text-transform: uppercase; color: #b59477; }
+    .d-card-body h3 { grid-column: 1 / -1; font: 800 16px/1.28 Manrope, sans-serif; letter-spacing: -.01em; }
+    .d-card-body > strong { align-self: center; font: 800 15px Manrope, sans-serif; color: #ffd9a8; white-space: nowrap; padding-top: 8px; }
+    .dish-add { justify-self: end; margin-top: 8px; padding: 8px 13px; border-radius: 999px; border: 1px solid #f2b37a; background: transparent; color: #f2b37a; font: 800 12px Manrope; cursor: pointer; white-space: nowrap; transition: background .15s, color .15s, border-color .15s; }
+    .dish-add:hover { background: #f2b37a; color: #211612; }
+    .dish-add.is-added { background: #8fce7a; border-color: #8fce7a; color: #14240f; }
+
+    /* floating cart bar */
+    .cartbar { position: fixed; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 50; width: min(calc(100% - 24px), 620px); }
+    .cartbar-main { display: flex; align-items: center; gap: 12px; width: 100%; padding: 9px 10px; border: 1px solid #6b4a35; border-radius: 999px; background: #3a261c; color: #f8ecdc; box-shadow: 0 14px 40px rgba(0, 0, 0, .5); cursor: pointer; text-align: left; transition: background .18s, border-color .18s; }
+    .cartbar-main:hover { background: #452e21; border-color: #f2b37a; }
+    .cartbar-count { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #f2b37a; color: #2a1a12; font: 800 15px Manrope; }
+    .cartbar.is-empty .cartbar-count { background: #5a4030; color: #e8d3bd; }
+    .cartbar-text { flex: 1; min-width: 0; display: grid; gap: 1px; }
+    .cartbar-text strong { font: 700 13.5px Manrope; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cartbar-text small { font: 500 11px Manrope; color: #c9b39c; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cartbar-sum { flex: none; font: 800 15px Manrope; color: #ffd9a8; white-space: nowrap; }
+    .cartbar.is-empty .cartbar-sum { display: none; }
+    .cartbar-go { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #f2b37a; color: #2a1a12; font: 800 15px Manrope; }
+
+    /* bottom sheet */
+    .order-dialog { inset: auto 0 0 0; width: min(100%, 560px); max-width: none; max-height: min(88dvh, 780px); margin: 0 auto; padding: 0; border: 1px solid #5a4030; border-bottom: 0; border-radius: 22px 22px 0 0; background: #2a1c16; color: #f8ecdc; overflow: hidden; }
+    .order-dialog::backdrop { background: rgba(14, 9, 7, .64); }
+    .order-dialog[open] { display: flex; }
+    .sheet { display: flex; flex-direction: column; width: 100%; max-height: min(88dvh, 780px); }
+    .sheet-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 16px 20px 12px; border-bottom: 1px solid #4e382c; }
+    .sheet-head h3 { margin-top: 4px; font: 600 21px/1.1 Unbounded, Manrope, sans-serif; letter-spacing: -.02em; }
+    .sheet-close { flex: none; width: 38px; height: 38px; border-radius: 50%; border: 1px solid #5a4030; background: transparent; color: #f8ecdc; font-size: 20px; line-height: 1; cursor: pointer; }
+    .sheet-close:hover { border-color: #f2b37a; color: #f2b37a; }
+    .sheet-body { flex: 1; overflow-y: auto; display: grid; gap: 14px; align-content: start; padding: 14px 20px 16px; }
+    .sheet-empty { font-size: 13.5px; line-height: 1.55; color: #c9b39c; }
+    .olist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .olist:empty { display: none; }
+    .oitem { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px 10px; padding: 10px 12px; background: #33231b; border: 1px solid #4e382c; border-radius: 12px; }
+    .oitem-main { display: grid; gap: 2px; min-width: 0; }
+    .oitem-main strong { font: 700 13.5px Manrope; }
+    .oitem-main small { font: 500 11.5px Manrope; color: #c9b39c; }
+    .oqty { display: inline-flex; align-items: center; gap: 7px; }
+    .oqty button { width: 30px; height: 30px; border-radius: 50%; border: 1px solid #6b4a35; background: transparent; color: #f8ecdc; font-size: 15px; line-height: 1; cursor: pointer; }
+    .oqty button:hover { border-color: #f2b37a; color: #f2b37a; }
+    .oqty span { min-width: 16px; text-align: center; font: 800 13px Manrope; }
+    .oitem-sum { min-width: 70px; text-align: right; font: 800 13px Manrope; color: #ffd9a8; white-space: nowrap; }
+    .sheet-opts { display: grid; gap: 12px; }
+    .opt-block { min-width: 0; margin: 0; padding: 0; border: 0; }
+    .opt-block legend { margin-bottom: 8px; padding: 0; font: 600 10px "JetBrains Mono", monospace; letter-spacing: .13em; text-transform: uppercase; color: #c9b39c; }
+    .seg { display: flex; flex-wrap: wrap; gap: 8px; }
+    .seg label { position: relative; cursor: pointer; }
+    .seg input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .seg span { display: inline-flex; align-items: center; min-height: 38px; padding: 8px 13px; border-radius: 999px; border: 1px solid #5a4030; font: 700 12px Manrope; color: #e8d3bd; white-space: nowrap; transition: background .15s, color .15s, border-color .15s; }
+    .seg input:checked + span { background: #f2b37a; border-color: #f2b37a; color: #2a1a12; }
+    .seg input:focus-visible + span { outline: 2px solid #ffd9a8; outline-offset: 2px; }
+    .sheet-status { font-size: 13px; line-height: 1.55; font-weight: 600; color: #ffd9a8; }
+    .sheet-status:empty { display: none; }
+    .sheet-status.is-ok { padding: 10px 12px; border-radius: 10px; background: #33231b; border: 1px solid #6b4a35; }
+    .sheet-qr { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; background: #33231b; border: 1px solid #6b4a35; }
+    .sheet-qr img { flex: none; width: 104px; height: 104px; padding: 6px; border-radius: 8px; background: #fff; }
+    .sheet-qr p { font-size: 12.5px; line-height: 1.5; color: #e8d3bd; }
+    .sheet-qr strong { display: block; margin-bottom: 2px; font: 800 13px Manrope; color: #ffd9a8; }
+    .sheet-foot { display: flex; align-items: center; gap: 12px; padding: 12px 20px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid #4e382c; background: #2a1c16; }
+    .sheet-total { display: grid; gap: 1px; }
+    .sheet-total span { font: 600 9.5px "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: #c9b39c; }
+    .sheet-total strong { font: 800 18px Manrope; color: #ffd9a8; white-space: nowrap; }
+    .sheet-submit { flex: 1; min-height: 48px; padding: 12px 16px; border: 0; border-radius: 999px; background: #f2b37a; color: #2a1a12; font: 800 14px Manrope; cursor: pointer; transition: opacity .15s, background .15s; }
+    .sheet-submit:not(:disabled):hover { background: #ffd9a8; }
+    .sheet-submit:disabled { opacity: .45; cursor: default; }
+
+    /* visit + footer */
+    .visit { border-top: 1px solid #3a281f; background: #2a1c16; }
+    .visit-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-block: clamp(20px, 3vw, 30px); }
+    .visit h2 { font: 600 clamp(18px, 2vw, 24px)/1.2 Unbounded, Manrope, sans-serif; letter-spacing: -.02em; }
+    .visit p { font-size: 13.5px; color: #c9b39c; }
+    .cafe-footer { padding-block: 22px 104px; background: #1b120e; border-top: 1px solid #3a281f; }
+    .foot-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+    .foot-in p { font-size: 12.5px; color: #a58f7b; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 12.5px; font-weight: 700; }
+    .foot-links a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .foot-links a:hover { color: #f2b37a; }
+
+    @media (max-width: 860px) {
+      .banner-in { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      .banner-img { order: -1; height: 122px; border-radius: 14px; }
+      .open-pill { display: none; }
+    }
+    @media (max-width: 560px) {
+      body { padding-bottom: 88px; }
+      .top-in { min-height: 54px; }
+      .banner h1 { margin: 6px 0 8px; }
+      .banner-lead { font-size: 13.5px; }
+      .banner-chips li { padding: 5px 10px; font-size: 11px; }
+      .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+      .d-card-body { padding: 9px 10px 10px; gap: 2px 6px; }
+      .d-card-body h3 { font-size: 14px; }
+      .d-card-body > strong { font-size: 13.5px; }
+      .dish-add { padding: 7px 10px; font-size: 11px; }
+      .dish-tag { top: 7px; left: 7px; padding: 4px 8px; font-size: 9px; }
+      .cartbar-text small { display: none; }
+      .oitem { grid-template-columns: minmax(0, 1fr) auto; }
+      .oitem-sum { grid-column: 1 / -1; min-width: 0; text-align: left; padding-top: 2px; }
+      .sheet-head, .sheet-body, .sheet-foot { padding-inline: 16px; }
+      .sheet-foot { flex-wrap: wrap; }
+      .sheet-submit { flex: 1 1 100%; }
+    }
+    @media (max-width: 380px) {
+      .menu-grid { grid-template-columns: minmax(0, 1fr); }
+      .banner-chips li:nth-child(3) { display: none; }
+    }
+  </style>
   <script src="data.js" defer></script>
-  <script src="demos.js" defer></script>
 </head>
 <body class="demo-page theme-cafe" id="top">
   <a class="skip-link" href="#main">Перейти к содержанию</a>
   <aside data-demo-preview></aside>
-  <header class="d-header">
-    <div class="d-wrap d-header-inner">
-      <a class="d-brand" href="#top"><i data-lucide="cup-soda" aria-hidden="true"></i> Тихий двор</a>
-      <nav class="d-nav" aria-label="Разделы макета">
-        <a href="#menu">Меню</a>
-        <a href="#visit">Часы работы</a>
-      </nav>
-      <a class="d-button d-button-quiet" href="#cart">Мой заказ <i data-lucide="shopping-bag" aria-hidden="true"></i></a>
+
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="logo" href="#top"><span class="logo-dot" aria-hidden="true"></span>тихий двор</a>
+      <div class="top-right">
+        <span class="open-pill"><i aria-hidden="true"></i>Открыто · 08:00–21:00</span>
+        <button type="button" class="top-cart" data-cart-open>Заказ <span data-top-count>0</span></button>
+      </div>
     </div>
   </header>
-  <main id="main">
 
-    <section class="cafe-hero">
-      <div class="d-wrap cafe-hero-inner">
-        <figure><img src="assets/demos/cafe.webp" alt="Тёплый интерьер кофейни с подвесными светильниками" fetchpriority="high"></figure>
-        <div class="cafe-copy"><p class="d-kicker">Кофейня и кухня · Бишкек</p>
-          <h1>Кофе с утра.<br><em>Кухня весь день.</em></h1>
-          <p class="d-intro">Круассаны из печи, крепкий кофе и завтраки до 16:00. Можно заказать с собой.</p>
-          <a class="d-button" href="#menu">Листать меню <i data-lucide="arrow-down" aria-hidden="true"></i></a>
+  <main id="main">
+    <section class="banner" aria-labelledby="cafe-title">
+      <div class="wrap banner-in">
+        <div class="banner-copy">
+          <p class="kicker">Кофейня и кухня · Бишкек</p>
+          <h1 id="cafe-title">Кофе с утра.<br><em>Кухня весь день.</em></h1>
+          <p class="banner-lead">Круассаны из печи, крепкий кофе и завтраки до 16:00. Заказ можно забрать с собой или получить с доставкой по Бишкеку.</p>
+          <ul class="banner-chips">
+            <li>Самовывоз ~15 мин</li>
+            <li>Доставка ~45 мин</li>
+            <li>Завтраки до 16:00</li>
+          </ul>
         </div>
+        <figure class="banner-img">
+          <img src="assets/demos/cafe.webp" alt="Тёплый интерьер кофейни с подвесными светильниками" width="800" height="520" fetchpriority="high">
+        </figure>
       </div>
     </section>
-    <section class="d-wrap d-section" id="menu">
-      <div class="commerce-layout">
-        <div class="cafe-menu" data-menu-slider>
-          <div class="cafe-menu-header">
-            <div class="d-section-heading"><h2>Меню «Тихого двора»</h2></div>
-            <div class="d-nav-buttons" role="group" aria-label="Листать меню">
-              <button type="button" data-prev aria-label="Предыдущие позиции"><i data-lucide="arrow-left" aria-hidden="true"></i></button>
-              <button type="button" data-next aria-label="Следующие позиции"><i data-lucide="arrow-right" aria-hidden="true"></i></button>
-            </div>
-          </div>
-          <div class="cafe-slider" tabindex="0" role="region" aria-label="Напитки и блюда" data-slide-track>
-          <article class="d-card product-card" data-product data-name="Капучино" data-price="220">
-            <img src="assets/demos/coffee.webp" alt="Кофе с молочной пеной" loading="lazy" decoding="async">
+
+    <nav class="cats" aria-label="Категории меню">
+      <div class="wrap cats-in" role="group" aria-label="Фильтр по категориям" data-cats>
+        <button type="button" class="cat-btn" data-cat-btn="coffee" aria-pressed="true">Кофе <i>4</i></button>
+        <button type="button" class="cat-btn" data-cat-btn="breakfast" aria-pressed="false">Завтраки <i>3</i></button>
+        <button type="button" class="cat-btn" data-cat-btn="dessert" aria-pressed="false">Десерты <i>4</i></button>
+        <button type="button" class="cat-btn" data-cat-btn="combo" aria-pressed="false">Комбо <i>3</i></button>
+      </div>
+    </nav>
+
+    <section class="menu" id="menu" aria-labelledby="menu-title">
+      <div class="wrap">
+        <div class="menu-head">
+          <h2 id="menu-title">Меню «Тихого двора»</h2>
+          <span class="menu-count" data-menu-count>4 позиции</span>
+        </div>
+        <div class="menu-grid cafe-slider" data-menu-grid>
+          <article class="dish product-card" data-product data-name="Капучино" data-price="220" data-cat="coffee">
+            <div class="dish-img"><img src="assets/demos/coffee.webp" alt="Кофе с молочной пеной" loading="lazy" decoding="async"></div>
             <div class="d-card-body">
-              <p class="d-muted">250 мл · эспрессо и молоко</p><h3>Капучино</h3>
+              <p class="d-muted">250 мл · эспрессо и молоко</p>
+              <h3>Капучино</h3>
               <strong>220 сом</strong>
-              <form class="product-actions" data-add>
-                
-                <button class="d-button d-button-quiet" type="submit">В корзину <i data-lucide="plus" aria-hidden="true"></i></button>
-              </form>
+              <button type="button" class="dish-add" data-add>+ В заказ</button>
             </div>
           </article>
-          <article class="d-card product-card" data-product data-name="Тост с яйцом" data-price="390">
-            <img src="assets/demos/cafe-brunch.webp" alt="Тост с яйцом и зеленью" loading="lazy" decoding="async">
+          <article class="dish product-card" data-product data-name="Флэт уайт" data-price="240" data-cat="coffee">
+            <div class="dish-img"><img src="assets/demos/coffee.webp" alt="Флэт уайт в чашке" loading="lazy" decoding="async" style="object-position: 50% 62%; transform: scale(1.6); transform-origin: 52% 74%"></div>
             <div class="d-card-body">
-              <p class="d-muted">Хлеб на закваске · 220 г</p><h3>Тост с яйцом</h3>
+              <p class="d-muted">200 мл · двойной эспрессо</p>
+              <h3>Флэт уайт</h3>
+              <strong>240 сом</strong>
+              <button type="button" class="dish-add" data-add>+ В заказ</button>
+            </div>
+          </article>
+          <article class="dish product-card" data-product data-name="Раф ванильный" data-price="270" data-cat="coffee">
+            <div class="dish-img"><img src="assets/demos/coffee.webp" alt="Раф с ванилью и сливками" loading="lazy" decoding="async" style="object-position: 50% 10%; transform: scale(1.75); transform-origin: 54% 14%"></div>
+            <div class="d-card-body">
+              <p class="d-muted">300 мл · сливки и ваниль</p>
+              <h3>Раф ванильный</h3>
+              <strong>270 сом</strong>
+              <button type="button" class="dish-add" data-add>+ В заказ</button>
+            </div>
+          </article>
+          <article class="dish product-card" data-product data-name="Эспрессо-тоник" data-price="260" data-cat="coffee">
+            <div class="dish-img"><img src="assets/demos/coffee.webp" alt="Эспрессо-тоник со льдом" loading="lazy" decoding="async" style="object-position: 50% 50%; transform: scale(2); transform-origin: 74% 70%"></div>
+            <div class="d-card-body">
+              <p class="d-muted">350 мл · эспрессо и тоник</p>
+              <h3>Эспрессо-тоник</h3>
+              <strong>260 сом</strong>
+              <button type="button" class="dish-add" data-add>+ В заказ</button>
+            </div>
+          </article>
+
+          <article class="dish product-card" data-product data-name="Тост с яйцом" data-price="390" data-cat="breakfast" hidden>
+            <div class="dish-img"><img src="assets/demos/cafe-brunch.webp" alt="Тост с яйцом и зеленью" loading="lazy" decoding="async"></div>
+            <div class="d-card-body">
+              <p class="d-muted">Хлеб на закваске · 220 г</p>
+              <h3>Тост с яйцом</h3>
               <strong>390 сом</strong>
-              <form class="product-actions" data-add>
-                
-                <button class="d-button d-button-quiet" type="submit">В корзину <i data-lucide="plus" aria-hidden="true"></i></button>
-              </form>
+              <button type="button" class="dish-add" data-add>+ В заказ</button>
             </div>
           </article>
-          <article class="d-card product-card" data-product data-name="Масляный круассан" data-price="190">
-            <img src="assets/demos/cafe-pastry.webp" alt="Слоёный круассан" loading="lazy" decoding="async">
+          <article class="dish product-card" data-product data-name="Овощной боул" data-price="460" data-cat="breakfast" hidden>
+            <div class="dish-img"><img src="assets/demos/cafe-lunch.webp" alt="Боул с овощами и нутом" loading="lazy" decoding="async"></div>
             <div class="d-card-body">
-              <p class="d-muted">Выпекаем утром · 80 г</p><h3>Масляный круассан</h3>
-              <strong>190 сом</strong>
-              <form class="product-actions" data-add>
-                
-                <button class="d-button d-button-quiet" type="submit">В корзину <i data-lucide="plus" aria-hidden="true"></i></button>
-              </form>
-            </div>
-          </article>
-          <article class="d-card product-card" data-product data-name="Овощной боул" data-price="460">
-            <img src="assets/demos/cafe-lunch.webp" alt="Боул с овощами и нутом" loading="lazy" decoding="async">
-            <div class="d-card-body">
-              <p class="d-muted">Нут, авокадо и зелень · 310 г</p><h3>Овощной боул</h3>
+              <p class="d-muted">Нут, авокадо и зелень · 310 г</p>
+              <h3>Овощной боул</h3>
               <strong>460 сом</strong>
-              <form class="product-actions" data-add>
-                
-                <button class="d-button d-button-quiet" type="submit">В корзину <i data-lucide="plus" aria-hidden="true"></i></button>
-              </form>
+              <button type="button" class="dish-add" data-add>+ В заказ</button>
             </div>
           </article>
-          </div>
+          <article class="dish product-card" data-product data-name="Круассан с лососем" data-price="420" data-cat="breakfast" hidden>
+            <div class="dish-img"><img src="assets/demos/cafe-pastry.webp" alt="Слоёный круассан" loading="lazy" decoding="async" style="object-position: 50% 32%"></div>
+            <div class="d-card-body">
+              <p class="d-muted">Крем-сыр и зелень · 190 г</p>
+              <h3>Круассан с лососем</h3>
+              <strong>420 сом</strong>
+              <button type="button" class="dish-add" data-add>+ В заказ</button>
+            </div>
+          </article>
+
+          <article class="dish product-card" data-product data-name="Масляный круассан" data-price="190" data-cat="dessert" hidden>
+            <div class="dish-img"><img src="assets/demos/cafe-pastry.webp" alt="Слоёный круассан" loading="lazy" decoding="async" style="object-position: 50% 62%"></div>
+            <div class="d-card-body">
+              <p class="d-muted">Выпекаем утром · 80 г</p>
+              <h3>Масляный круассан</h3>
+              <strong>190 сом</strong>
+              <button type="button" class="dish-add" data-add>+ В заказ</button>
+            </div>
+          </article>
+          <article class="dish product-card" data-product data-name="Ягодный чизкейк" data-price="320" data-cat="dessert" hidden>
+            <div class="dish-img"><img src="assets/demos/cake-berry.webp" alt="Ягодный чизкейк" loading="lazy" decoding="async"></div>
+            <div class="d-card-body">
+              <p class="d-muted">Сезонные ягоды · 120 г</p>
+              <h3>Ягодный чизкейк</h3>
+              <strong>320 сом</strong>
+              <button type="button" class="dish-add" data-add>+ В заказ</button>
+            </div>
+          </article>
+          <article class="dish product-card" data-product data-name="Шоколадный брауни" data-price="260" data-cat="dessert" hidden>
+            <div class="dish-img"><img src="assets/demos/cake-chocolate.webp" alt="Шоколадный брауни" loading="lazy" decoding="async"></div>
+            <div class="d-card-body">
+              <p class="d-muted">Тёмный шоколад · 110 г</p>
+              <h3>Шоколадный брауни</h3>
+              <strong>260 сом</strong>
+              <button type="button" class="dish-add" data-add>+ В заказ</button>
+            </div>
+          </article>
+          <article class="dish product-card" data-product data-name="Капкейк ванильный" data-price="180" data-cat="dessert" hidden>
+            <div class="dish-img"><img src="assets/demos/cake-box.webp" alt="Ванильный капкейк с кремом" loading="lazy" decoding="async"></div>
+            <div class="d-card-body">
+              <p class="d-muted">Крем и ягодный топпинг · 95 г</p>
+              <h3>Капкейк ванильный</h3>
+              <strong>180 сом</strong>
+              <button type="button" class="dish-add" data-add>+ В заказ</button>
+            </div>
+          </article>
+
+          <article class="dish product-card" data-product data-name="Утро во дворе" data-price="350" data-cat="combo" hidden>
+            <div class="dish-img"><img src="assets/demos/cafe-brunch.webp" alt="Завтрак с кофе и тостом" loading="lazy" decoding="async" style="object-position: 50% 35%"></div>
+            <span class="dish-tag">Комбо</span>
+            <div class="d-card-body">
+              <p class="d-muted">Капучино + круассан · до 12:00</p>
+              <h3>Утро во дворе</h3>
+              <strong>350 сом</strong>
+              <button type="button" class="dish-add" data-add>+ В заказ</button>
+            </div>
+          </article>
+          <article class="dish product-card" data-product data-name="Кофе и десерт" data-price="420" data-cat="combo" hidden>
+            <div class="dish-img"><img src="assets/demos/cake-box.webp" alt="Кофе с десертом" loading="lazy" decoding="async" style="object-position: 50% 30%"></div>
+            <span class="dish-tag">Комбо</span>
+            <div class="d-card-body">
+              <p class="d-muted">Любой кофе + капкейк или брауни</p>
+              <h3>Кофе и десерт</h3>
+              <strong>420 сом</strong>
+              <button type="button" class="dish-add" data-add>+ В заказ</button>
+            </div>
+          </article>
+          <article class="dish product-card" data-product data-name="Обед до 16:00" data-price="590" data-cat="combo" hidden>
+            <div class="dish-img"><img src="assets/demos/cafe-lunch.webp" alt="Обеденный боул и напиток" loading="lazy" decoding="async" style="object-position: 50% 70%"></div>
+            <span class="dish-tag">Комбо</span>
+            <div class="d-card-body">
+              <p class="d-muted">Боул + американо или тоник</p>
+              <h3>Обед до 16:00</h3>
+              <strong>590 сом</strong>
+              <button type="button" class="dish-add" data-add>+ В заказ</button>
+            </div>
+          </article>
         </div>
-        
-        <section id="cart" class="d-panel d-cart" data-cart="cafe" aria-labelledby="cart-title">
-          <div class="d-cart-heading"><i data-lucide="shopping-bag" aria-hidden="true"></i><h2 id="cart-title">Корзина</h2></div>
-          <p class="d-muted" data-cart-empty>Добавьте позиции из меню.</p>
-          <ul class="d-cart-items" data-cart-items></ul>
-          <p class="d-cart-total"><span>Итого</span><strong data-cart-total>0 сом</strong></p>
-                <label class="d-field">Получение<select name="fulfillment" ><option>Самовывоз</option><option>Доставка</option></select></label>
-          <button class="d-button" type="button" data-checkout disabled>Подтвердить заказ <i data-lucide="arrow-right" aria-hidden="true"></i></button>
-          <p class="d-status" data-status role="status"></p>
-        </section>
       </div>
     </section>
-    <section class="d-strip" id="visit">
-      <div class="d-wrap d-strip-inner"><h2>Работаем каждый день</h2><p>08:00–21:00 · завтраки до 16:00 · доставка по Бишкеку</p></div>
+
+    <section class="visit" id="visit">
+      <div class="wrap visit-in">
+        <h2>Работаем каждый день</h2>
+        <p>08:00–21:00 · завтраки до 16:00 · доставка по Бишкеку</p>
+      </div>
     </section>
   </main>
-  <footer class="d-footer">
-    <div class="d-wrap d-footer-inner">
-      <div><a class="d-brand" href="#top"><i data-lucide="cup-soda" aria-hidden="true"></i> Тихий двор</a><p>Кофе, завтраки и доставка · Бишкек</p></div>
-      <div class="d-footer-links"><a href="https://unsplash.com/">Фото с Unsplash</a><a href="solutions.html">Все макеты студии <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+
+  <footer class="cafe-footer">
+    <div class="wrap foot-in">
+      <div>
+        <a class="logo" href="#top"><span class="logo-dot" aria-hidden="true"></span>тихий двор</a>
+        <p>Кофе, завтраки и доставка · Бишкек</p>
+      </div>
+      <div class="foot-links">
+        <a href="https://unsplash.com/">Фото с Unsplash</a>
+        <a href="solutions.html">Все макеты студии <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </footer>
+
+  <div class="cartbar is-empty" id="cart" data-cartbar>
+    <button type="button" class="cartbar-main" data-cart-open aria-haspopup="dialog">
+      <span class="cartbar-count" data-bar-count>0</span>
+      <span class="cartbar-text">
+        <strong data-bar-label>Корзина пуста</strong>
+        <small data-bar-sub>Выберите кофе или завтрак из меню</small>
+      </span>
+      <span class="cartbar-sum" data-bar-total>0 сом</span>
+      <span class="cartbar-go" aria-hidden="true">→</span>
+    </button>
+  </div>
+
+  <dialog class="order-dialog" id="order-dialog" aria-labelledby="sheet-title">
+    <div class="sheet">
+      <div class="sheet-head">
+        <div>
+          <p class="kicker">Ваш заказ</p>
+          <h3 id="sheet-title">Корзина</h3>
+        </div>
+        <button type="button" class="sheet-close" data-sheet-close aria-label="Закрыть корзину">×</button>
+      </div>
+      <div class="sheet-body">
+        <p class="sheet-empty" data-sheet-empty>Пока пусто. Добавьте кофе, завтрак, десерт или комбо из меню.</p>
+        <ul class="olist" data-cart-items></ul>
+        <div class="sheet-opts">
+          <fieldset class="opt-block">
+            <legend>Получение</legend>
+            <div class="seg">
+              <label><input type="radio" name="fulfillment" value="Самовывоз" checked><span>Самовывоз · 15 мин</span></label>
+              <label><input type="radio" name="fulfillment" value="Доставка"><span>Доставка · 45 мин</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="opt-block">
+            <legend>Оплата: MBank, О!Деньги, Элкарт и единый Finik QR</legend>
+            <div class="seg">
+              <label><input type="radio" name="payment" value="MBank"><span>MBank</span></label>
+              <label><input type="radio" name="payment" value="О!Деньги"><span>О!Деньги</span></label>
+              <label><input type="radio" name="payment" value="Элкарт"><span>Элкарт</span></label>
+              <label><input type="radio" name="payment" value="единый Finik QR" checked><span>Finik QR</span></label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="sheet-qr" data-qr hidden>
+          <img src="assets/demos/demo-qr.png" alt="Демонстрационный QR-код для оплаты" width="104" height="104">
+          <p><strong data-qr-title>Оплата · единый Finik QR</strong>Демонстрационный QR: отсканируйте в демо-режиме, реальные списания не происходят.</p>
+        </div>
+        <p class="sheet-status" data-status role="status"></p>
+      </div>
+      <div class="sheet-foot">
+        <div class="sheet-total">
+          <span>Итого</span>
+          <strong data-cart-total>0 сом</strong>
+        </div>
+        <button type="button" class="sheet-submit" data-checkout disabled>Оформить заказ</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      function setDpH() {
+        var bar = document.querySelector(".demo-preview");
+        document.documentElement.style.setProperty("--dp-h", (bar ? bar.offsetHeight : 0) + "px");
+      }
+      function fmt(n) {
+        n = Number(n) || 0;
+        return (typeof somFormat !== "undefined" ? somFormat.format(n) : String(n)) + " сом";
+      }
+      function plural(n, a) {
+        var m = Math.abs(n) % 100, m1 = m % 10;
+        if (m > 10 && m < 20) return a[2];
+        if (m1 > 1 && m1 < 5) return a[1];
+        if (m1 === 1) return a[0];
+        return a[2];
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        setDpH();
+        window.addEventListener("resize", function () { setDpH(); setTimeout(setDpH, 120); });
+        window.addEventListener("load", setDpH);
+        if (window.ResizeObserver) { var dpBar = document.querySelector(".demo-preview"); if (dpBar) new ResizeObserver(setDpH).observe(dpBar); }
+
+        var grid = document.querySelector("[data-menu-grid]");
+        var catBtns = document.querySelectorAll("[data-cat-btn]");
+        var countEl = document.querySelector("[data-menu-count]");
+        var bar = document.querySelector("[data-cartbar]");
+        var barCount = document.querySelector("[data-bar-count]");
+        var barLabel = document.querySelector("[data-bar-label]");
+        var barSub = document.querySelector("[data-bar-sub]");
+        var barTotal = document.querySelector("[data-bar-total]");
+        var topCount = document.querySelector("[data-top-count]");
+        var list = document.querySelector("[data-cart-items]");
+        var emptyEl = document.querySelector("[data-sheet-empty]");
+        var totalEl = document.querySelector("[data-cart-total]");
+        var submit = document.querySelector("[data-checkout]");
+        var status = document.querySelector("[data-status]");
+        var qr = document.querySelector("[data-qr]");
+        var qrTitle = document.querySelector("[data-qr-title]");
+        var dlg = document.getElementById("order-dialog");
+        var cart = [];
+        var ordered = false;
+
+        function visibleCards() {
+          return Array.prototype.filter.call(grid.querySelectorAll("[data-product]"), function (c) { return !c.hidden; });
+        }
+        function updateCount() {
+          var n = visibleCards().length;
+          countEl.textContent = n + " " + plural(n, ["позиция", "позиции", "позиций"]);
+        }
+        catBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var cat = btn.dataset.catBtn;
+            catBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+            grid.querySelectorAll("[data-product]").forEach(function (card) {
+              card.hidden = card.dataset.cat !== cat;
+            });
+            updateCount();
+          });
+        });
+
+        function totals() {
+          var count = 0, sum = 0;
+          cart.forEach(function (it) { count += it.qty; sum += it.qty * it.price; });
+          return { count: count, sum: sum };
+        }
+        function resetOrder() {
+          if (!ordered) return;
+          ordered = false;
+          submit.disabled = cart.length === 0;
+          submit.textContent = "Оформить заказ";
+          qr.hidden = true;
+          status.textContent = "";
+          status.classList.remove("is-ok");
+        }
+        function render() {
+          var t = totals();
+          bar.classList.toggle("is-empty", t.count === 0);
+          barCount.textContent = t.count;
+          topCount.textContent = t.count;
+          barLabel.textContent = t.count === 0 ? "Корзина пуста" : t.count + " " + plural(t.count, ["позиция", "позиции", "позиций"]) + " в заказе";
+          barSub.textContent = t.count === 0 ? "Выберите кофе или завтрак из меню" : "Нажмите, чтобы оформить и оплатить";
+          barTotal.textContent = fmt(t.sum);
+          totalEl.textContent = fmt(t.sum);
+          emptyEl.hidden = cart.length > 0;
+          list.innerHTML = cart.map(function (it) {
+            return '<li class="oitem" data-name="' + it.name.replace(/"/g, "&quot;") + '">' +
+              '<div class="oitem-main"><strong>' + it.name + '</strong><small>' + fmt(it.price) + ' × ' + it.qty + '</small></div>' +
+              '<div class="oqty"><button type="button" data-dec aria-label="Убрать одну порцию">−</button><span>' + it.qty + '</span><button type="button" data-inc aria-label="Добавить порцию">+</button></div>' +
+              '<span class="oitem-sum">' + fmt(it.price * it.qty) + '</span></li>';
+          }).join("");
+          submit.disabled = t.count === 0;
+        }
+        function addToCart(name, price) {
+          var found = cart.find(function (it) { return it.name === name; });
+          if (found) found.qty += 1; else cart.push({ name: name, price: price, qty: 1 });
+          resetOrder();
+          render();
+        }
+
+        grid.addEventListener("click", function (e) {
+          var btn = e.target.closest("[data-add]");
+          if (!btn) return;
+          var card = btn.closest("[data-product]");
+          if (!card) return;
+          addToCart(card.dataset.name, Number(card.dataset.price) || 0);
+          btn.classList.add("is-added");
+          btn.textContent = "+ Добавлено";
+          clearTimeout(btn._t);
+          btn._t = setTimeout(function () {
+            btn.classList.remove("is-added");
+            btn.textContent = "+ В заказ";
+          }, 900);
+        });
+
+        list.addEventListener("click", function (e) {
+          var btn = e.target.closest("button");
+          var li = e.target.closest(".oitem");
+          if (!btn || !li) return;
+          var it = cart.find(function (x) { return x.name === li.dataset.name; });
+          if (!it) return;
+          if (btn.hasAttribute("data-inc")) it.qty += 1;
+          else it.qty -= 1;
+          if (it.qty <= 0) cart = cart.filter(function (x) { return x !== it; });
+          resetOrder();
+          render();
+        });
+
+        function openSheet() {
+          if (dlg.open) return;
+          if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+        }
+        document.querySelectorAll("[data-cart-open]").forEach(function (b) {
+          b.addEventListener("click", openSheet);
+        });
+        document.querySelector("[data-sheet-close]").addEventListener("click", function () {
+          if (dlg.close) dlg.close(); else dlg.removeAttribute("open");
+        });
+        dlg.addEventListener("click", function (e) {
+          if (e.target === dlg && dlg.close) dlg.close();
+        });
+
+        submit.addEventListener("click", function () {
+          var t = totals();
+          if (t.count === 0) return;
+          var fulfillment = document.querySelector('input[name="fulfillment"]:checked').value;
+          var payment = document.querySelector('input[name="payment"]:checked').value;
+          status.textContent = "Демо-заказ принят: " + t.count + " " + plural(t.count, ["позиция", "позиции", "позиций"]) + " на " + fmt(t.sum) + " · " + fulfillment + " · оплата — " + payment + ". Мы позвоним для подтверждения.";
+          status.classList.add("is-ok");
+          qrTitle.textContent = "Оплата · " + payment;
+          qr.hidden = false;
+          ordered = true;
+          submit.disabled = true;
+          submit.textContent = "Заказ оформлен ✓";
+        });
+
+        updateCount();
+        render();
+      });
+    })();
+  </script>
   <script src="admin.js"></script>
 </body>
 </html>

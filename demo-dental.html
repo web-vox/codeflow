@@ -4,108 +4,480 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Белая линия — семейная стоматология в Бишкеке</title>
-  <meta name="description" content="Первичная консультация от 800 сом. Сравните цены, познакомьтесь с врачами и выберите время приёма.">
+  <meta name="description" content="Первичная консультация от 800 сом. Познакомьтесь с врачами, сравните цены и выберите время приёма.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_KG">
   <meta property="og:title" content="Белая линия — семейная стоматология в Бишкеке">
-  <meta property="og:description" content="Первичная консультация от 800 сом. Сравните цены, познакомьтесь с врачами и выберите время приёма.">
+  <meta property="og:description" content="Первичная консультация от 800 сом. Познакомьтесь с врачами, сравните цены и выберите время приёма.">
   <meta property="og:image" content="assets/demos/dental-card.webp">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Белая линия — семейная стоматология в Бишкеке">
-  <meta name="twitter:description" content="Первичная консультация от 800 сом. Сравните цены, познакомьтесь с врачами и выберите время приёма.">
+  <meta name="twitter:description" content="Первичная консультация от 800 сом. Познакомьтесь с врачами, сравните цены и выберите время приёма.">
   <meta name="twitter:image" content="assets/demos/dental-card.webp">
+  <meta name="theme-color" content="#ffffff">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Geist:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Manrope:wght@500;600;700;800&amp;family=Onest:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.compiled.css">
-  <link rel="stylesheet" href="demos.css">
-  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" data-lucide-script async></script>
+  <style>
+    :root { --dp-h: 65px; --paper: #ffffff; --mint: #e9f7f2; --mint-2: #d3efe6; --ink: #102a43; --muted: #51697a; --teal: #0f9d86; --teal-dark: #0b7c6a; --line: #d5e8e1; --shadow: 0 22px 50px -30px rgba(16, 42, 67, .28); }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--dp-h) + 12px); }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 500 15.5px/1.62 Manrope, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    button, select, input { font: inherit; color: inherit; }
+    h1, h2, h3, p, figure, ul, ol { margin: 0; }
+    ::selection { background: var(--mint-2); color: var(--ink); }
+    body :focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+    .wrap { width: min(100% - clamp(32px, 7vw, 96px), 1180px); margin-inline: auto; }
+    .kicker { font: 600 10.5px/1.4 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .17em; text-transform: uppercase; color: var(--teal-dark); }
+    .lead { max-width: 50ch; font-size: 15.5px; line-height: 1.66; color: var(--muted); }
+
+    /* header */
+    .med-top { border-bottom: 1px solid var(--line); background: #fff; }
+    .med-top-in { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; min-height: 70px; }
+    .med-brand { display: inline-flex; align-items: center; gap: 10px; font: 700 21px/1 Onest, Manrope, sans-serif; letter-spacing: -.01em; text-decoration: none; white-space: nowrap; }
+    .med-logo { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--mint); color: var(--teal-dark); }
+    .med-nav { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 32px); font-size: 13.5px; font-weight: 700; }
+    .med-nav a { text-decoration: none; color: var(--muted); }
+    .med-nav a:hover { color: var(--ink); }
+    .med-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 9px 20px; border-radius: 999px; background: var(--ink); color: #fff; font: 700 13px Manrope, sans-serif; text-decoration: none; white-space: nowrap; transition: background .18s; }
+    .med-cta:hover { background: var(--teal-dark); }
+
+    /* hero */
+    .med-hero { padding-block: clamp(20px, 3vw, 40px) clamp(18px, 2.4vw, 28px); }
+    .med-hero-in { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr); gap: clamp(22px, 4vw, 56px); align-items: center; }
+    .pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: var(--mint); color: var(--teal-dark); font: 700 12px Manrope, sans-serif; }
+    .pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); flex: none; }
+    .med-hero h1 { margin: 14px 0 14px; font: 700 clamp(34px, 4.8vw, 64px)/1.05 Onest, Manrope, sans-serif; letter-spacing: -.022em; }
+    .med-hero h1 em { font-style: normal; color: var(--teal-dark); }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .btn-primary, .btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 13px 24px; border-radius: 999px; font: 700 14px Manrope, sans-serif; text-decoration: none; cursor: pointer; transition: background .18s, border-color .18s, color .18s; }
+    .btn-primary { border: 1px solid var(--ink); background: var(--ink); color: #fff; }
+    .btn-primary:hover { background: var(--teal-dark); border-color: var(--teal-dark); }
+    .btn-ghost { border: 1px solid var(--line); background: #fff; color: var(--ink); }
+    .btn-ghost:hover { border-color: var(--ink); }
+    .tick-row { display: flex; flex-wrap: wrap; gap: 9px 18px; margin-top: 22px; padding: 0; list-style: none; }
+    .tick-row li { display: flex; align-items: center; gap: 8px; font: 600 13px Manrope, sans-serif; color: var(--muted); }
+    .tick-row li::before { content: "✓"; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #c9efe3; color: var(--teal-dark); font-size: 10px; font-weight: 800; flex: none; }
+    .med-hero-media { position: relative; margin: 0; aspect-ratio: 1.12; border-radius: 28px; overflow: hidden; background: var(--mint); }
+    .med-hero-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+    .med-hero-media figcaption { position: absolute; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: rgba(255, 255, 255, .95); color: var(--ink); font: 700 12px Manrope, sans-serif; }
+    .med-hero-media figcaption .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); flex: none; }
+
+    /* trust strip */
+    .dental-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 10px; border: 1px solid var(--line); border-radius: 20px; background: #fff; box-shadow: var(--shadow); }
+    .dental-strip p { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 10px 16px; }
+    .dental-strip p + p { border-left: 1px solid var(--line); }
+    .ds-ico { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--mint); color: var(--teal-dark); font: 600 11px "JetBrains Mono", monospace; }
+    .dental-strip strong { display: block; font: 600 15.5px/1.25 Onest, Manrope, sans-serif; }
+    .dental-strip small { display: block; margin-top: 2px; font: 500 12px/1.4 Manrope, sans-serif; color: var(--muted); }
+
+    /* shared section head */
+    .med-head { margin-bottom: clamp(20px, 2.8vw, 34px); }
+    .med-head h2 { margin: 8px 0 0; font: 700 clamp(28px, 3.4vw, 44px)/1.1 Onest, Manrope, sans-serif; letter-spacing: -.018em; }
+    .med-head .lead { margin-top: 10px; }
+
+    /* principles */
+    .principles { padding-block: clamp(40px, 5vw, 76px); }
+    .pr-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .pr-card { padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+    .pr-num { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--mint); color: var(--teal-dark); font: 600 11px "JetBrains Mono", monospace; }
+    .pr-card h3 { margin: 14px 0 6px; font: 600 17px/1.3 Onest, Manrope, sans-serif; }
+    .pr-card p { font-size: 13.5px; line-height: 1.6; color: var(--muted); }
+
+    /* doctors */
+    .doc-band { padding-block: clamp(44px, 5.4vw, 84px); background: var(--mint); border-block: 1px solid var(--line); }
+    .docs-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 22px); }
+    .doc-card { display: flex; flex-direction: column; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: 22px; transition: border-color .18s, box-shadow .18s, transform .18s; }
+    .doc-card:hover { transform: translateY(-3px); }
+    .doc-card.is-picked { border-color: var(--teal); box-shadow: 0 0 0 2px rgba(15, 157, 134, .25), var(--shadow); }
+    .doc-photo { aspect-ratio: 4 / 3.3; overflow: hidden; background: var(--mint-2); }
+    .doc-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; }
+    .doc-body { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 18px 20px 20px; }
+    .doc-spec { align-self: flex-start; padding: 5px 11px; border-radius: 999px; background: var(--mint); color: var(--teal-dark); font: 700 11px Manrope, sans-serif; }
+    .doc-body h3 { font: 600 21px/1.2 Onest, Manrope, sans-serif; }
+    .doc-exp { display: flex; align-items: center; gap: 7px; font: 700 12.5px Manrope, sans-serif; color: var(--ink); }
+    .doc-exp i { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); flex: none; }
+    .doc-about { flex: 1; font-size: 13.5px; line-height: 1.58; color: var(--muted); }
+    .doc-pick { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 44px; margin-top: 6px; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--ink); background: #fff; color: var(--ink); font: 700 13px Manrope, sans-serif; cursor: pointer; transition: background .18s, color .18s, border-color .18s; }
+    .doc-pick:hover { background: var(--ink); color: #fff; }
+    .doc-card.is-picked .doc-pick { background: var(--teal-dark); border-color: var(--teal-dark); color: #fff; }
+
+    /* price */
+    .price-band { padding-block: clamp(46px, 5.6vw, 88px); }
+    .price-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
+    .price-lead h2 { margin: 8px 0 14px; font: 700 clamp(28px, 3.4vw, 44px)/1.1 Onest, Manrope, sans-serif; letter-spacing: -.018em; }
+    .price-incl { display: grid; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+    .price-incl li { display: flex; align-items: baseline; gap: 9px; font: 600 13.5px Manrope, sans-serif; color: var(--ink); }
+    .price-incl li::before { content: "✓"; font-weight: 800; color: var(--teal-dark); }
+    .price-lead .d-note { margin-top: 14px; font-size: 13px; color: var(--muted); }
+    .price-card { padding: clamp(14px, 2vw, 24px) clamp(16px, 2.2vw, 28px); border: 1px solid var(--line); border-radius: 22px; background: #fff; box-shadow: var(--shadow); }
+    .d-table { width: 100%; border-collapse: collapse; }
+    .d-table thead th { padding: 4px 0 12px; border-bottom: 2px solid var(--ink); text-align: left; font: 600 10.5px "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .d-table thead th:last-child { text-align: right; }
+    .d-table tbody th { padding: 15px 12px 15px 0; border-bottom: 1px solid var(--line); text-align: left; font: 600 15.5px/1.35 Onest, Manrope, sans-serif; }
+    .d-table tbody td { padding: 15px 0; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; font: 700 15px Manrope, sans-serif; color: var(--ink); }
+    .d-table tbody tr:last-child th, .d-table tbody tr:last-child td { border-bottom: 0; }
+    .price-foot { margin-top: 10px; padding-top: 12px; border-top: 1px dashed var(--line); font: 600 12px/1.5 Manrope, sans-serif; color: var(--teal-dark); }
+
+    /* booking */
+    .book-band { padding-block: clamp(46px, 5.6vw, 88px); background: linear-gradient(180deg, #f4fbf9 0%, var(--mint) 100%); border-top: 1px solid var(--line); }
+    .book-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
+    #booking { scroll-margin-top: calc(var(--dp-h) + 8px); }
+    .book-lead h2 { margin: 8px 0 16px; font: 700 clamp(28px, 3.4vw, 44px)/1.1 Onest, Manrope, sans-serif; letter-spacing: -.018em; }
+    .book-steps { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .book-steps li { display: flex; align-items: flex-start; gap: 12px; font: 600 14px/1.5 Manrope, sans-serif; color: var(--ink); }
+    .book-steps span { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #fff; border: 1px solid var(--line); color: var(--teal-dark); font: 700 12px Manrope, sans-serif; }
+    .book-pay { margin-top: 22px; padding: 16px 18px; border-radius: 16px; border: 1px solid var(--line); background: #fff; }
+    .book-pay p:last-child { margin-top: 6px; font: 600 13.5px/1.6 Manrope, sans-serif; color: var(--ink); }
+    .med-form { display: grid; gap: 14px; padding: clamp(18px, 2.6vw, 32px); border: 1px solid var(--line); border-radius: 24px; background: #fff; box-shadow: var(--shadow); }
+    .mf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .mf-field { display: grid; gap: 6px; min-width: 0; font: 700 11px Manrope, sans-serif; letter-spacing: .03em; text-transform: uppercase; color: var(--muted); }
+    .mf-field input, .mf-field select { width: 100%; min-width: 0; min-height: 48px; padding: 11px 13px; border: 1px solid var(--line); border-radius: 12px; background: #f8fcfb; font: 600 14.5px/1.3 Manrope, sans-serif; letter-spacing: 0; text-transform: none; color: var(--ink); }
+    .mf-field select { cursor: pointer; }
+    .mf-slots, .mf-pay { min-width: 0; margin: 0; padding: 0; border: 0; }
+    .mf-slots legend, .mf-pay legend { margin-bottom: 8px; padding: 0; font: 700 11px Manrope, sans-serif; letter-spacing: .03em; text-transform: uppercase; color: var(--muted); }
+    .slots { display: flex; flex-wrap: wrap; gap: 8px; }
+    .slots label { position: relative; cursor: pointer; }
+    .slots input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .slots span { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line); background: #f8fcfb; font: 700 13px Manrope, sans-serif; color: var(--ink); white-space: nowrap; transition: background .15s, color .15s, border-color .15s; }
+    .slots input:checked + span { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .slots input:focus-visible + span { outline: 2px solid var(--teal); outline-offset: 2px; }
+    .mf-hint { margin-top: 9px; font: 500 12px/1.55 Manrope, sans-serif; color: var(--muted); }
+    .med-form .btn-primary { width: 100%; }
+    .mf-status { font: 600 13.5px/1.55 Manrope, sans-serif; color: var(--teal-dark); }
+    .mf-status:empty { display: none; }
+    .mf-status.is-ok { padding: 12px 14px; border-radius: 12px; background: var(--mint); border: 1px solid var(--line); }
+
+    /* footer */
+    .med-footer { padding-block: 26px 30px; background: #fff; border-top: 1px solid var(--line); }
+    .foot-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+    .foot-in p { margin-top: 5px; font-size: 12.5px; color: var(--muted); }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 12.5px; font-weight: 700; }
+    .foot-links a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .foot-links a:hover { color: var(--teal-dark); }
+
+    @media (max-width: 980px) {
+      .pr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .price-grid, .book-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 900px) {
+      .med-hero-in { grid-template-columns: minmax(0, 1fr); }
+      .med-hero-media { aspect-ratio: 16 / 10; }
+    }
+    @media (max-width: 860px) {
+      .docs-grid { grid-template-columns: minmax(0, 1fr); }
+      .doc-photo { aspect-ratio: 16 / 9; }
+      .med-nav { display: none; }
+    }
+    @media (max-width: 760px) {
+      .dental-strip { grid-template-columns: minmax(0, 1fr); }
+      .dental-strip p + p { border-left: 0; border-top: 1px solid var(--line); }
+    }
+    @media (max-width: 600px) {
+      .med-top-in { min-height: 60px; }
+      .med-brand { font-size: 18.5px; }
+      .med-logo { width: 30px; height: 30px; border-radius: 9px; }
+      .med-cta { min-height: 38px; padding: 8px 14px; font-size: 12px; }
+      .pr-grid { grid-template-columns: minmax(0, 1fr); }
+      .mf-grid { grid-template-columns: minmax(0, 1fr); }
+      .med-hero-media { aspect-ratio: 4 / 3; border-radius: 20px; }
+      .med-hero-media figcaption { left: 10px; bottom: 10px; font-size: 11px; padding: 6px 11px; }
+      .cta-row .btn-primary, .cta-row .btn-ghost { flex: 1 1 100%; }
+      .d-table tbody th { font-size: 14.5px; }
+      .d-table tbody td { font-size: 14px; }
+    }
+  </style>
   <script src="data.js" defer></script>
-  <script src="demos.js" defer></script>
 </head>
 <body class="demo-page theme-dental" id="top">
   <a class="skip-link" href="#main">Перейти к содержанию</a>
   <aside data-demo-preview></aside>
-  <header class="d-header">
-    <div class="d-wrap d-header-inner">
-      <a class="d-brand" href="#top"><i data-lucide="cross" aria-hidden="true"></i> <span>Белая линия</span></a>
-      <nav class="d-nav" aria-label="Разделы макета">
-        <a href="#price">Цены</a>
+
+  <header class="med-top">
+    <div class="wrap med-top-in">
+      <a class="med-brand" href="#top">
+        <span class="med-logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        Белая линия
+      </a>
+      <nav class="med-nav" aria-label="Разделы макета">
         <a href="#doctors">Врачи</a>
+        <a href="#price">Цены</a>
+        <a href="#booking">Запись</a>
       </nav>
-      <a class="d-button d-button-quiet" href="#booking">Записаться <i data-lucide="calendar-days" aria-hidden="true"></i></a>
+      <a class="med-cta" href="#booking">Записаться</a>
     </div>
   </header>
-  <main id="main">
 
-    <section class="d-wrap dental-hero">
-      <div class="dental-copy">
-        <p class="d-kicker"><i data-lucide="plus" aria-hidden="true"></i> Семейная стоматология · Бишкек</p>
-        <h1>Спокойный визит к стоматологу</h1>
-        <p class="d-intro">Начните с осмотра. Врач объяснит результаты и согласует с вами план и стоимость лечения.</p>
-        <a class="d-button" href="#booking">Выбрать время <i data-lucide="calendar-days" aria-hidden="true"></i></a>
-      </div>
-      <figure><img src="assets/demos/dental.webp" alt="Светлый кабинет со стоматологическим креслом" fetchpriority="high"></figure>
-    </section>
-    <div class="d-wrap dental-strip">
-      <p><i data-lucide="clipboard-list" aria-hidden="true"></i> <span><strong>От 800 сом</strong><small>Первичная консультация</small></span></p>
-      <p><i data-lucide="scan-line" aria-hidden="true"></i> <span><strong>Диагностика в клинике</strong><small>Осмотр и прицельный снимок</small></span></p>
-      <p><i data-lucide="clock-3" aria-hidden="true"></i> <span><strong>Пн–Сб, 09:00–19:00</strong><small>Приём по записи</small></span></p>
-    </div>
-    <section class="d-wrap d-section" id="doctors">
-      <div class="d-section-heading"><p class="d-kicker">Врачи</p><h2>Команда клиники</h2><p class="d-intro">Выберите специалиста по направлению. Если сомневаетесь, начните с консультации терапевта.</p></div>
-      <div class="d-card-grid">          <article class="d-card doctor-card">
-            <img src="assets/demos/doctor-a.webp" alt="Портрет специалиста" loading="lazy" decoding="async">
-            <div class="d-card-body"><p class="d-kicker">Стоматолог-терапевт</p><h3>Айдана Садыкова</h3>
-              <p>Диагностика, восстановление зубов и планы лечения.</p><a class="d-text-link" href="#booking" data-pick="Айдана Садыкова">Выбрать врача <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
-            </div>
-          </article>
-          <article class="d-card doctor-card">
-            <img src="assets/demos/doctor-b.webp" alt="Портрет специалиста" loading="lazy" decoding="async">
-            <div class="d-card-body"><p class="d-kicker">Стоматолог-ортопед</p><h3>Тимур Абдраев</h3>
-              <p>Консультации по коронкам и восстановлению зубного ряда.</p><a class="d-text-link" href="#booking" data-pick="Тимур Абдраев">Выбрать врача <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
-            </div>
-          </article>
-          <article class="d-card doctor-card">
-            <img src="assets/demos/doctor-c.webp" alt="Портрет специалиста" loading="lazy" decoding="async">
-            <div class="d-card-body"><p class="d-kicker">Врач-гигиенист</p><h3>Алина Мусаева</h3>
-              <p>Профессиональная гигиена и подбор домашнего ухода.</p><a class="d-text-link" href="#booking" data-pick="Алина Мусаева">Выбрать врача <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
-            </div>
-          </article>
+  <main id="main">
+    <section class="med-hero">
+      <div class="wrap med-hero-in">
+        <div class="med-hero-copy">
+          <p class="pill"><i aria-hidden="true"></i>Семейная стоматология · Бишкек</p>
+          <h1>Спокойный визит к <em>стоматологу</em></h1>
+          <p class="lead">Начните с осмотра. Врач объяснит результаты и согласует с вами план и стоимость лечения до начала работ.</p>
+          <div class="cta-row">
+            <a class="btn-primary" href="#booking">Выбрать время</a>
+            <a class="btn-ghost" href="#price">Стоимость лечения</a>
+          </div>
+          <ul class="tick-row">
+            <li>План лечения до начала</li>
+            <li>Стерильные инструменты</li>
+            <li>Приём по записи</li>
+          </ul>
+        </div>
+        <figure class="med-hero-media">
+          <img src="assets/demos/dental.webp" alt="Светлый кабинет со стоматологическим креслом" width="900" height="760" fetchpriority="high">
+          <figcaption><span class="dot" aria-hidden="true"></span>Пн–Сб · 09:00–19:00 · приём по записи</figcaption>
+        </figure>
       </div>
     </section>
-    <section class="d-rule-section" id="price">
-      <div class="d-wrap d-split">
-        <div><div class="d-section-heading"><p class="d-kicker">Прайс</p><h2>Стоимость приёма</h2></div>
+
+    <section class="wrap dental-strip" aria-label="Ключевые условия приёма">
+      <p><span class="ds-ico" aria-hidden="true">01</span><span><strong>От 800 сом</strong><small>Первичная консультация</small></span></p>
+      <p><span class="ds-ico" aria-hidden="true">02</span><span><strong>Диагностика в клинике</strong><small>Осмотр и прицельный снимок</small></span></p>
+      <p><span class="ds-ico" aria-hidden="true">03</span><span><strong>Пн–Сб, 09:00–19:00</strong><small>Приём по записи</small></span></p>
+    </section>
+
+    <section class="principles" id="trust" aria-labelledby="trust-title">
+      <div class="wrap">
+        <div class="med-head">
+          <p class="kicker">Доверие</p>
+          <h2 id="trust-title">Почему к нам возвращаются</h2>
+        </div>
+        <div class="pr-grid">
+          <article class="pr-card">
+            <span class="pr-num">01</span>
+            <h3>План и цена — до лечения</h3>
+            <p>Врач показывает снимки, объясняет варианты и согласует смету, пока вы не готовы начать.</p>
+          </article>
+          <article class="pr-card">
+            <span class="pr-num">02</span>
+            <h3>Стерильность без компромиссов</h3>
+            <p>Инструменты проходят полный цикл обработки и вскрываются в крафт-пакетах при вас.</p>
+          </article>
+          <article class="pr-card">
+            <span class="pr-num">03</span>
+            <h3>Без спешки и навязывания</h3>
+            <p>Приём идёт по записи: время закладывается под вашу ситуацию, лишние процедуры не предлагаем.</p>
+          </article>
+          <article class="pr-card">
+            <span class="pr-num">04</span>
+            <h3>Понятные гарантии</h3>
+            <p>Условия и рекомендации по уходу фиксируем после лечения, чтобы результат сохранился дольше.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-band" id="doctors" aria-labelledby="docs-title">
+      <div class="wrap">
+        <div class="med-head">
+          <p class="kicker">Врачи</p>
+          <h2 id="docs-title">Команда клиники</h2>
+          <p class="lead">Выберите специалиста по направлению. Если сомневаетесь, начните с консультации терапевта.</p>
+        </div>
+        <div class="docs-grid">
+          <article class="doc-card" data-doctor-card="Айдана Садыкова">
+            <div class="doc-photo"><img src="assets/demos/doctor-a.webp" alt="Портрет специалиста: Айдана Садыкова" loading="lazy" decoding="async"></div>
+            <div class="doc-body">
+              <p class="doc-spec">Стоматолог-терапевт</p>
+              <h3>Айдана Садыкова</h3>
+              <p class="doc-exp"><i aria-hidden="true"></i>Опыт работы — 12 лет</p>
+              <p class="doc-about">Диагностика, лечение кариеса и каналов, восстановление зубов.</p>
+              <button type="button" class="doc-pick" data-doctor="Айдана Садыкова">Записаться к врачу <span aria-hidden="true">→</span></button>
+            </div>
+          </article>
+          <article class="doc-card" data-doctor-card="Тимур Абдраев">
+            <div class="doc-photo"><img src="assets/demos/doctor-b.webp" alt="Портрет специалиста: Тимур Абдраев" loading="lazy" decoding="async"></div>
+            <div class="doc-body">
+              <p class="doc-spec">Стоматолог-ортопед</p>
+              <h3>Тимур Абдраев</h3>
+              <p class="doc-exp"><i aria-hidden="true"></i>Опыт работы — 15 лет</p>
+              <p class="doc-about">Коронки, вкладки и восстановление зубного ряда.</p>
+              <button type="button" class="doc-pick" data-doctor="Тимур Абдраев">Записаться к врачу <span aria-hidden="true">→</span></button>
+            </div>
+          </article>
+          <article class="doc-card" data-doctor-card="Алина Мусаева">
+            <div class="doc-photo"><img src="assets/demos/doctor-c.webp" alt="Портрет специалиста: Алина Мусаева" loading="lazy" decoding="async"></div>
+            <div class="doc-body">
+              <p class="doc-spec">Врач-гигиенист</p>
+              <h3>Алина Мусаева</h3>
+              <p class="doc-exp"><i aria-hidden="true"></i>Опыт работы — 8 лет</p>
+              <p class="doc-about">Профессиональная гигиена и подбор домашнего ухода.</p>
+              <button type="button" class="doc-pick" data-doctor="Алина Мусаева">Записаться к врачу <span aria-hidden="true">→</span></button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="price-band" id="price" aria-labelledby="price-title">
+      <div class="wrap price-grid">
+        <div class="price-lead">
+          <p class="kicker">Прайс</p>
+          <h2 id="price-title">Стоимость приёма</h2>
+          <p class="lead">Цены на основные процедуры открыты заранее. Итоговую смету врач фиксирует до начала лечения.</p>
+          <ul class="price-incl">
+            <li>Осмотр и сбор анамнеза</li>
+            <li>План лечения с вариантами</li>
+            <li>Смета до начала работ</li>
+          </ul>
+          <p class="d-note">Стоимость лечения уточняется после осмотра.</p>
+        </div>
+        <div class="price-card">
           <table class="d-table">
             <thead><tr><th scope="col">Процедура</th><th scope="col">Стоимость</th></tr></thead>
             <tbody>
               <tr><th scope="row">Первичная консультация</th><td>800 сом</td></tr>
               <tr><th scope="row">Прицельный снимок</th><td>900 сом</td></tr>
-              <tr><th scope="row">Профессиональная гигиена</th><td>от 2 800 сом</td></tr>
-              <tr><th scope="row">Лечение кариеса</th><td>от 3 200 сом</td></tr>
+              <tr><th scope="row">Профессиональная гигиена</th><td>от 2 800 сом</td></tr>
+              <tr><th scope="row">Лечение кариеса</th><td>от 3 200 сом</td></tr>
             </tbody>
           </table>
-          <p class="d-muted d-note">Стоимость лечения уточняется после осмотра.</p>
+          <p class="price-foot">Оплата: MBank, О!Деньги, Элкарт и единый Finik QR.</p>
         </div>
-        <div id="booking">
-      <form class="d-panel d-form" data-confirm="Демо-запись на приём оформлена." >
-        <div><h3>Запись на приём</h3><p class="d-muted">Выберите врача, дату и удобное время.</p></div>
-        <label class="d-field">Врач<select name="doctor" data-choice><option>Айдана Садыкова</option><option>Тимур Абдраев</option><option>Алина Мусаева</option></select></label>
-        <label class="d-field">Повод для визита<select name="item" ><option>Первичная консультация</option><option>Профессиональная гигиена</option><option>Плановый осмотр</option></select></label>
-        <div class="d-fields"><label class="d-field">Дата<input type="date" name="date" data-lead="0" required></label><label class="d-field">Время<select name="time"><option>10:00</option><option>11:30</option><option>13:00</option><option>15:30</option><option>17:00</option><option>18:30</option></select></label></div>
-        <button class="d-button" type="submit">Подтвердить запись <i data-lucide="arrow-right" aria-hidden="true"></i></button>
-        <p class="d-status" data-status role="status"></p>
-      </form></div>
+      </div>
+    </section>
+
+    <section class="book-band" id="booking" aria-labelledby="book-title">
+      <div class="wrap book-grid">
+        <div class="book-lead">
+          <p class="kicker">Запись</p>
+          <h2 id="book-title">Выберите врача и время приёма</h2>
+          <ol class="book-steps">
+            <li><span>1</span>Выберите врача и повод для визита</li>
+            <li><span>2</span>Отметьте удобные дату и время</li>
+            <li><span>3</span>Подтвердите запись — администратор перезвонит</li>
+          </ol>
+          <div class="book-pay">
+            <p class="kicker">Оплата</p>
+            <p>Приём можно оплатить через MBank, О!Деньги, Элкарт и единый Finik QR. Предоплата не требуется.</p>
+          </div>
+        </div>
+        <form class="med-form" id="booking-form">
+          <div class="mf-grid">
+            <label class="mf-field">Врач
+              <select name="doctor">
+                <option>Айдана Садыкова</option>
+                <option>Тимур Абдраев</option>
+                <option>Алина Мусаева</option>
+              </select>
+            </label>
+            <label class="mf-field">Повод для визита
+              <select name="item">
+                <option>Первичная консультация</option>
+                <option>Профессиональная гигиена</option>
+                <option>Плановый осмотр</option>
+                <option>Лечение кариеса</option>
+                <option>Прицельный снимок</option>
+              </select>
+            </label>
+          </div>
+          <label class="mf-field">Дата
+            <input type="date" name="date" required>
+          </label>
+          <fieldset class="mf-slots">
+            <legend>Время приёма</legend>
+            <div class="slots" data-slots>
+              <label><input type="radio" name="time" value="10:00" checked><span>10:00</span></label>
+              <label><input type="radio" name="time" value="11:30"><span>11:30</span></label>
+              <label><input type="radio" name="time" value="13:00"><span>13:00</span></label>
+              <label><input type="radio" name="time" value="15:30"><span>15:30</span></label>
+              <label><input type="radio" name="time" value="17:00"><span>17:00</span></label>
+              <label><input type="radio" name="time" value="18:30"><span>18:30</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="mf-pay">
+            <legend>Способ оплаты</legend>
+            <div class="slots">
+              <label><input type="radio" name="payment" value="MBank"><span>MBank</span></label>
+              <label><input type="radio" name="payment" value="О!Деньги"><span>О!Деньги</span></label>
+              <label><input type="radio" name="payment" value="Элкарт"><span>Элкарт</span></label>
+              <label><input type="radio" name="payment" value="единый Finik QR" checked><span>Finik QR</span></label>
+            </div>
+            <p class="mf-hint">Приём можно оплатить через MBank, О!Деньги, Элкарт и единый Finik QR — или наличными на ресепшен.</p>
+          </fieldset>
+          <button type="submit" class="btn-primary">Подтвердить запись <span aria-hidden="true">→</span></button>
+          <p class="mf-status" data-status role="status"></p>
+        </form>
       </div>
     </section>
   </main>
-  <footer class="d-footer">
-    <div class="d-wrap d-footer-inner">
-      <div><a class="d-brand" href="#top"><i data-lucide="cross" aria-hidden="true"></i> <span>Белая линия</span></a><p>Семейная стоматология · Бишкек</p></div>
-      <div class="d-footer-links"><a href="https://unsplash.com/">Фото с Unsplash</a><a href="solutions.html">Все макеты студии <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+
+  <footer class="med-footer">
+    <div class="wrap foot-in">
+      <div>
+        <a class="med-brand" href="#top">
+          <span class="med-logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+          Белая линия
+        </a>
+        <p>Семейная стоматология · Бишкек</p>
+      </div>
+      <div class="foot-links">
+        <a href="https://unsplash.com/">Фото с Unsplash</a>
+        <a href="solutions.html">Все макеты студии <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      function setDpH() {
+        var bar = document.querySelector(".demo-preview");
+        document.documentElement.style.setProperty("--dp-h", (bar ? bar.offsetHeight : 0) + "px");
+      }
+      document.addEventListener("DOMContentLoaded", function () {
+        setDpH();
+        window.addEventListener("resize", function () { setDpH(); setTimeout(setDpH, 120); });
+        window.addEventListener("load", setDpH);
+        if (window.ResizeObserver) { var dpBar = document.querySelector(".demo-preview"); if (dpBar) new ResizeObserver(setDpH).observe(dpBar); }
+
+        var form = document.getElementById("booking-form");
+        var el = form.elements;
+        var itemSel = form.querySelector('select[name="item"]');
+        var status = form.querySelector("[data-status]");
+        var cards = document.querySelectorAll("[data-doctor-card]");
+        var pickBtns = document.querySelectorAll("[data-doctor]");
+        var booking = document.getElementById("booking");
+
+        var d = new Date();
+        el.date.min = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+
+        function syncCards() {
+          cards.forEach(function (c) {
+            c.classList.toggle("is-picked", c.dataset.doctorCard === el.doctor.value);
+          });
+        }
+        el.doctor.addEventListener("change", syncCards);
+        pickBtns.forEach(function (b) {
+          b.addEventListener("click", function () {
+            el.doctor.value = b.dataset.doctor;
+            syncCards();
+            if (booking.scrollIntoView) booking.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        });
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var dt = new Date(el.date.value + "T00:00:00");
+          status.classList.remove("is-ok");
+          if (isNaN(dt.getTime())) {
+            status.textContent = "Укажите дату визита.";
+            el.date.focus();
+            return;
+          }
+          var dateText = dt.toLocaleDateString("ru-RU", { day: "numeric", month: "long" });
+          status.textContent = "Демо-запись оформлена: " + el.doctor.value + " · «" + itemSel.value + "» · " + dateText + ", " + el.time.value + ". Способ оплаты — " + el.payment.value + ". Администратор перезвонит для подтверждения.";
+          status.classList.add("is-ok");
+        });
+
+        syncCards();
+      });
+    })();
+  </script>
   <script src="admin.js"></script>
 </body>
 </html>

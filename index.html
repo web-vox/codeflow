@@ -17,12 +17,43 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.compiled.css">
-  <link rel="stylesheet" href="portal-fx.css">
+  <style>
+    /* Главная: 3D-наклон карточек, параллакс первого экрана и счётчики показателей */
+    .hero-grid { perspective: 1300px; }
+    .flow-board { transform-style: preserve-3d; transition: transform 220ms ease-out; will-change: transform; }
+    .flow-board .flow-node { transition: transform 180ms ease-out; will-change: transform; }
+
+    #demo-carousel > .demo-card { position: relative; transform-style: preserve-3d; transition: transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1), border-color 180ms ease; }
+    #demo-carousel > .demo-card.is-tilt { transition: transform 90ms linear, border-color 180ms ease; will-change: transform; }
+    #demo-carousel > .demo-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 220ms ease;
+      background: radial-gradient(340px circle at var(--tilt-x, 50%) var(--tilt-y, 50%), rgba(229, 199, 122, 0.15), rgba(229, 199, 122, 0.03) 45%, transparent 70%);
+    }
+    #demo-carousel > .demo-card.is-tilt::before { opacity: 1; }
+
+    .metrics-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 18px); }
+    .metric-card { padding: clamp(18px, 2.2vw, 24px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+    .metric-value { display: flex; align-items: baseline; gap: 2px; color: var(--gold-soft); font: 700 clamp(34px, 4vw, 46px)/1 var(--mono); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+    .metric-value i { color: var(--muted); font: 600 clamp(16px, 1.8vw, 20px)/1 var(--mono); font-style: normal; letter-spacing: 0; }
+    .metric-card h3 { margin-top: 10px; color: var(--text); font-size: 15px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; }
+    .metric-card p:last-child { margin-top: 6px; color: var(--muted); font-size: 12.5px; line-height: 1.55; }
+    @media (max-width: 900px) { .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 430px) { .metrics-grid { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) {
+      .flow-board, .flow-board .flow-node, #demo-carousel > .demo-card { transition: none; }
+    }
+  </style>
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" data-lucide-script async></script>
   <script src="data.js" defer></script>
 </head>
 <body>
-  <script src="portal-fx.js"></script>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
   <header class="site-header" data-site-header>
     <div class="shell header-inner">
@@ -158,6 +189,38 @@
       </div>
     </section>
 
+    <section class="section-block metrics-section" id="metrics" aria-labelledby="metrics-title">
+      <div class="shell">
+        <div class="section-head">
+          <p class="eyebrow"><span></span> Показатели студии</p>
+          <h2 id="metrics-title">Портал в <em>цифрах</em></h2>
+          <p>Ключевые показатели, по которым устроены решения студии и запуск проектов.</p>
+        </div>
+        <div class="metrics-grid" data-counters>
+          <article class="metric-card">
+            <p class="metric-value"><span data-count="8">8</span></p>
+            <h3>отраслевых макетов</h3>
+            <p>Готовые сценарии для восьми ниш — от бьюти-студий до автопроката.</p>
+          </article>
+          <article class="metric-card">
+            <p class="metric-value"><span data-count="6">6</span></p>
+            <h3>бизнес-разборов</h3>
+            <p>Кейсы «Было / Стало / Цифры» с метриками до и после запуска.</p>
+          </article>
+          <article class="metric-card">
+            <p class="metric-value"><span data-count="4">4</span></p>
+            <h3>способа онлайн-оплаты</h3>
+            <p>MBank, О!Деньги, Элкарт и единый Finik QR в одном сценарии заказа.</p>
+          </article>
+          <article class="metric-card">
+            <p class="metric-value"><span data-count="24">24</span><i>/7</i></p>
+            <h3>приём заявок и оплат</h3>
+            <p>Сайт и Telegram-приложение принимают заказы без выходных.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="section-block portal-section" aria-labelledby="portal-title">
       <div class="shell">
         <div class="section-head">
@@ -201,6 +264,129 @@
       <p class="footer-bottom">© 2026 CODE &amp; FLOW. Все права защищены.</p>
     </div>
   </footer>
+  <script>
+    (function () {
+      "use strict";
+      var fine = false;
+      try {
+        fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+               !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      } catch (e) {}
+
+      /* 1. Курсорный 3D-параллакс первого экрана */
+      var hero = document.querySelector(".hero");
+      var board = hero && hero.querySelector(".flow-board");
+      if (fine && hero && board) {
+        var nodes = Array.prototype.slice.call(board.querySelectorAll(".flow-node"));
+        var depths = [1, 0.68, 0.42];
+        var applyHero = function (tx, ty) {
+          if (!tx && !ty) {
+            board.style.transform = "";
+            nodes.forEach(function (n) { n.style.transform = ""; });
+            return;
+          }
+          board.style.transform = "rotateX(" + (-ty * 4.5).toFixed(2) + "deg) rotateY(" + (tx * 6.5).toFixed(2) + "deg)";
+          nodes.forEach(function (n, i) {
+            var k = depths[i] || 0.5;
+            n.style.transform = "translate3d(" + (tx * 9 * k).toFixed(2) + "px," + (ty * 6 * k).toFixed(2) + "px,0)";
+          });
+        };
+        hero.addEventListener("pointermove", function (e) {
+          if (e.pointerType === "touch") return;
+          var r = hero.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          var tx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
+          var ty = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
+          applyHero(tx, ty);
+        });
+        hero.addEventListener("pointerleave", function () { applyHero(0, 0); });
+      }
+
+      /* 2. 3D-наклон карточек карусели */
+      var track = document.getElementById("demo-carousel");
+      if (fine && track) {
+        var tilted = null;
+        var resetTilt = function () {
+          if (!tilted) return;
+          tilted.classList.remove("is-tilt");
+          tilted.style.transform = "";
+          tilted.style.removeProperty("--tilt-x");
+          tilted.style.removeProperty("--tilt-y");
+          tilted = null;
+        };
+        track.addEventListener("pointermove", function (e) {
+          if (e.pointerType === "touch") return;
+          var card = e.target.closest ? e.target.closest(".demo-card") : null;
+          if (!card || !track.contains(card)) { resetTilt(); return; }
+          if (tilted && tilted !== card) resetTilt();
+          var r = card.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          var px = Math.max(-0.5, Math.min(0.5, (e.clientX - r.left) / r.width - 0.5));
+          var py = Math.max(-0.5, Math.min(0.5, (e.clientY - r.top) / r.height - 0.5));
+          tilted = card;
+          card.classList.add("is-tilt");
+          card.style.transform = "perspective(900px) rotateX(" + (-py * 12).toFixed(2) + "deg) rotateY(" + (px * 14).toFixed(2) + "deg)";
+          card.style.setProperty("--tilt-x", ((px + 0.5) * 100).toFixed(1) + "%");
+          card.style.setProperty("--tilt-y", ((py + 0.5) * 100).toFixed(1) + "%");
+        });
+        track.addEventListener("pointerleave", resetTilt);
+        track.addEventListener("scroll", resetTilt, { passive: true });
+      }
+
+      /* 3. Живой счётчик показателей при прокрутке */
+      var grid = document.querySelector("[data-counters]");
+      if (grid) {
+        var counters = Array.prototype.slice.call(grid.querySelectorAll("[data-count]"));
+        var num = new Intl.NumberFormat("ru-KG");
+        var counted = false;
+        var reduced = false;
+        try { reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+        var countOne = function (el, delay) {
+          var target = parseInt(el.getAttribute("data-count"), 10) || 0;
+          var dur = 1150;
+          var done = false;
+          var finish = function () {
+            if (done) return;
+            done = true;
+            el.textContent = num.format(target);
+          };
+          if (reduced) { finish(); return; }
+          var t0 = null;
+          var frame = function (ts) {
+            if (done) return;
+            if (t0 === null) t0 = ts;
+            var p = Math.min(1, (ts - t0) / dur);
+            var eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = num.format(Math.round(target * eased));
+            if (p < 1) requestAnimationFrame(frame); else finish();
+          };
+          setTimeout(function () {
+            el.textContent = "0";
+            requestAnimationFrame(frame);
+            setTimeout(finish, dur + 160);
+          }, delay || 0);
+        };
+        var runCounters = function () {
+          if (counted) return;
+          counted = true;
+          grid.classList.add("is-live");
+          counters.forEach(function (el, i) { countOne(el, i * 90); });
+          window.removeEventListener("scroll", checkCounters);
+          window.removeEventListener("resize", checkCounters);
+        };
+        var checkCounters = function () {
+          if (counted) return;
+          var r = grid.getBoundingClientRect();
+          var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+          if (r.width && r.top < vh * 0.88 && r.bottom > 0) runCounters();
+        };
+        window.addEventListener("scroll", checkCounters, { passive: true });
+        window.addEventListener("resize", checkCounters);
+        window.addEventListener("load", checkCounters);
+        checkCounters();
+      }
+    })();
+  </script>
   <script src="admin.js"></script>
 </body>
 </html>

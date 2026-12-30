@@ -17,7 +17,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="portal-fx.css">
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     body { margin: 0; }
@@ -105,12 +104,30 @@
       .case-metrics span { margin-top: 0; text-align: right; }
       .platform-order { padding: 20px; }
     }
+
+    .case-compare { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-bottom: 1px solid var(--line); background: #17181d; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+    .case-compare:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+    .cmp-pane { position: absolute; inset: 0; }
+    .cmp-pane img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
+    .cmp-before img { filter: grayscale(1) brightness(0.58) contrast(0.92); }
+    .cmp-after { clip-path: inset(0 0 0 var(--pos, 55%)); }
+    .cmp-tag { position: absolute; top: 12px; z-index: 2; display: inline-flex; align-items: center; min-height: 24px; padding: 0 9px; border-radius: 999px; font: 600 9.5px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; backdrop-filter: blur(6px); pointer-events: none; }
+    .cmp-tag-before { left: 12px; border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(9, 10, 13, 0.72); color: #c9cbd1; }
+    .cmp-tag-after { right: 12px; border: 1px solid var(--gold-line); background: rgba(9, 10, 13, 0.72); color: var(--gold-soft); }
+    .cmp-hint { position: absolute; left: 50%; bottom: 10px; z-index: 3; transform: translateX(-50%); padding: 4px 9px; border-radius: 999px; background: rgba(9, 10, 13, 0.72); color: var(--muted); font: 500 9.5px/1.4 var(--mono); letter-spacing: 0.04em; white-space: nowrap; pointer-events: none; transition: opacity 220ms ease; }
+    .case-compare.is-touched .cmp-hint { opacity: 0; }
+    .cmp-handle { position: absolute; top: 0; bottom: 0; left: var(--pos, 55%); z-index: 4; width: 0; pointer-events: none; }
+    .cmp-handle::before { content: ""; position: absolute; top: 0; bottom: 0; left: -1px; width: 2px; background: linear-gradient(180deg, rgba(212, 175, 55, 0.25), var(--gold) 18%, var(--gold) 82%, rgba(212, 175, 55, 0.25)); box-shadow: 0 0 0 1px rgba(9, 10, 13, 0.45); }
+    .cmp-knob { position: absolute; top: 50%; left: 0; display: flex; align-items: center; justify-content: center; gap: 7px; width: 42px; height: 42px; transform: translate(-50%, -50%); border: 1px solid var(--gold); border-radius: 50%; background: rgba(9, 10, 13, 0.88); color: var(--gold-soft); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45); }
+    .cmp-knob::before, .cmp-knob::after { content: ""; width: 8px; height: 8px; border-top: 2px solid currentColor; border-left: 2px solid currentColor; }
+    .cmp-knob::before { transform: rotate(-45deg); }
+    .cmp-knob::after { transform: rotate(135deg); }
+    @media (prefers-reduced-motion: reduce) { .cmp-hint { transition: none; } }
   </style>
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" data-lucide-script async></script>
   <script src="data.js" defer></script>
 </head>
 <body>
-  <script src="portal-fx.js"></script>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
   <header class="site-header" data-site-header>
     <div class="shell header-inner">
@@ -155,7 +172,7 @@
         <div class="section-head">
           <p class="eyebrow"><span></span> Глубокие бизнес-разборы</p>
           <h2 id="cases-title">Было / Стало / <em>Цифры</em></h2>
-          <p>Что мешало продажам до запуска, что именно изменили и какой результат это дало. Показатели — ориентиры пилотных запусков: в каждом проекте фиксируем метрики до старта.</p>
+          <p>Что мешало продажам до запуска, что именно изменили и какой результат это дало. Потяните шторку на визуале кейса, чтобы сравнить «Было» и «Стало» — мышкой, пальцем или стрелками клавиатуры. Показатели — ориентиры пилотных запусков: в каждом проекте фиксируем метрики до старта.</p>
         </div>
 
         <div class="case-grid">
@@ -167,6 +184,18 @@
               </div>
               <a class="demo-link" href="demo-beauty.html" aria-label="Открыть макет FORMA">Макет <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
             </header>
+            <div class="case-compare" data-compare role="slider" tabindex="0" aria-label="Сравнение «Было» и «Стало»: FORMA" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55" style="--pos:55%">
+              <div class="cmp-pane cmp-before">
+                <img src="assets/demos/beauty-card.webp" alt="" width="720" height="480" loading="lazy" decoding="async">
+                <span class="cmp-tag cmp-tag-before">Было</span>
+              </div>
+              <div class="cmp-pane cmp-after" aria-hidden="true">
+                <img src="assets/demos/beauty-card.webp" alt="" width="720" height="480" loading="lazy" decoding="async">
+                <span class="cmp-tag cmp-tag-after">Стало</span>
+              </div>
+              <span class="cmp-hint" aria-hidden="true">Тяните, чтобы сравнить</span>
+              <span class="cmp-handle" aria-hidden="true"><span class="cmp-knob"></span></span>
+            </div>
             <div class="case-body">
               <div class="case-col case-before">
                 <span class="case-label">Было</span>
@@ -195,6 +224,18 @@
               </div>
               <a class="demo-link" href="demo-home.html" aria-label="Открыть макет Сахар дома">Макет <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
             </header>
+            <div class="case-compare" data-compare role="slider" tabindex="0" aria-label="Сравнение «Было» и «Стало»: Сахар дома" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55" style="--pos:55%">
+              <div class="cmp-pane cmp-before">
+                <img src="assets/demos/home-card.webp" alt="" width="720" height="480" loading="lazy" decoding="async">
+                <span class="cmp-tag cmp-tag-before">Было</span>
+              </div>
+              <div class="cmp-pane cmp-after" aria-hidden="true">
+                <img src="assets/demos/home-card.webp" alt="" width="720" height="480" loading="lazy" decoding="async">
+                <span class="cmp-tag cmp-tag-after">Стало</span>
+              </div>
+              <span class="cmp-hint" aria-hidden="true">Тяните, чтобы сравнить</span>
+              <span class="cmp-handle" aria-hidden="true"><span class="cmp-knob"></span></span>
+            </div>
             <div class="case-body">
               <div class="case-col case-before">
                 <span class="case-label">Было</span>
@@ -223,6 +264,18 @@
               </div>
               <a class="demo-link" href="demo-dental.html" aria-label="Открыть макет Белая линия">Макет <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
             </header>
+            <div class="case-compare" data-compare role="slider" tabindex="0" aria-label="Сравнение «Было» и «Стало»: Белая линия" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55" style="--pos:55%">
+              <div class="cmp-pane cmp-before">
+                <img src="assets/demos/dental-card.webp" alt="" width="720" height="480" loading="lazy" decoding="async">
+                <span class="cmp-tag cmp-tag-before">Было</span>
+              </div>
+              <div class="cmp-pane cmp-after" aria-hidden="true">
+                <img src="assets/demos/dental-card.webp" alt="" width="720" height="480" loading="lazy" decoding="async">
+                <span class="cmp-tag cmp-tag-after">Стало</span>
+              </div>
+              <span class="cmp-hint" aria-hidden="true">Тяните, чтобы сравнить</span>
+              <span class="cmp-handle" aria-hidden="true"><span class="cmp-knob"></span></span>
+            </div>
             <div class="case-body">
               <div class="case-col case-before">
                 <span class="case-label">Было</span>
@@ -251,6 +304,18 @@
               </div>
               <a class="demo-link" href="demo-shop.html" aria-label="Открыть макет Полка">Макет <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
             </header>
+            <div class="case-compare" data-compare role="slider" tabindex="0" aria-label="Сравнение «Было» и «Стало»: Полка" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55" style="--pos:55%">
+              <div class="cmp-pane cmp-before">
+                <img src="assets/demos/shop-card.webp" alt="" width="720" height="480" loading="lazy" decoding="async">
+                <span class="cmp-tag cmp-tag-before">Было</span>
+              </div>
+              <div class="cmp-pane cmp-after" aria-hidden="true">
+                <img src="assets/demos/shop-card.webp" alt="" width="720" height="480" loading="lazy" decoding="async">
+                <span class="cmp-tag cmp-tag-after">Стало</span>
+              </div>
+              <span class="cmp-hint" aria-hidden="true">Тяните, чтобы сравнить</span>
+              <span class="cmp-handle" aria-hidden="true"><span class="cmp-knob"></span></span>
+            </div>
             <div class="case-body">
               <div class="case-col case-before">
                 <span class="case-label">Было</span>
@@ -279,6 +344,18 @@
               </div>
               <a class="demo-link" href="demo-courses.html" aria-label="Открыть макет Школа практики">Макет <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
             </header>
+            <div class="case-compare" data-compare role="slider" tabindex="0" aria-label="Сравнение «Было» и «Стало»: Школа практики" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55" style="--pos:55%">
+              <div class="cmp-pane cmp-before">
+                <img src="assets/demos/courses-card.webp" alt="" width="720" height="480" loading="lazy" decoding="async">
+                <span class="cmp-tag cmp-tag-before">Было</span>
+              </div>
+              <div class="cmp-pane cmp-after" aria-hidden="true">
+                <img src="assets/demos/courses-card.webp" alt="" width="720" height="480" loading="lazy" decoding="async">
+                <span class="cmp-tag cmp-tag-after">Стало</span>
+              </div>
+              <span class="cmp-hint" aria-hidden="true">Тяните, чтобы сравнить</span>
+              <span class="cmp-handle" aria-hidden="true"><span class="cmp-knob"></span></span>
+            </div>
             <div class="case-body">
               <div class="case-col case-before">
                 <span class="case-label">Было</span>
@@ -307,6 +384,18 @@
               </div>
               <a class="demo-link" href="demo-travel.html" aria-label="Открыть макет Выше гор">Макет <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
             </header>
+            <div class="case-compare" data-compare role="slider" tabindex="0" aria-label="Сравнение «Было» и «Стало»: Выше гор" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55" style="--pos:55%">
+              <div class="cmp-pane cmp-before">
+                <img src="assets/demos/travel-card.webp" alt="" width="720" height="480" loading="lazy" decoding="async">
+                <span class="cmp-tag cmp-tag-before">Было</span>
+              </div>
+              <div class="cmp-pane cmp-after" aria-hidden="true">
+                <img src="assets/demos/travel-card.webp" alt="" width="720" height="480" loading="lazy" decoding="async">
+                <span class="cmp-tag cmp-tag-after">Стало</span>
+              </div>
+              <span class="cmp-hint" aria-hidden="true">Тяните, чтобы сравнить</span>
+              <span class="cmp-handle" aria-hidden="true"><span class="cmp-knob"></span></span>
+            </div>
             <div class="case-body">
               <div class="case-col case-before">
                 <span class="case-label">Было</span>
@@ -669,6 +758,67 @@
 
       selectCategory("all");
       applySelection(masterSelect.value);
+    })();
+  </script>
+  <script>
+    (function () {
+      "use strict";
+
+      var grid = document.querySelector("#cases .case-grid");
+      if (!grid) return;
+      var active = null;
+
+      function setPos(el, value) {
+        var pos = Math.max(0, Math.min(100, value));
+        el.style.setProperty("--pos", pos.toFixed(1) + "%");
+        el.setAttribute("aria-valuenow", String(Math.round(pos)));
+        el.classList.add("is-touched");
+      }
+
+      function fromPointer(el, clientX) {
+        var r = el.getBoundingClientRect();
+        if (!r.width) return;
+        setPos(el, ((clientX - r.left) / r.width) * 100);
+      }
+
+      grid.addEventListener("pointerdown", function (e) {
+        if (e.button !== undefined && e.button !== 0) return;
+        var el = e.target.closest ? e.target.closest(".case-compare") : null;
+        if (!el || !grid.contains(el)) return;
+        active = el;
+        try { el.setPointerCapture(e.pointerId); } catch (err) {}
+        el.classList.add("is-dragging");
+        fromPointer(el, e.clientX);
+        if (e.pointerType !== "touch") e.preventDefault();
+      });
+
+      grid.addEventListener("pointermove", function (e) {
+        if (!active) return;
+        fromPointer(active, e.clientX);
+      });
+
+      function endDrag(e) {
+        if (!active) return;
+        try {
+          if (e && e.pointerId !== undefined) active.releasePointerCapture(e.pointerId);
+        } catch (err) {}
+        active.classList.remove("is-dragging");
+        active = null;
+      }
+      grid.addEventListener("pointerup", endDrag);
+      grid.addEventListener("pointercancel", endDrag);
+      window.addEventListener("pointerup", endDrag);
+
+      grid.addEventListener("keydown", function (e) {
+        var el = e.target.closest ? e.target.closest(".case-compare") : null;
+        if (!el || !grid.contains(el)) return;
+        var cur = parseFloat(el.style.getPropertyValue("--pos")) || 55;
+        var step = e.shiftKey ? 10 : 3;
+        if (e.key === "ArrowLeft") { setPos(el, cur - step); e.preventDefault(); }
+        else if (e.key === "ArrowRight") { setPos(el, cur + step); e.preventDefault(); }
+        else if (e.key === "Home") { setPos(el, 0); e.preventDefault(); }
+        else if (e.key === "End") { setPos(el, 100); e.preventDefault(); }
+      });
     })();
   </script>
   <script src="admin.js"></script>

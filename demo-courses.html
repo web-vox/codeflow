@@ -14,82 +14,821 @@
   <meta name="twitter:title" content="Школа практики — курсы и консультации">
   <meta name="twitter:description" content="Практические курсы по дизайну и личному бренду, консультации, расписание занятий и запись на программу.">
   <meta name="twitter:image" content="assets/demos/courses-card.webp">
+  <meta name="theme-color" content="#f5f4fb">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.compiled.css">
-  <link rel="stylesheet" href="demos.css">
-  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" data-lucide-script async></script>
+  <style>
+    :root { --dp-h: 65px; --bg: #f5f4fb; --paper: #ffffff; --ink: #17152f; --muted: #64618a; --line: #e4e2f3; --accent: #5b4bf0; --accent-dark: #4334d4; --accent-soft: #eceaff; --lime: #c9f36a; --dark: #17143a; --dark-2: #252057; --shadow: 0 26px 60px -34px rgba(23, 21, 47, .4); }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--dp-h) + 82px); }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 500 15px/1.62 "Golos Text", Manrope, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    button, select, input { font: inherit; color: inherit; }
+    h1, h2, h3, p, figure, ul, ol, dl, dd { margin: 0; }
+    ul, ol { padding: 0; list-style: none; }
+    fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+    [hidden] { display: none !important; }
+    ::selection { background: var(--accent); color: #fff; }
+    body :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .edu-wrap { width: min(100% - clamp(32px, 6vw, 88px), 1200px); margin-inline: auto; }
+    .edu-kicker { font: 600 10.5px/1.5 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+    .edu-h2 { margin-top: 8px; font: 800 clamp(28px, 3.7vw, 48px)/1.06 "Golos Text", Manrope, sans-serif; letter-spacing: -.02em; }
+    .edu-h2 em { font-style: normal; color: var(--accent); }
+    .edu-sub { margin-top: 12px; max-width: 58ch; font-size: 15px; line-height: 1.65; color: var(--muted); }
+
+    /* buttons */
+    .edu-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 22px; border: 1px solid transparent; border-radius: 14px; font: 700 14px/1 "Golos Text", Manrope, sans-serif; letter-spacing: -.005em; text-decoration: none; cursor: pointer; transition: background .18s, color .18s, border-color .18s, box-shadow .18s, transform .18s; }
+    .edu-btn:active { transform: translateY(1px); }
+    .edu-btn-primary { background: var(--accent); color: #fff; box-shadow: 0 14px 28px -14px rgba(91, 75, 240, .7); }
+    .edu-btn-primary:hover { background: var(--accent-dark); }
+    .edu-btn-ghost { background: transparent; border-color: var(--line); color: var(--ink); }
+    .edu-btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .edu-btn-soft { min-height: 40px; padding: 9px 16px; border-radius: 11px; background: var(--accent-soft); color: var(--accent-dark); font-size: 13px; }
+    .edu-btn-soft:hover { background: var(--accent); color: #fff; }
+
+    /* header */
+    .edu-top { position: sticky; top: var(--dp-h); z-index: 30; background: rgba(255, 255, 255, .92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    .edu-top-in { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; min-height: 66px; }
+    .edu-brand { display: inline-flex; align-items: center; gap: 10px; font: 800 17px/1 "Golos Text", Manrope, sans-serif; letter-spacing: -.015em; text-decoration: none; white-space: nowrap; }
+    .edu-logo { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: linear-gradient(135deg, var(--accent), #8f6bff); color: #fff; font: 800 17px/1 "Golos Text", sans-serif; box-shadow: 0 10px 18px -10px rgba(91, 75, 240, .8); }
+    .edu-nav { display: flex; align-items: center; gap: clamp(14px, 2.2vw, 30px); font: 600 13.5px/1 "Golos Text", Manrope, sans-serif; }
+    .edu-nav a { color: var(--muted); text-decoration: none; padding: 8px 0; transition: color .16s; }
+    .edu-nav a:hover { color: var(--ink); }
+    .edu-top-cta { min-height: 42px; padding: 10px 18px; border-radius: 12px; font-size: 13.5px; }
+
+    /* hero */
+    .edu-hero { position: relative; overflow: hidden; padding-block: clamp(26px, 4vw, 58px) clamp(42px, 5.4vw, 84px); }
+    .edu-hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(46% 62% at 88% 12%, rgba(201, 243, 106, .32), transparent 70%), radial-gradient(52% 66% at 6% 88%, rgba(91, 75, 240, .16), transparent 70%); pointer-events: none; }
+    .edu-hero-in { position: relative; display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+    .edu-pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, .8); font: 600 12.5px/1 "Golos Text", sans-serif; color: var(--ink); }
+    .edu-pill i { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px rgba(34, 197, 94, .18); }
+    .edu-hero-copy h1 { margin-top: 18px; font: 900 clamp(36px, 5.2vw, 72px)/1.02 "Golos Text", Manrope, sans-serif; letter-spacing: -.035em; }
+    .edu-hero-copy h1 em { font-style: normal; color: var(--accent); background: linear-gradient(transparent 68%, var(--lime) 68%, var(--lime) 94%, transparent 94%); padding: 0 2px; }
+    .edu-lead { margin-top: 18px; max-width: 46ch; font-size: 16px; line-height: 1.66; color: var(--muted); }
+    .edu-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .edu-hero-stats { display: flex; flex-wrap: wrap; gap: 14px 34px; margin-top: 34px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .edu-hero-stats dt { font-size: 12.5px; color: var(--muted); }
+    .edu-hero-stats dd { font: 800 clamp(19px, 2vw, 25px)/1.15 "Golos Text", sans-serif; letter-spacing: -.02em; }
+    .edu-hero-media { position: relative; margin: 0; }
+    .edu-hero-photo { width: 100%; aspect-ratio: 4 / 3.25; object-fit: cover; border-radius: 30px; border: 1px solid rgba(91, 75, 240, .14); box-shadow: var(--shadow); }
+    .edu-float { position: absolute; display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 20px 40px -22px rgba(23, 21, 47, .5); font-size: 12.5px; line-height: 1.35; }
+    .edu-float small { display: block; font-size: 11px; color: var(--muted); }
+    .edu-float strong { display: block; font-size: 13px; font-weight: 700; }
+    .edu-float-a { left: -22px; bottom: 26px; min-width: 220px; }
+    .edu-float-b { right: -14px; top: 22px; font-weight: 600; }
+    .edu-float-ico { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: var(--accent); color: #fff; font-size: 12px; }
+    .edu-float-a > div { flex: 1; min-width: 0; }
+    .edu-progress { display: block; height: 5px; margin-top: 7px; border-radius: 99px; background: var(--accent-soft); overflow: hidden; }
+    .edu-progress i { display: block; height: 100%; border-radius: 99px; background: var(--accent); }
+    .edu-dot { width: 9px; height: 9px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px rgba(34, 197, 94, .18); }
+
+    /* program accordion */
+    .edu-program { padding-block: clamp(30px, 4vw, 56px) clamp(48px, 6vw, 96px); }
+    .edu-program-grid { display: grid; grid-template-columns: minmax(0, 1.24fr) minmax(0, .76fr); gap: clamp(22px, 3.4vw, 52px); align-items: start; margin-top: clamp(22px, 3vw, 38px); }
+    .edu-mods { display: grid; gap: 12px; }
+    .edu-mod { border: 1px solid var(--line); border-radius: 20px; background: var(--paper); transition: border-color .18s, box-shadow .18s; }
+    .edu-mod.is-open { border-color: rgba(91, 75, 240, .45); box-shadow: 0 22px 44px -30px rgba(91, 75, 240, .55); }
+    .edu-mod-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; width: 100%; padding: 17px 18px; border: 0; background: transparent; text-align: left; cursor: pointer; border-radius: 20px; }
+    .edu-mod-num { display: grid; place-items: center; min-width: 66px; padding: 7px 10px; border-radius: 10px; background: var(--accent-soft); color: var(--accent-dark); font: 600 10.5px/1 "JetBrains Mono", monospace; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+    .edu-mod.is-open .edu-mod-num { background: var(--accent); color: #fff; }
+    .edu-mod-title { font: 700 17px/1.25 "Golos Text", sans-serif; letter-spacing: -.012em; }
+    .edu-mod-title small { display: block; margin-top: 3px; font: 500 12.5px/1.35 "Golos Text", sans-serif; color: var(--muted); }
+    .edu-mod-ico { position: relative; width: 34px; height: 34px; border-radius: 11px; border: 1px solid var(--line); flex: none; transition: background .18s, border-color .18s, transform .25s; }
+    .edu-mod-ico::before, .edu-mod-ico::after { content: ""; position: absolute; top: 50%; left: 50%; width: 12px; height: 2px; border-radius: 2px; background: var(--ink); transform: translate(-50%, -50%); transition: transform .25s, background .18s; }
+    .edu-mod-ico::after { transform: translate(-50%, -50%) rotate(90deg); }
+    .edu-mod.is-open .edu-mod-ico { background: var(--accent); border-color: var(--accent); }
+    .edu-mod.is-open .edu-mod-ico::before, .edu-mod.is-open .edu-mod-ico::after { background: #fff; }
+    .edu-mod.is-open .edu-mod-ico::after { transform: translate(-50%, -50%) rotate(0deg); }
+    .edu-lessons { margin: 0 18px; padding: 4px 0 14px; border-top: 1px dashed var(--line); list-style: none; }
+    .edu-lessons li { display: grid; grid-template-columns: 42px minmax(0, 1fr); align-items: center; gap: 8px; padding: 9px 0; border-bottom: 1px solid #f0eef9; }
+    .edu-lessons li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .edu-les-n { font: 600 11px/1 "JetBrains Mono", monospace; color: var(--accent); }
+    .edu-les-t { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; }
+    .edu-les-t strong { font: 600 14.5px/1.35 "Golos Text", sans-serif; }
+    .edu-les-t small { font: 500 12px/1.35 "Golos Text", sans-serif; color: var(--muted); white-space: nowrap; }
+    .edu-mod-note { margin-top: 14px; font-size: 13px; line-height: 1.6; color: var(--muted); }
+    .edu-side-card { position: sticky; top: calc(var(--dp-h) + 88px); display: grid; gap: 16px; padding: 24px 22px; border-radius: 24px; background: var(--paper); border: 1px solid var(--line); box-shadow: var(--shadow); }
+    .edu-side-card h3 { font: 800 23px/1.12 "Golos Text", sans-serif; letter-spacing: -.02em; }
+    .edu-facts { display: grid; border-top: 1px solid var(--line); }
+    .edu-facts > div { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+    .edu-facts dt { font-size: 12.5px; color: var(--muted); }
+    .edu-facts dd { font: 600 13px/1.35 "Golos Text", sans-serif; text-align: right; }
+    .edu-side-card .edu-btn { width: 100%; }
+    .edu-side-link { text-align: center; font: 600 13.5px/1.4 "Golos Text", sans-serif; color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .edu-side-link:hover { color: var(--accent-dark); }
+
+    /* programs list */
+    .edu-programs { padding-block: 0 clamp(48px, 6vw, 96px); }
+    .edu-programs-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 24px; margin-bottom: clamp(18px, 2.4vw, 28px); }
+    .edu-programs-note { max-width: 320px; font-size: 13px; line-height: 1.55; color: var(--muted); text-align: right; }
+    .course-list { display: grid; gap: 14px; }
+    .course-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px 28px; padding: 22px 24px; border: 1px solid var(--line); border-radius: 22px; background: var(--paper); transition: border-color .18s, box-shadow .18s, transform .18s; }
+    .course-row:hover { border-color: rgba(91, 75, 240, .45); box-shadow: 0 24px 46px -32px rgba(91, 75, 240, .55); }
+    .edu-course-info { min-width: 0; }
+    .edu-course-info .d-kicker { font: 600 10.5px/1.5 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+    .edu-course-info h3 { margin-top: 5px; font: 800 21px/1.2 "Golos Text", sans-serif; letter-spacing: -.018em; }
+    .edu-course-info > p:not(.d-kicker) { margin-top: 6px; max-width: 62ch; font-size: 14px; line-height: 1.6; color: var(--muted); }
+    .edu-course-meta { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+    .edu-course-meta li { padding: 5px 10px; border-radius: 999px; background: var(--accent-soft); font: 600 11.5px/1.3 "Golos Text", sans-serif; color: var(--accent-dark); }
+    .course-row-action { display: grid; gap: 8px; justify-items: end; text-align: right; }
+    .course-row-action strong { font: 800 22px/1.1 "Golos Text", sans-serif; letter-spacing: -.02em; white-space: nowrap; }
+    .edu-price-label { font: 500 12px/1 "Golos Text", sans-serif; color: var(--muted); }
+
+    /* plans */
+    .edu-plans { position: relative; overflow: hidden; padding-block: clamp(46px, 6vw, 92px); background: var(--dark); color: #f3f2ff; }
+    .edu-plans::before { content: ""; position: absolute; inset: 0; background: radial-gradient(42% 60% at 92% 0%, rgba(143, 107, 255, .4), transparent 70%), radial-gradient(36% 52% at 0% 100%, rgba(201, 243, 106, .16), transparent 70%); pointer-events: none; }
+    .edu-plans .edu-wrap { position: relative; }
+    .edu-plans-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 28px; margin-bottom: clamp(22px, 3vw, 40px); }
+    .edu-plans .edu-kicker { color: var(--lime); }
+    .edu-plans .edu-h2 em { color: var(--lime); }
+    .edu-plans-note { max-width: 340px; font-size: 13.5px; line-height: 1.6; color: #b9b4e6; }
+    .edu-plans-note strong { color: #fff; font-weight: 600; }
+    .edu-plan-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 22px); align-items: stretch; }
+    .edu-plan { position: relative; display: flex; flex-direction: column; gap: 16px; padding: 26px 24px 24px; border: 1px solid rgba(255, 255, 255, .14); border-radius: 24px; background: rgba(255, 255, 255, .05); transition: border-color .18s, background .18s, transform .18s, box-shadow .18s; }
+    .edu-plan.is-on { border-color: var(--lime); background: rgba(201, 243, 106, .08); box-shadow: 0 26px 54px -32px rgba(0, 0, 0, .8); }
+    .edu-plan.is-featured { background: linear-gradient(160deg, var(--dark-2), #3a2f8f); }
+    .edu-plan.is-featured.is-on { border-color: var(--lime); background: linear-gradient(160deg, #2c2568, #46389f); }
+    .edu-plan-badge { position: absolute; top: -12px; left: 22px; padding: 6px 10px; border-radius: 99px; background: var(--lime); color: #1c2408; font: 700 11px/1 "Golos Text", sans-serif; letter-spacing: .01em; }
+    .edu-plan h3 { font: 800 21px/1.15 "Golos Text", sans-serif; letter-spacing: -.015em; }
+    .edu-plan-top p { margin-top: 6px; min-height: 2.7em; font-size: 13.5px; line-height: 1.55; color: #c3bfe8; }
+    .edu-plan-price { display: flex; align-items: baseline; gap: 8px; padding-bottom: 14px; border-bottom: 1px solid rgba(255, 255, 255, .14); }
+    .edu-plan-price strong { font: 800 clamp(22px, 2.2vw, 27px)/1.1 "Golos Text", sans-serif; letter-spacing: -.02em; white-space: nowrap; }
+    .edu-plan-price small { font-size: 12px; color: #a7a2d4; }
+    .edu-plan-list { display: grid; gap: 9px; flex: 1; }
+    .edu-plan-list li { position: relative; padding-left: 28px; font-size: 13.5px; line-height: 1.5; color: #e4e2f7; }
+    .edu-plan-list li::before { content: "✓"; position: absolute; left: 0; top: 1px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: rgba(201, 243, 106, .16); color: var(--lime); font: 700 10.5px/1 "Golos Text", sans-serif; }
+    .edu-btn-plan { width: 100%; background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .22); color: #fff; }
+    .edu-btn-plan:hover { background: rgba(255, 255, 255, .18); }
+    .edu-btn-plan[aria-pressed="true"] { background: var(--lime); border-color: var(--lime); color: #1c2408; }
+
+    /* results */
+    .edu-results { padding-block: clamp(48px, 6vw, 96px); }
+    .edu-res-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: clamp(22px, 3vw, 36px); border: 1px solid var(--line); border-radius: 24px; background: var(--paper); overflow: hidden; }
+    .edu-res-stats > div { padding: 20px 22px; border-right: 1px solid var(--line); }
+    .edu-res-stats > div:last-child { border-right: 0; }
+    .edu-res-stats dt { font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+    .edu-res-stats dd { margin-top: 4px; font: 800 clamp(22px, 2.6vw, 32px)/1.05 "Golos Text", sans-serif; letter-spacing: -.03em; }
+    .edu-res-stats dd span { color: var(--accent); }
+    .edu-res-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 22px); margin-top: clamp(16px, 2vw, 24px); }
+    .edu-res-card { display: flex; flex-direction: column; gap: 16px; padding: 24px 22px 22px; border: 1px solid var(--line); border-radius: 24px; background: var(--paper); }
+    .edu-res-quote { flex: 1; font-size: 15px; line-height: 1.62; }
+    .edu-res-badge { align-self: flex-start; padding: 6px 11px; border-radius: 99px; background: #eafbe0; color: #2c6a12; font: 700 12px/1.3 "Golos Text", sans-serif; }
+    .edu-res-person { display: flex; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .edu-ava { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: #fff; font: 800 16px/1 "Golos Text", sans-serif; }
+    .edu-ava-a { background: linear-gradient(135deg, #5b4bf0, #8f6bff); }
+    .edu-ava-b { background: linear-gradient(135deg, #0ea5a0, #38c9a5); }
+    .edu-ava-c { background: linear-gradient(135deg, #e0793a, #f0a44c); }
+    .edu-res-person strong { display: block; font: 700 14.5px/1.3 "Golos Text", sans-serif; }
+    .edu-res-person small { display: block; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+
+    /* enroll */
+    .edu-enroll { padding-block: clamp(48px, 6vw, 92px); background: #ece9ff; border-top: 1px solid #ddd8f8; }
+    .edu-enroll-grid { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); gap: clamp(20px, 3vw, 44px); align-items: start; margin-top: clamp(22px, 3vw, 36px); }
+    .edu-form { display: grid; gap: 15px; padding: clamp(20px, 2.6vw, 32px); border-radius: 26px; background: var(--paper); border: 1px solid var(--line); box-shadow: var(--shadow); }
+    .edu-field { display: grid; gap: 7px; min-width: 0; }
+    .edu-field label, .edu-plan-field legend { font: 600 12.5px/1.3 "Golos Text", sans-serif; color: var(--muted); padding: 0; }
+    .edu-field select { width: 100%; min-height: 50px; padding: 12px 42px 12px 14px; border: 1px solid var(--line); border-radius: 14px; background-color: #fbfaff; color: var(--ink); font: 600 14.5px "Golos Text", sans-serif; -webkit-appearance: none; appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--accent) 50%), linear-gradient(135deg, var(--accent) 50%, transparent 50%); background-position: calc(100% - 21px) 22px, calc(100% - 15px) 22px; background-size: 6px 6px; background-repeat: no-repeat; cursor: pointer; }
+    .edu-field select:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px rgba(91, 75, 240, .16); }
+    .edu-plan-field legend { margin-bottom: 7px; }
+    .edu-plan-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .edu-plan-pills label { position: relative; cursor: pointer; }
+    .edu-plan-pills input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .edu-plan-pills span { display: inline-flex; align-items: center; min-height: 42px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 12px; font: 600 13.5px/1 "Golos Text", sans-serif; background: #fbfaff; transition: background .15s, color .15s, border-color .15s; }
+    .edu-plan-pills input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .edu-plan-pills input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .edu-summary { padding: 13px 15px; border-radius: 14px; background: var(--accent-soft); font: 600 14px/1.55 "Golos Text", sans-serif; color: var(--ink); }
+    .edu-form-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .edu-form-actions .edu-btn-primary { flex: 1 1 220px; }
+    .edu-status { font: 600 13.5px/1.55 "Golos Text", sans-serif; }
+    .edu-status:empty { display: none; }
+    .edu-status.is-ok { padding: 12px 14px; border-radius: 14px; background: #eafbe0; border: 1px solid #bfe8a6; color: #234d0f; }
+    .edu-enroll-side { display: grid; gap: 16px; }
+    .edu-sched-card, .edu-pay-card { padding: 22px 22px 20px; border-radius: 24px; background: var(--paper); border: 1px solid var(--line); }
+    .edu-sched-card h3 { margin-top: 5px; font: 800 20px/1.2 "Golos Text", sans-serif; letter-spacing: -.018em; }
+    .edu-table { width: 100%; margin-top: 14px; border-collapse: collapse; }
+    .edu-table th, .edu-table td { padding: 10px 4px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-size: 13.5px; line-height: 1.45; }
+    .edu-table thead th { font: 600 11px/1.4 "JetBrains Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    .edu-table tbody th { font-weight: 700; padding-right: 12px; }
+    .edu-table tbody td { color: var(--muted); }
+    .edu-table tbody tr:last-child th, .edu-table tbody tr:last-child td { border-bottom: 0; }
+    .edu-sched-note { margin-top: 10px; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+    .edu-pay-card { background: var(--paper); }
+    .edu-pay-card h3 { margin-top: 5px; font: 800 18px/1.25 "Golos Text", sans-serif; letter-spacing: -.015em; }
+    .edu-pay-card p:not(.edu-kicker) { margin-top: 7px; font-size: 13.5px; line-height: 1.6; color: var(--muted); }
+    .edu-pay-card p strong { color: var(--ink); font-weight: 700; }
+
+    /* footer */
+    .edu-footer { padding-block: 24px 28px; border-top: 1px solid #ddd8f8; background: #ece9ff; }
+    .edu-foot-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+    .edu-foot-in p { margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+    .edu-foot-links { display: flex; flex-wrap: wrap; gap: 8px 22px; font: 600 13px/1.5 "Golos Text", sans-serif; }
+    .edu-foot-links a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .edu-foot-links a:hover { color: var(--accent); }
+
+    /* pay dialog */
+    .edu-pay-dialog { position: fixed; inset: 0; margin: auto; height: fit-content; width: min(92vw, 392px); max-height: 92dvh; overflow: auto; padding: 0; border: 0; border-radius: 26px; background: #fff; color: var(--ink); box-shadow: 0 40px 80px -30px rgba(23, 21, 47, .6); }
+    .edu-pay-dialog::backdrop { background: rgba(23, 20, 58, .62); }
+    .edu-pay-in { display: grid; justify-items: center; gap: 10px; padding: 28px 26px 24px; text-align: center; }
+    .edu-pay-in h3 { font: 800 21px/1.2 "Golos Text", sans-serif; letter-spacing: -.018em; }
+    .edu-pay-in img { width: 156px; height: 156px; padding: 8px; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+    .edu-pay-in .edu-btn { width: 100%; }
+    .edu-pay-sum { font: 800 17px/1.3 "Golos Text", sans-serif; }
+    .edu-pay-in p:not(.edu-pay-sum):not(.edu-kicker) { font-size: 13px; line-height: 1.55; color: var(--muted); }
+    .edu-pay-in p strong { color: var(--ink); }
+
+    @media (max-width: 1020px) {
+      .edu-plan-grid { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
+      .edu-plan-top p { min-height: 0; }
+      .edu-hero-in { grid-template-columns: minmax(0, 1fr); }
+      .edu-float-a { left: 12px; bottom: 12px; }
+      .edu-float-b { right: 12px; top: 12px; }
+      .edu-program-grid { grid-template-columns: minmax(0, 1fr); }
+      .edu-side-card { position: static; }
+      .edu-enroll-grid { grid-template-columns: minmax(0, 1fr); }
+      .edu-res-grid { grid-template-columns: minmax(0, 1fr); }
+      .edu-res-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .edu-res-stats > div:nth-child(2) { border-right: 0; }
+      .edu-res-stats > div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    }
+    @media (max-width: 880px) { .edu-nav { display: none; } }
+    @media (max-width: 640px) {
+      .edu-top-in { min-height: 58px; }
+      .edu-brand { font-size: 15.5px; }
+      .edu-logo { width: 30px; height: 30px; border-radius: 9px; font-size: 15px; }
+      .edu-top-cta { min-height: 38px; padding: 8px 13px; font-size: 12.5px; }
+      .edu-hero-copy h1 { font-size: clamp(32px, 10.4vw, 46px); }
+      .edu-hero-photo { aspect-ratio: 4 / 3.6; border-radius: 22px; }
+      .edu-float { padding: 9px 11px; }
+      .edu-float-a { min-width: 0; max-width: calc(100% - 24px); }
+      .edu-float-b { font-size: 11.5px; }
+      .edu-hero-actions .edu-btn { flex: 1 1 100%; }
+      .edu-mod-head { grid-template-columns: minmax(0, 1fr) auto; padding: 15px 15px; }
+      .edu-mod-num { grid-column: 1 / -1; justify-self: start; }
+      .edu-mod-title { font-size: 16px; }
+      .edu-lessons { margin-inline: 15px; }
+      .edu-programs-note { text-align: left; }
+      .course-row { grid-template-columns: minmax(0, 1fr); padding: 18px 17px; border-radius: 20px; }
+      .course-row-action { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; }
+      .edu-plan { padding: 24px 19px 20px; }
+      .edu-plan-pills span { padding: 9px 12px; font-size: 13px; }
+      .edu-form-actions .edu-btn { flex: 1 1 100%; }
+      .edu-res-stats { grid-template-columns: minmax(0, 1fr); }
+      .edu-res-stats > div { border-right: 0; border-bottom: 1px solid var(--line); padding: 16px 18px; }
+      .edu-res-stats > div:last-child { border-bottom: 0; }
+      .edu-table thead { display: none; }
+      .edu-table, .edu-table tbody, .edu-table tr, .edu-table th, .edu-table td { display: block; width: 100%; }
+      .edu-table tr { padding: 10px 0; border-bottom: 1px solid var(--line); }
+      .edu-table tbody tr:last-child { border-bottom: 0; }
+      .edu-table tbody th, .edu-table tbody td { border: 0; padding: 1px 0; }
+    }
+    @media (max-width: 380px) {
+      .edu-float-b { display: none; }
+      .edu-hero-stats { gap: 12px 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+  </style>
   <script src="data.js" defer></script>
-  <script src="demos.js" defer></script>
 </head>
 <body class="demo-page theme-courses" id="top">
   <a class="skip-link" href="#main">Перейти к содержанию</a>
   <aside data-demo-preview></aside>
-  <header class="d-header">
-    <div class="d-wrap d-header-inner">
-      <a class="d-brand" href="#top">Школа <span>практики</span></a>
-      <nav class="d-nav" aria-label="Разделы макета">
-        <a href="#programs">Программы</a>
-        <a href="#schedule">Расписание</a>
+
+  <header class="edu-top">
+    <div class="edu-wrap edu-top-in">
+      <a class="edu-brand" href="#top"><span class="edu-logo" aria-hidden="true">Ш</span>Школа практики</a>
+      <nav class="edu-nav" aria-label="Разделы макета">
+        <a href="#program">Программа</a>
+        <a href="#programs">Курсы</a>
+        <a href="#plans">Тарифы</a>
+        <a href="#results">Результаты</a>
       </nav>
-      <a class="d-button d-button-quiet" href="#enroll">Записаться <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+      <a class="edu-btn edu-btn-primary edu-top-cta" href="#enroll">Записаться</a>
     </div>
   </header>
-  <main id="main">
 
-    <section class="d-wrap courses-hero">
-      <div class="courses-title"><p class="d-kicker">Курсы и консультации · Бишкек и онлайн</p>
-        <h1>Учимся<br>на <em>своих проектах</em></h1>
-      </div>
-      <figure><img src="assets/demos/courses.webp" alt="Участники курса обсуждают проект за общим столом" fetchpriority="high"></figure>
-      <div class="courses-lead"><p>Ведите свой проект с первой встречи. Преподаватель даёт обратную связь и помогает подготовить итоговую работу.</p><a class="d-button" href="#programs">Выбрать программу <i data-lucide="arrow-down" aria-hidden="true"></i></a></div>
-    </section>
-    <section class="d-wrap d-section" id="programs">
-      <div class="d-section-heading"><h2>Программы</h2></div>
-      <div class="course-list">          <article class="course-row">
-            <div><p class="d-kicker">4 недели · вечерняя группа</p><h3>Дизайн первого сайта</h3><p>Прототип, сетка и типографика. На финале — готовая страница в Figma.</p></div>
-            <div class="course-row-action"><strong>9 800 сом</strong><a class="d-text-link" href="#enroll" data-pick="Дизайн первого сайта">Записаться <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
-          </article>
-          <article class="course-row">
-            <div><p class="d-kicker">2 недели · онлайн</p><h3>Запуск личного бренда</h3><p>Аудитория, позиционирование и план публикаций на первый месяц.</p></div>
-            <div class="course-row-action"><strong>6 500 сом</strong><a class="d-text-link" href="#enroll" data-pick="Запуск личного бренда">Записаться <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
-          </article>
-          <article class="course-row">
-            <div><p class="d-kicker">60 минут · индивидуально</p><h3>Личная консультация</h3><p>Разбор вашей задачи и план следующих шагов после встречи.</p></div>
-            <div class="course-row-action"><strong>2 200 сом</strong><a class="d-text-link" href="#enroll" data-pick="Личная консультация">Записаться <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
-          </article>
-      </div>
-    </section>
-    <section class="d-rule-section" id="schedule">
-      <div class="d-wrap d-split">
-        <div><div class="d-section-heading"><p class="d-kicker">Расписание</p><h2>Ближайшие занятия</h2></div>
-          <table class="d-table" data-schedule>
-            <thead><tr><th scope="col">Программа</th><th scope="col">Начало</th></tr></thead>
-            <tbody>
-            <tr><th scope="row">Дизайн первого сайта</th><td>Ближайший вторник, 19:00</td></tr>
-            <tr><th scope="row">Запуск личного бренда</th><td>Ближайший четверг, 19:00</td></tr>
-            <tr><th scope="row">Личная консультация</th><td>Ближайшая суббота, 12:00</td></tr>
-            </tbody>
-          </table>
+  <main id="main">
+    <section class="edu-hero" aria-labelledby="hero-title">
+      <div class="edu-wrap edu-hero-in">
+        <div class="edu-hero-copy">
+          <p class="edu-pill"><i aria-hidden="true"></i>Онлайн и офлайн · новый поток каждую неделю</p>
+          <h1 id="hero-title">Учимся на <em>своих</em> проектах</h1>
+          <p class="edu-lead">Ведите свой проект с первой встречи. Преподаватель даёт обратную связь и помогает подготовить итоговую работу, которую не стыдно показать.</p>
+          <div class="edu-hero-actions">
+            <a class="edu-btn edu-btn-primary" href="#programs">Выбрать программу <span aria-hidden="true">→</span></a>
+            <a class="edu-btn edu-btn-ghost" href="#program">Программа по модулям</a>
+          </div>
+          <dl class="edu-hero-stats">
+            <div><dt>Выпускников</dt><dd>1 200+</dd></div>
+            <div><dt>Средняя оценка</dt><dd>4,9 из 5</dd></div>
+            <div><dt>Доходят до финала</dt><dd>87%</dd></div>
+          </dl>
         </div>
-        <div id="enroll">
-      <form class="d-panel d-form" data-confirm="Демо-запись на программу оформлена." >
-        <div><h3>Запись на программу</h3><p class="d-muted">Время указано по Бишкеку. После выбора видно ближайшее занятие.</p></div>
-        <label class="d-field">Программа<select name="item" data-choice data-course><option>Дизайн первого сайта</option><option>Запуск личного бренда</option><option>Личная консультация</option></select></label>
-        <p class="d-summary" data-course-slot aria-live="polite">Ближайший вторник, 19:00</p>
-        <button class="d-button" type="submit">Записаться <i data-lucide="arrow-right" aria-hidden="true"></i></button>
-        <p class="d-status" data-status role="status"></p>
-      </form></div>
+        <figure class="edu-hero-media">
+          <img class="edu-hero-photo" src="assets/demos/courses.webp" alt="Участники курса обсуждают проект за общим столом" width="1440" height="960" fetchpriority="high">
+          <div class="edu-float edu-float-a">
+            <span class="edu-float-ico" aria-hidden="true">▶</span>
+            <div>
+              <small>Сейчас в потоке</small>
+              <strong>Модуль 2 · Урок 3 из 5</strong>
+              <span class="edu-progress" aria-hidden="true"><i style="width:62%"></i></span>
+            </div>
+          </div>
+          <div class="edu-float edu-float-b"><span class="edu-dot" aria-hidden="true"></span>Куратор проверил работу</div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="edu-program" id="program" aria-labelledby="program-title">
+      <div class="edu-wrap">
+        <p class="edu-kicker">01 — Программа курса</p>
+        <h2 class="edu-h2" id="program-title">«Дизайн первого сайта»: <em>4 модуля</em></h2>
+        <p class="edu-sub">Флагманская программа школы. Нажмите на модуль, чтобы раскрыть уроки — каждый заканчивается практикой, которая идёт в финальный проект.</p>
+        <div class="edu-program-grid">
+          <div class="edu-mods">
+            <div class="edu-mod is-open" data-mod>
+              <button type="button" class="edu-mod-head" aria-expanded="true" aria-controls="edu-mod-1">
+                <span class="edu-mod-num">Модуль 1</span>
+                <span class="edu-mod-title">Смысл и структура<small>4 урока · 1 неделя</small></span>
+                <span class="edu-mod-ico" aria-hidden="true"></span>
+              </button>
+              <ol class="edu-lessons" id="edu-mod-1">
+                <li><span class="edu-les-n">1.1</span><span class="edu-les-t"><strong>Бриф и цели страницы</strong><small>9 мин · видео</small></span></li>
+                <li><span class="edu-les-n">1.2</span><span class="edu-les-t"><strong>Прототип на бумаге</strong><small>14 мин · видео</small></span></li>
+                <li><span class="edu-les-n">1.3</span><span class="edu-les-t"><strong>Сценарий посетителя</strong><small>11 мин · видео</small></span></li>
+                <li><span class="edu-les-n">1.4</span><span class="edu-les-t"><strong>Разбор: лендинг кофейни</strong><small>16 мин · практика</small></span></li>
+              </ol>
+            </div>
+            <div class="edu-mod" data-mod>
+              <button type="button" class="edu-mod-head" aria-expanded="false" aria-controls="edu-mod-2">
+                <span class="edu-mod-num">Модуль 2</span>
+                <span class="edu-mod-title">Сетка и типографика<small>4 урока · 1 неделя</small></span>
+                <span class="edu-mod-ico" aria-hidden="true"></span>
+              </button>
+              <ol class="edu-lessons" id="edu-mod-2" hidden>
+                <li><span class="edu-les-n">2.1</span><span class="edu-les-t"><strong>Модульная сетка за 20 минут</strong><small>13 мин · видео</small></span></li>
+                <li><span class="edu-les-n">2.2</span><span class="edu-les-t"><strong>Шкала размеров и ритм</strong><small>10 мин · видео</small></span></li>
+                <li><span class="edu-les-n">2.3</span><span class="edu-les-t"><strong>Пары шрифтов для кириллицы</strong><small>12 мин · видео</small></span></li>
+                <li><span class="edu-les-n">2.4</span><span class="edu-les-t"><strong>Практика: первый экран</strong><small>25 мин · задание</small></span></li>
+              </ol>
+            </div>
+            <div class="edu-mod" data-mod>
+              <button type="button" class="edu-mod-head" aria-expanded="false" aria-controls="edu-mod-3">
+                <span class="edu-mod-num">Модуль 3</span>
+                <span class="edu-mod-title">Цвет, контент, детали<small>4 урока · 1 неделя</small></span>
+                <span class="edu-mod-ico" aria-hidden="true"></span>
+              </button>
+              <ol class="edu-lessons" id="edu-mod-3" hidden>
+                <li><span class="edu-les-n">3.1</span><span class="edu-les-t"><strong>Палитра и контраст</strong><small>11 мин · видео</small></span></li>
+                <li><span class="edu-les-n">3.2</span><span class="edu-les-t"><strong>Тексты, которые читают</strong><small>9 мин · видео</small></span></li>
+                <li><span class="edu-les-n">3.3</span><span class="edu-les-t"><strong>Кнопки, формы и состояния</strong><small>14 мин · видео</small></span></li>
+                <li><span class="edu-les-n">3.4</span><span class="edu-les-t"><strong>Фото и графика без стоков</strong><small>12 мин · практика</small></span></li>
+              </ol>
+            </div>
+            <div class="edu-mod" data-mod>
+              <button type="button" class="edu-mod-head" aria-expanded="false" aria-controls="edu-mod-4">
+                <span class="edu-mod-num">Модуль 4</span>
+                <span class="edu-mod-title">Финальный проект<small>4 урока · 1 неделя</small></span>
+                <span class="edu-mod-ico" aria-hidden="true"></span>
+              </button>
+              <ol class="edu-lessons" id="edu-mod-4" hidden>
+                <li><span class="edu-les-n">4.1</span><span class="edu-les-t"><strong>Сборка страницы в Figma</strong><small>18 мин · видео</small></span></li>
+                <li><span class="edu-les-n">4.2</span><span class="edu-les-t"><strong>Адаптив под телефон</strong><small>15 мин · видео</small></span></li>
+                <li><span class="edu-les-n">4.3</span><span class="edu-les-t"><strong>Презентация работы</strong><small>10 мин · видео</small></span></li>
+                <li><span class="edu-les-n">4.4</span><span class="edu-les-t"><strong>Защита проекта с куратором</strong><small>30 мин · созвон</small></span></li>
+              </ol>
+            </div>
+            <p class="edu-mod-note">Программа других курсов — в разделе ниже. Расписание ближайших занятий и форма записи ждут в конце страницы.</p>
+          </div>
+          <aside class="edu-side-card" aria-label="Коротко о программе">
+            <p class="edu-kicker">Коротко</p>
+            <h3>Дизайн первого сайта</h3>
+            <dl class="edu-facts">
+              <div><dt>Длительность</dt><dd>4 недели</dd></div>
+              <div><dt>Уроков</dt><dd>16 · по 10–18 минут</dd></div>
+              <div><dt>Формат</dt><dd>вечерняя группа · 2 занятия в неделю</dd></div>
+              <div><dt>Ближайший поток</dt><dd>вторник, 19:00</dd></div>
+              <div><dt>Финал</dt><dd>готовая страница в Figma</dd></div>
+            </dl>
+            <a class="edu-btn edu-btn-primary" href="#enroll">Записаться на поток <span aria-hidden="true">→</span></a>
+            <a class="edu-side-link" href="#plans">Сравнить тарифы участия</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="edu-programs" id="programs" aria-labelledby="programs-title">
+      <div class="edu-wrap">
+        <div class="edu-programs-head">
+          <div>
+            <p class="edu-kicker">02 — Все программы</p>
+            <h2 class="edu-h2" id="programs-title">Выберите <em>свою</em></h2>
+          </div>
+          <p class="edu-programs-note">Цена указана за полную программу. Нажмите «Выбрать» — программа и тариф подставятся в форму записи.</p>
+        </div>
+        <div class="course-list">
+          <article class="course-row">
+            <div class="edu-course-info">
+              <p class="d-kicker">4 недели · вечерняя группа</p>
+              <h3>Дизайн первого сайта</h3>
+              <p>Прототип, сетка и типографика. На финале — готовая страница в Figma.</p>
+              <ul class="edu-course-meta"><li>16 уроков</li><li>Разбор каждой работы</li><li>Финальный проект</li></ul>
+            </div>
+            <div class="course-row-action">
+              <span class="edu-price-label">Стоимость</span>
+              <strong>9 800 сом</strong>
+              <button type="button" class="edu-btn edu-btn-soft" data-pick="Дизайн первого сайта">Выбрать</button>
+            </div>
+          </article>
+          <article class="course-row">
+            <div class="edu-course-info">
+              <p class="d-kicker">2 недели · онлайн</p>
+              <h3>Запуск личного бренда</h3>
+              <p>Аудитория, позиционирование и план публикаций на первый месяц.</p>
+              <ul class="edu-course-meta"><li>8 уроков</li><li>Шаблон контент-плана</li><li>Разбор блога</li></ul>
+            </div>
+            <div class="course-row-action">
+              <span class="edu-price-label">Стоимость</span>
+              <strong>6 500 сом</strong>
+              <button type="button" class="edu-btn edu-btn-soft" data-pick="Запуск личного бренда">Выбрать</button>
+            </div>
+          </article>
+          <article class="course-row">
+            <div class="edu-course-info">
+              <p class="d-kicker">60 минут · индивидуально</p>
+              <h3>Личная консультация</h3>
+              <p>Разбор вашей задачи и план следующих шагов после встречи.</p>
+              <ul class="edu-course-meta"><li>Созвон 60 минут</li><li>Запись встречи</li><li>План действий</li></ul>
+            </div>
+            <div class="course-row-action">
+              <span class="edu-price-label">Стоимость</span>
+              <strong>2 200 сом</strong>
+              <button type="button" class="edu-btn edu-btn-soft" data-pick="Личная консультация">Выбрать</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="edu-plans" id="plans" aria-labelledby="plans-title">
+      <div class="edu-wrap">
+        <div class="edu-plans-head">
+          <div>
+            <p class="edu-kicker">03 — Тарифы участия</p>
+            <h2 class="edu-h2" id="plans-title">Три формата <em>участия</em></h2>
+          </div>
+          <p class="edu-plans-note">Стоимость пересчитывается для программы <strong data-plans-program>«Дизайн первого сайта»</strong> — сменить её можно в форме записи.</p>
+        </div>
+        <div class="edu-plan-grid">
+          <article class="edu-plan" data-plan-card="basic">
+            <div class="edu-plan-top">
+              <h3>Базовый</h3>
+              <p>Самостоятельное прохождение в удобном темпе.</p>
+            </div>
+            <p class="edu-plan-price"><strong data-plan-price="basic">9 800 сом</strong><small>за программу</small></p>
+            <ul class="edu-plan-list">
+              <li>Все уроки курса в записи</li>
+              <li>Домашние задания с чек-листом</li>
+              <li>Чат потока и разбор вопросов</li>
+              <li>Сертификат об окончании</li>
+            </ul>
+            <button type="button" class="edu-btn edu-btn-plan" data-plan-btn="basic" aria-pressed="true">Выбрать тариф</button>
+          </article>
+          <article class="edu-plan is-featured" data-plan-card="curator">
+            <span class="edu-plan-badge">Выбирают чаще всего</span>
+            <div class="edu-plan-top">
+              <h3>С куратором</h3>
+              <p>Личная обратная связь на каждом этапе.</p>
+            </div>
+            <p class="edu-plan-price"><strong data-plan-price="curator">14 700 сом</strong><small>за программу</small></p>
+            <ul class="edu-plan-list">
+              <li>Всё из тарифа «Базовый»</li>
+              <li>Куратор проверяет каждую работу</li>
+              <li>2 созвона один на один за поток</li>
+              <li>Разбор портфолио перед финалом</li>
+            </ul>
+            <button type="button" class="edu-btn edu-btn-plan" data-plan-btn="curator" aria-pressed="false">Выбрать тариф</button>
+          </article>
+          <article class="edu-plan" data-plan-card="vip">
+            <div class="edu-plan-top">
+              <h3>VIP</h3>
+              <p>Максимум внимания и индивидуальный график.</p>
+            </div>
+            <p class="edu-plan-price"><strong data-plan-price="vip">21 600 сом</strong><small>за программу</small></p>
+            <ul class="edu-plan-list">
+              <li>Всё из тарифа «С куратором»</li>
+              <li>Личный ментор на весь курс</li>
+              <li>Индивидуальный график и приоритет</li>
+              <li>Помощь с первым проектом после курса</li>
+            </ul>
+            <button type="button" class="edu-btn edu-btn-plan" data-plan-btn="vip" aria-pressed="false">Выбрать тариф</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="edu-results" id="results" aria-labelledby="results-title">
+      <div class="edu-wrap">
+        <p class="edu-kicker">04 — Результаты учеников</p>
+        <h2 class="edu-h2" id="results-title">Что меняется <em>после курса</em></h2>
+        <p class="edu-sub">Мы считаем результат не просмотренными уроками, а работами и проектами, которые выпускники показывают заказчикам.</p>
+        <dl class="edu-res-stats">
+          <div><dt>Выпускников с 2023 года</dt><dd>1 200<span>+</span></dd></div>
+          <div><dt>Средняя оценка курсов</dt><dd>4,9<span> / 5</span></dd></div>
+          <div><dt>Доходят до финального проекта</dt><dd>87<span>%</span></dd></div>
+          <div><dt>Проектов в портфолио выпускников</dt><dd>340<span>+</span></dd></div>
+        </dl>
+        <div class="edu-res-grid">
+          <article class="edu-res-card">
+            <p class="edu-res-quote">«Пришла без опыта: работала администратором. К финалу собрала лендинг для кофейни брата, а через месяц получила первый платный проект».</p>
+            <span class="edu-res-badge">Первый заказ — 12 000 сом</span>
+            <div class="edu-res-person">
+              <span class="edu-ava edu-ava-a" aria-hidden="true">А</span>
+              <span><strong>Айдана, 24 года</strong><small>«Дизайн первого сайта» · тариф с куратором</small></span>
+            </div>
+          </article>
+          <article class="edu-res-card">
+            <p class="edu-res-quote">«Вёл соцсети интуитивно. На курсе переписал позиционирование и собрал контент-план — запись на консультации расписана на месяц вперёд».</p>
+            <span class="edu-res-badge">+40% заявок за месяц</span>
+            <div class="edu-res-person">
+              <span class="edu-ava edu-ava-b" aria-hidden="true">Д</span>
+              <span><strong>Данияр, 31 год</strong><small>«Запуск личного бренда» · тариф базовый</small></span>
+            </div>
+          </article>
+          <article class="edu-res-card">
+            <p class="edu-res-quote">«После декрета хотела вернуться в профессию. Финальный проект стал первой серьёзной работой в портфолио — меня взяли джуниор-дизайнером».</p>
+            <span class="edu-res-badge">Оффер джуниор-дизайнера</span>
+            <div class="edu-res-person">
+              <span class="edu-ava edu-ava-c" aria-hidden="true">М</span>
+              <span><strong>Мээрим, 27 лет</strong><small>«Дизайн первого сайта» · тариф VIP</small></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="edu-enroll" id="enroll" aria-labelledby="enroll-title">
+      <div class="edu-wrap">
+        <p class="edu-kicker">05 — Запись на поток</p>
+        <h2 class="edu-h2" id="enroll-title">Забронируйте <em>место</em></h2>
+        <p class="edu-sub">Выберите программу и тариф — стоимость и предоплата посчитаются автоматически. Место в потоке закрепляет предоплата 50%.</p>
+        <div class="edu-enroll-grid">
+          <form class="edu-form" id="enroll-form" novalidate>
+            <div class="edu-field">
+              <label for="edu-item">Программа</label>
+              <select id="edu-item" name="item">
+                <option data-price="9800" selected>Дизайн первого сайта</option>
+                <option data-price="6500">Запуск личного бренда</option>
+                <option data-price="2200">Личная консультация</option>
+              </select>
+            </div>
+            <fieldset class="edu-plan-field">
+              <legend>Тариф участия</legend>
+              <div class="edu-plan-pills">
+                <label><input type="radio" name="plan" value="basic" checked><span>Базовый</span></label>
+                <label><input type="radio" name="plan" value="curator"><span>С куратором</span></label>
+                <label><input type="radio" name="plan" value="vip"><span>VIP</span></label>
+              </div>
+            </fieldset>
+            <div class="edu-field">
+              <label for="edu-payment">Оплата</label>
+              <select id="edu-payment" name="payment">
+                <option>MBank</option>
+                <option>О!Деньги</option>
+                <option>Элкарт</option>
+                <option selected>единый Finik QR</option>
+              </select>
+            </div>
+            <p class="edu-summary" data-enroll-total aria-live="polite">Дизайн первого сайта · тариф «Базовый» — 9 800 сом. Предоплата 50% — 4 900 сом.</p>
+            <div class="edu-form-actions">
+              <button type="submit" class="edu-btn edu-btn-primary">Записаться на поток <span aria-hidden="true">→</span></button>
+              <button type="button" class="edu-btn edu-btn-ghost" data-pay-open>Предоплата 50% · QR</button>
+            </div>
+            <p class="edu-status" data-status role="status"></p>
+          </form>
+          <div class="edu-enroll-side">
+            <div class="edu-sched-card">
+              <p class="edu-kicker">Расписание</p>
+              <h3>Ближайшие занятия</h3>
+              <table class="edu-table" data-schedule>
+                <thead>
+                  <tr><th scope="col">Программа</th><th scope="col">Ближайшее занятие</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Дизайн первого сайта</th><td>Ближайший вторник, 19:00</td></tr>
+                  <tr><th scope="row">Запуск личного бренда</th><td>Ближайший четверг, 19:00</td></tr>
+                  <tr><th scope="row">Личная консультация</th><td>Ближайшая суббота, 12:00</td></tr>
+                </tbody>
+              </table>
+              <p class="edu-sched-note">Время указано по Бишкеку. После выбора программы в форме записи видно её ближайшее занятие.</p>
+            </div>
+            <div class="edu-pay-card">
+              <p class="edu-kicker">Оплата</p>
+              <h3>MBank, О!Деньги, Элкарт и единый Finik QR</h3>
+              <p>Предоплата 50% закрепляет место в потоке, остаток — до второго занятия. Оплатить можно через <strong>MBank, О!Деньги, Элкарт и единый Finik QR</strong> — чек приходит на почту.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
-  <footer class="d-footer">
-    <div class="d-wrap d-footer-inner">
-      <div><a class="d-brand" href="#top">Школа <span>практики</span></a><p>Практические курсы · Бишкек и онлайн</p></div>
-      <div class="d-footer-links"><a href="https://unsplash.com/">Фото с Unsplash</a><a href="solutions.html">Все макеты студии <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+
+  <footer class="edu-footer">
+    <div class="edu-wrap edu-foot-in">
+      <div>
+        <a class="edu-brand" href="#top"><span class="edu-logo" aria-hidden="true">Ш</span>Школа практики</a>
+        <p>Практические курсы · Бишкек и онлайн</p>
+      </div>
+      <div class="edu-foot-links">
+        <a href="https://unsplash.com/">Фото с Unsplash</a>
+        <a href="solutions.html">Все макеты студии <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </footer>
+
+  <dialog class="edu-pay-dialog" id="edu-pay" aria-labelledby="edu-pay-title">
+    <div class="edu-pay-in">
+      <p class="edu-kicker">Демо-оплата</p>
+      <h3 id="edu-pay-title">Предоплата за место в потоке</h3>
+      <img src="assets/demos/demo-qr.png" alt="Демонстрационный QR-код для оплаты" width="156" height="156">
+      <p class="edu-pay-sum" data-pay-sum>Предоплата · 4 900 сом</p>
+      <p>Способ: <strong data-pay-method>единый Finik QR</strong>. Это демонстрация оплаты в макете — реальные списания не происходят.</p>
+      <button type="button" class="edu-btn edu-btn-primary" data-pay-close>Закрыть</button>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      function setDpH() {
+        var bar = document.querySelector(".demo-preview");
+        document.documentElement.style.setProperty("--dp-h", (bar ? bar.offsetHeight : 0) + "px");
+      }
+      function fmt(n) {
+        n = Math.round(Number(n) || 0);
+        return (typeof somFormat !== "undefined" ? somFormat.format(n) : String(n)) + " сом";
+      }
+      var TARIFFS = {
+        basic: { label: "Базовый", mult: 1 },
+        curator: { label: "С куратором", mult: 1.5 },
+        vip: { label: "VIP", mult: 2.2 }
+      };
+
+      document.addEventListener("DOMContentLoaded", function () {
+        setDpH();
+        window.addEventListener("resize", function () { setDpH(); setTimeout(setDpH, 120); });
+        window.addEventListener("load", setDpH);
+        if (window.ResizeObserver) { var dpBar = document.querySelector(".demo-preview"); if (dpBar) new ResizeObserver(setDpH).observe(dpBar); }
+
+        /* ---------- аккордеон модулей ---------- */
+        document.querySelectorAll(".edu-mod-head").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var mod = btn.closest(".edu-mod");
+            var panel = document.getElementById(btn.getAttribute("aria-controls"));
+            var open = btn.getAttribute("aria-expanded") === "true";
+            btn.setAttribute("aria-expanded", String(!open));
+            if (panel) panel.hidden = open;
+            if (mod) mod.classList.toggle("is-open", !open);
+          });
+        });
+
+        /* ---------- запись, тарифы и цены ---------- */
+        var form = document.getElementById("enroll-form");
+        if (!form) return;
+        var itemSel = form.querySelector('select[name="item"]');
+        var paySel = form.querySelector('select[name="payment"]');
+        var status = form.querySelector("[data-status]");
+        var sumEl = form.querySelector("[data-enroll-total]");
+        var plansProgram = document.querySelector("[data-plans-program]");
+        var dialog = document.getElementById("edu-pay");
+        var pickTarget = document.getElementById("enroll");
+
+        function syncPrices() {
+          var allRows = document.querySelectorAll(".course-list .course-row");
+          Array.prototype.forEach.call(itemSel.options, function (opt) {
+            var name = opt.textContent.trim();
+            var row = null;
+            allRows.forEach(function (r) {
+              var h = r.querySelector("h3");
+              if (h && h.textContent.trim() === name) row = r;
+            });
+            if (!row) return;
+            var st = row.querySelector(".course-row-action strong");
+            if (!st) return;
+            var v = parseFloat(String(st.textContent).replace(/[^\d]/g, ""));
+            if (isFinite(v) && v > 0) opt.dataset.price = String(v);
+          });
+        }
+        function baseInfo() {
+          var opt = itemSel.options[itemSel.selectedIndex];
+          return { name: opt ? opt.textContent.trim() : "", price: opt ? (Number(opt.dataset.price) || 0) : 0 };
+        }
+        function planKey() {
+          var r = form.querySelector('input[name="plan"]:checked');
+          return r && TARIFFS[r.value] ? r.value : "basic";
+        }
+        function priceFor(base, key) {
+          return Math.round(base * TARIFFS[key].mult / 100) * 100;
+        }
+        function quote() {
+          var b = baseInfo();
+          var key = planKey();
+          var total = priceFor(b.price, key);
+          var prepay = Math.round(total * 0.5 / 10) * 10;
+          return { name: b.name, key: key, total: total, prepay: prepay };
+        }
+        function update() {
+          syncPrices();
+          var b = baseInfo();
+          var key = planKey();
+          Object.keys(TARIFFS).forEach(function (k) {
+            var el = document.querySelector('[data-plan-price="' + k + '"]');
+            if (el) el.textContent = fmt(priceFor(b.price, k));
+          });
+          if (plansProgram) plansProgram.textContent = "«" + b.name + "»";
+          document.querySelectorAll("[data-plan-card]").forEach(function (c) {
+            var on = c.getAttribute("data-plan-card") === key;
+            c.classList.toggle("is-on", on);
+            var btn = c.querySelector("[data-plan-btn]");
+            if (btn) {
+              btn.setAttribute("aria-pressed", String(on));
+              btn.textContent = on ? "Тариф выбран ✓" : "Выбрать тариф";
+            }
+          });
+          var q = quote();
+          if (sumEl) sumEl.textContent = q.name + " · тариф «" + TARIFFS[q.key].label + "» — " + fmt(q.total) + ". Предоплата 50% — " + fmt(q.prepay) + ".";
+        }
+        function scrollToEnroll() {
+          if (pickTarget && pickTarget.scrollIntoView) pickTarget.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        itemSel.addEventListener("change", update);
+        form.querySelectorAll('input[name="plan"]').forEach(function (r) {
+          r.addEventListener("change", update);
+        });
+
+        document.querySelectorAll(".course-list").forEach(function (list) {
+          list.addEventListener("click", function (e) {
+            var pick = e.target.closest("[data-pick]");
+            if (!pick) return;
+            var name = pick.getAttribute("data-pick") || "";
+            var found = false;
+            Array.prototype.forEach.call(itemSel.options, function (o) {
+              if (o.textContent.trim() === name) found = true;
+            });
+            if (!found && name) {
+              var o = document.createElement("option");
+              o.textContent = name;
+              itemSel.appendChild(o);
+            }
+            itemSel.value = name;
+            update();
+            scrollToEnroll();
+          });
+        });
+
+        document.querySelectorAll("[data-plan-btn]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var k = btn.getAttribute("data-plan-btn");
+            var r = form.querySelector('input[name="plan"][value="' + k + '"]');
+            if (r) r.checked = true;
+            update();
+            scrollToEnroll();
+          });
+        });
+
+        function openPay() {
+          var q = quote();
+          var sumNode = dialog.querySelector("[data-pay-sum]");
+          var methodNode = dialog.querySelector("[data-pay-method]");
+          if (sumNode) sumNode.textContent = "Предоплата 50% · " + fmt(q.prepay);
+          if (methodNode) methodNode.textContent = paySel ? paySel.value : "единый Finik QR";
+          if (dialog.showModal) dialog.showModal(); else dialog.setAttribute("open", "");
+        }
+        function closePay() {
+          if (dialog.close) dialog.close(); else dialog.removeAttribute("open");
+        }
+        var payOpen = form.querySelector("[data-pay-open]");
+        if (payOpen) payOpen.addEventListener("click", openPay);
+        if (dialog) {
+          var payClose = dialog.querySelector("[data-pay-close]");
+          if (payClose) payClose.addEventListener("click", closePay);
+          dialog.addEventListener("click", function (e) { if (e.target === dialog) closePay(); });
+        }
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var q = quote();
+          status.classList.remove("is-ok");
+          status.textContent = "Демо-запись на программу оформлена: " + q.name + " · тариф «" + TARIFFS[q.key].label + "» · " + fmt(q.total) + " · оплата — " + paySel.value + ". Куратор напишет вам для подтверждения места в потоке.";
+          status.classList.add("is-ok");
+        });
+
+        update();
+      });
+    })();
+  </script>
   <script src="admin.js"></script>
 </body>
 </html>

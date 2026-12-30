@@ -14,82 +14,598 @@
   <meta name="twitter:title" content="Вертикаль — ремонт и мебель на заказ в Бишкеке">
   <meta name="twitter:description" content="Ремонт квартир и изготовление мебели. Рассчитайте ориентировочную смету по площади и выберите время выезда замерщика.">
   <meta name="twitter:image" content="assets/demos/build-card.webp">
+  <meta name="theme-color" content="#111315">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Old+Standard+TT:ital,wght@0,700;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Russo+One&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.compiled.css">
-  <link rel="stylesheet" href="demos.css">
-  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" data-lucide-script async></script>
+  <style>
+    :root { --dp-h: 65px; --bg: #111315; --bg2: #15181b; --panel: #1a1e22; --panel2: #20252a; --ink: #eceae4; --muted: #8e959c; --line: rgba(255, 255, 255, .1); --line2: rgba(255, 255, 255, .2); --accent: #ffb21e; --accent-ink: #17120a; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--dp-h) + 78px); }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 500 15px/1.62 Manrope, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    button, select, input { font: inherit; color: inherit; }
+    h1, h2, h3, p, figure, ul, ol, dl, dd { margin: 0; }
+    ul, ol { padding: 0; list-style: none; }
+    [hidden] { display: none !important; }
+    ::selection { background: var(--accent); color: var(--accent-ink); }
+    body :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .bld-wrap { width: min(100% - clamp(32px, 6vw, 88px), 1240px); margin-inline: auto; }
+    .bld-kicker { display: inline-flex; align-items: center; gap: 9px; font: 600 10.5px/1.4 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+    .bld-kicker::before { content: ""; width: 8px; height: 8px; background: var(--accent); flex: none; }
+    .bld-h2 { margin-top: 10px; font: 400 clamp(30px, 4vw, 54px)/1.02 "Russo One", Manrope, sans-serif; letter-spacing: .01em; text-transform: uppercase; }
+    .bld-h2 span { color: var(--accent); }
+    .bld-sec-head { max-width: 720px; margin-bottom: clamp(22px, 3vw, 40px); }
+    .bld-sec-head > p:not(.bld-kicker) { margin-top: 14px; max-width: 58ch; font-size: 14.5px; line-height: 1.66; color: var(--muted); }
+
+    /* header */
+    .bld-top { position: sticky; top: var(--dp-h); z-index: 30; background: rgba(17, 19, 21, .93); -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); border-bottom: 1px solid var(--line2); }
+    .bld-top-in { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; min-height: 64px; }
+    .bld-brand { display: inline-flex; align-items: center; gap: 10px; font: 400 21px/1 "Russo One", Manrope, sans-serif; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+    .bld-brand svg { color: var(--accent); flex: none; }
+    .bld-brand i { font-style: normal; color: var(--accent); margin-left: -4px; }
+    .bld-nav { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 32px); font: 600 11px/1 "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; }
+    .bld-nav a { color: var(--muted); text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; transition: color .16s, border-color .16s; }
+    .bld-nav a:hover { color: var(--ink); border-color: var(--accent); }
+    .bld-cta { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 16px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); font: 700 11px/1 "JetBrains Mono", monospace; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: background .16s, color .16s; }
+    .bld-cta:hover { background: transparent; color: var(--accent); }
+
+    /* buttons */
+    .bld-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 13px 24px; border: 1px solid var(--line2); background: transparent; color: var(--ink); font: 700 11.5px/1 "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: transform .16s, box-shadow .16s, background .16s, border-color .16s, color .16s; }
+    .bld-btn:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 rgba(255, 178, 30, .28); }
+    .bld-btn-accent { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .bld-btn-accent:hover { box-shadow: 5px 5px 0 rgba(236, 234, 228, .28); }
+    .bld-btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* hero */
+    .bld-hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line2); }
+    .bld-hero::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .05) 1px, transparent 1px); background-size: 52px 52px; -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent 96%); mask-image: linear-gradient(180deg, #000 30%, transparent 96%); pointer-events: none; }
+    .bld-hero-in { position: relative; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: clamp(22px, 3.6vw, 60px); align-items: center; padding-block: clamp(30px, 4.6vw, 76px) clamp(34px, 4.8vw, 80px); }
+    .bld-hero-copy h1 { margin-top: 16px; font: 400 clamp(38px, 5.6vw, 82px)/.97 "Russo One", Manrope, sans-serif; letter-spacing: .005em; text-transform: uppercase; }
+    .bld-hero-copy h1 span { color: var(--accent); }
+    .bld-lead { margin-top: 18px; max-width: 46ch; font-size: 15px; line-height: 1.68; color: #b7bdc2; }
+    .bld-hero-actions { display: flex; flex-wrap: wrap; gap: 12px 14px; margin-top: 26px; }
+    .bld-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 34px; border: 1px solid var(--line); border-right: 0; }
+    .bld-stats > div { padding: 14px 16px 13px; border-right: 1px solid var(--line); }
+    .bld-stats dt { font: 600 9.5px/1.4 "JetBrains Mono", monospace; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); }
+    .bld-stats dd { margin-top: 5px; font: 400 clamp(19px, 2vw, 26px)/1 "Russo One", Manrope, sans-serif; letter-spacing: .02em; }
+    .bld-hero-media { position: relative; margin: 0; }
+    .bld-media-frame { position: relative; overflow: hidden; border: 1px solid var(--line2); background: #0c0e10; aspect-ratio: 4 / 3.3; }
+    .bld-media-frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(200deg, rgba(17, 19, 21, 0) 45%, rgba(17, 19, 21, .55)); pointer-events: none; }
+    .bld-media-frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+    .bld-hero-media figcaption { display: flex; align-items: center; gap: 10px; margin-top: 10px; font: 600 10px/1.4 "JetBrains Mono", monospace; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); }
+    .bld-hero-media figcaption span { padding: 4px 7px; background: var(--accent); color: var(--accent-ink); }
+    .bld-frame-tag { position: absolute; left: 14px; bottom: 14px; padding: 7px 10px; background: rgba(17, 19, 21, .86); border: 1px solid var(--line2); font: 600 10px/1 "JetBrains Mono", monospace; letter-spacing: .13em; text-transform: uppercase; color: var(--ink); }
+    .bld-frame-tag b { color: var(--accent); font-weight: 600; }
+
+    /* strip */
+    .bld-strip { border-bottom: 1px solid var(--line2); background: var(--bg2); }
+    .bld-strip ul { display: flex; flex-wrap: wrap; align-items: center; row-gap: 6px; padding-block: 13px; }
+    .bld-strip li { display: inline-flex; align-items: center; gap: 14px; padding-right: 14px; font: 600 10px/1 "JetBrains Mono", monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+    .bld-strip li::after { content: ""; width: 6px; height: 6px; background: var(--accent); transform: rotate(45deg); }
+
+    /* calculator */
+    .bld-calc { padding-block: clamp(46px, 6vw, 96px); }
+    .bld-calc-grid { display: grid; grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr); border: 1px solid var(--line2); background: var(--panel); }
+    .bld-calc-form { display: grid; gap: 18px; align-content: start; padding: clamp(20px, 2.6vw, 36px); border-right: 1px solid var(--line2); background: var(--bg2); }
+    .bld-field { display: grid; gap: 8px; min-width: 0; }
+    .bld-field label, .bld-field > span { font: 600 10px/1.4 "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    .bld-field select, .bld-field input { width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid var(--line2); border-radius: 0; background: var(--panel); color: var(--ink); font: 600 14.5px Manrope, sans-serif; }
+    .bld-field select { -webkit-appearance: none; appearance: none; padding-right: 40px; background-image: linear-gradient(45deg, transparent 50%, var(--accent) 50%), linear-gradient(135deg, var(--accent) 50%, transparent 50%); background-position: calc(100% - 20px) 22px, calc(100% - 14px) 22px; background-size: 6px 6px; background-repeat: no-repeat; cursor: pointer; }
+    .bld-field input:focus, .bld-field select:focus { border-color: var(--accent); outline: none; }
+    .bld-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .bld-chips button { min-height: 36px; padding: 7px 12px; border: 1px solid var(--line2); background: transparent; font: 600 11px/1 "JetBrains Mono", monospace; letter-spacing: .06em; color: var(--muted); cursor: pointer; transition: border-color .15s, color .15s, background .15s; }
+    .bld-chips button:hover { border-color: var(--accent); color: var(--ink); }
+    .bld-chips button.is-on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .bld-rate-line { padding-top: 14px; border-top: 1px dashed var(--line2); font: 600 10.5px/1.5 "JetBrains Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    .bld-rate-line strong { color: var(--accent); font-weight: 600; }
+    .bld-note { font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+    .bld-calc-out { display: grid; gap: 20px; align-content: start; padding: clamp(20px, 2.6vw, 36px); }
+    .bld-total { padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .bld-total strong { display: block; margin-top: 12px; font: 400 clamp(32px, 4.4vw, 58px)/1 "Russo One", Manrope, sans-serif; letter-spacing: .01em; color: var(--ink); overflow-wrap: anywhere; }
+    .bld-total small { display: block; margin-top: 8px; font: 600 10.5px/1.5 "JetBrains Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    .bld-stages { display: grid; gap: 2px; }
+    .bld-stages li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: start; padding: 11px 0; border-bottom: 1px dashed var(--line); }
+    .bld-stages li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .bld-st-n { display: grid; place-items: center; width: 30px; height: 30px; background: var(--panel2); border: 1px solid var(--line2); font: 600 10px/1 "JetBrains Mono", monospace; color: var(--accent); }
+    .bld-st-main { display: grid; gap: 7px; min-width: 0; }
+    .bld-st-top { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 12px; align-items: baseline; }
+    .bld-st-top strong { font: 700 13.5px/1.35 Manrope, sans-serif; }
+    .bld-st-sum { font: 700 13px/1.2 Manrope, sans-serif; white-space: nowrap; }
+    .bld-st-pct { min-width: 38px; text-align: right; font: 600 10.5px/1.2 "JetBrains Mono", monospace; color: var(--muted); }
+    .bld-st-bar { display: block; height: 5px; background: var(--panel2); overflow: hidden; }
+    .bld-st-bar i { display: block; height: 100%; background: var(--accent); transition: width .35s cubic-bezier(.2, .7, .2, 1); }
+    .bld-calc-link { justify-self: start; display: inline-flex; align-items: center; gap: 8px; padding-bottom: 3px; border-bottom: 1px solid var(--accent); font: 700 11px/1.4 "JetBrains Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); text-decoration: none; }
+    .bld-calc-link:hover { color: var(--ink); border-color: var(--ink); }
+
+    /* works: before / after */
+    .bld-works { padding-block: clamp(46px, 6vw, 96px); background: var(--bg2); border-block: 1px solid var(--line2); }
+    .bld-works-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: clamp(20px, 3.4vw, 52px); align-items: start; }
+    .bld-compare { position: relative; aspect-ratio: 16 / 11; overflow: hidden; border: 1px solid var(--line2); background: #0c0e10; -webkit-user-select: none; user-select: none; }
+    .bld-cmp-layer { position: absolute; inset: 0; }
+    .bld-cmp-layer img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .bld-cmp-after img { object-position: 50% 50%; }
+    .bld-cmp-before { clip-path: inset(0 calc(100% - var(--pos, 50%)) 0 0); }
+    .bld-cmp-before img { object-position: 50% 62%; filter: grayscale(1) brightness(.5) contrast(1.1); }
+    .bld-cmp-before::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .07) 0 2px, transparent 2px 12px); }
+    .bld-cmp-tag { position: absolute; top: 12px; z-index: 2; padding: 6px 9px; font: 600 10px/1 "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; pointer-events: none; }
+    .bld-cmp-tag-before { left: 12px; background: rgba(17, 19, 21, .88); border: 1px solid var(--line2); color: var(--ink); }
+    .bld-cmp-tag-after { right: 12px; background: var(--accent); border: 1px solid var(--accent); color: var(--accent-ink); }
+    .bld-cmp-handle { position: absolute; top: 0; bottom: 0; left: var(--pos, 50%); z-index: 2; width: 2px; background: var(--accent); transform: translateX(-1px); pointer-events: none; }
+    .bld-cmp-handle::after { content: "⇄"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font: 700 19px/1 Manrope, sans-serif; box-shadow: 0 0 0 6px rgba(255, 178, 30, .25); }
+    .bld-cmp-range { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+    .bld-cmp-hint { margin-top: 10px; font: 600 10px/1.5 "JetBrains Mono", monospace; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); }
+    .bld-dossier { display: grid; gap: 14px; align-content: start; }
+    .bld-dossier h3 { font: 400 clamp(20px, 2.2vw, 27px)/1.16 "Russo One", Manrope, sans-serif; letter-spacing: .015em; text-transform: uppercase; }
+    .bld-dossier > p:not(.bld-kicker) { font-size: 14px; line-height: 1.66; color: #b7bdc2; }
+    .bld-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--line); border-right: 0; border-bottom: 0; }
+    .bld-facts > div { padding: 10px 12px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .bld-facts dt { font: 600 9px/1.4 "JetBrains Mono", monospace; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); }
+    .bld-facts dd { margin-top: 3px; font: 400 14px/1.2 "Russo One", Manrope, sans-serif; letter-spacing: .03em; text-transform: uppercase; }
+    .bld-objlist { display: grid; border-top: 1px solid var(--line2); }
+    .bld-objlist li { display: flex; align-items: baseline; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+    .bld-objlist span { font: 600 10.5px/1 "JetBrains Mono", monospace; color: var(--accent); }
+    .bld-objlist strong { display: block; font: 700 13.5px/1.3 Manrope, sans-serif; }
+    .bld-objlist small { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); }
+
+    /* flow */
+    .bld-flow { padding-block: clamp(40px, 5vw, 76px); }
+    .bld-flow-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line2); border-right: 0; }
+    .bld-flow-grid li { position: relative; padding: 22px 20px 24px; border-right: 1px solid var(--line2); }
+    .bld-flow-grid li::before { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 3px; background: var(--panel2); }
+    .bld-flow-grid li:first-child::before { background: var(--accent); }
+    .bld-flow-grid span { font: 400 26px/1 "Russo One", Manrope, sans-serif; color: var(--accent); }
+    .bld-flow-grid h3 { margin-top: 14px; font: 400 15px/1.25 "Russo One", Manrope, sans-serif; letter-spacing: .04em; text-transform: uppercase; }
+    .bld-flow-grid p { margin-top: 7px; font-size: 13px; line-height: 1.6; color: var(--muted); }
+
+    /* survey */
+    .bld-survey { padding-block: clamp(46px, 6vw, 92px); background: var(--bg2); border-top: 1px solid var(--line2); }
+    .bld-survey-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(22px, 3.6vw, 56px); align-items: start; }
+    .bld-survey-lead > p:not(.bld-kicker) { margin-top: 14px; max-width: 46ch; font-size: 14.5px; line-height: 1.66; color: #b7bdc2; }
+    .bld-paybox { margin-top: 24px; padding: 16px 18px; border: 1px solid var(--line2); border-left: 3px solid var(--accent); background: var(--panel); }
+    .bld-paybox strong { display: block; font: 400 13px/1.3 "Russo One", Manrope, sans-serif; letter-spacing: .05em; text-transform: uppercase; }
+    .bld-paybox p { margin-top: 6px; font-size: 13px; line-height: 1.62; color: var(--muted); }
+    .bld-paybox em { font-style: normal; color: var(--ink); }
+    .bld-form { display: grid; gap: 14px; padding: clamp(20px, 2.6vw, 34px); border: 1px solid var(--line2); background: var(--panel); }
+    .bld-form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .bld-form .bld-field select, .bld-form .bld-field input { background-color: var(--bg2); }
+    .bld-form .bld-field input[type="date"] { color-scheme: dark; }
+    .bld-submit { width: 100%; }
+    .bld-status { font: 600 13px/1.55 Manrope, sans-serif; color: var(--ink); }
+    .bld-status:empty { display: none; }
+    .bld-status.is-ok { padding: 12px 14px; border: 1px solid var(--accent); background: rgba(255, 178, 30, .08); }
+    .bld-status.is-err { padding: 12px 14px; border: 1px solid #ff6b4a; color: #ffb6a4; }
+
+    /* footer */
+    .bld-footer { padding-block: 24px 28px; border-top: 1px solid var(--line2); background: var(--bg); }
+    .bld-foot-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+    .bld-foot-in p { margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+    .bld-foot-links { display: flex; flex-wrap: wrap; gap: 8px 22px; font: 600 11px/1.5 "JetBrains Mono", monospace; letter-spacing: .06em; }
+    .bld-foot-links a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .bld-foot-links a:hover { color: var(--accent); }
+
+    @media (max-width: 980px) {
+      .bld-hero-in { grid-template-columns: minmax(0, 1fr); }
+      .bld-hero-media { order: -1; }
+      .bld-media-frame { aspect-ratio: 16 / 9.4; }
+      .bld-calc-grid { grid-template-columns: minmax(0, 1fr); }
+      .bld-calc-form { border-right: 0; border-bottom: 1px solid var(--line2); }
+      .bld-works-grid { grid-template-columns: minmax(0, 1fr); }
+      .bld-survey-grid { grid-template-columns: minmax(0, 1fr); }
+      .bld-flow-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 0; }
+      .bld-flow-grid li { border-bottom: 1px solid var(--line2); }
+    }
+    @media (max-width: 820px) { .bld-nav { display: none; } }
+    @media (max-width: 600px) {
+      .bld-top-in { min-height: 56px; }
+      .bld-brand { font-size: 17px; }
+      .bld-cta { min-height: 36px; padding: 7px 11px; font-size: 10px; }
+      .bld-hero-copy h1 { font-size: clamp(34px, 11vw, 50px); }
+      .bld-stats { grid-template-columns: minmax(0, 1fr); border-right: 1px solid var(--line); }
+      .bld-stats > div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 14px; border-right: 0; border-bottom: 1px solid var(--line); }
+      .bld-stats > div:last-child { border-bottom: 0; }
+      .bld-stats dd { margin-top: 0; }
+      .bld-compare { aspect-ratio: 4 / 3.4; }
+      .bld-flow-grid { grid-template-columns: minmax(0, 1fr); }
+      .bld-form-row { grid-template-columns: minmax(0, 1fr); }
+      .bld-btn { width: 100%; }
+      .bld-hero-actions .bld-btn { width: auto; flex: 1 1 100%; }
+    }
+    @media (max-width: 380px) {
+      .bld-hero-actions .bld-btn { flex: 1 1 100%; }
+      .bld-st-top { grid-template-columns: minmax(0, 1fr) auto; }
+      .bld-st-pct { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+  </style>
   <script src="data.js" defer></script>
-  <script src="demos.js" defer></script>
 </head>
 <body class="demo-page theme-build" id="top">
   <a class="skip-link" href="#main">Перейти к содержанию</a>
   <aside data-demo-preview></aside>
-  <header class="d-header">
-    <div class="d-wrap d-header-inner">
-      <a class="d-brand" href="#top">ВЕРТИКАЛЬ<span> / </span></a>
-      <nav class="d-nav" aria-label="Разделы макета">
-        <a href="#works">Работы</a>
-        <a href="#estimate">Калькулятор</a>
+
+  <header class="bld-top">
+    <div class="bld-wrap bld-top-in">
+      <a class="bld-brand" href="#top">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 21V11h5v10zM9.5 21V3h5v18zM16 21v-7h5v7z" fill="currentColor"/></svg>
+        Вертикаль<i>/</i>
+      </a>
+      <nav class="bld-nav" aria-label="Разделы макета">
+        <a href="#calc">Калькулятор</a>
+        <a href="#works">Объекты</a>
+        <a href="#survey">Замер</a>
       </nav>
-      <a class="d-button d-button-quiet" href="#survey">Вызвать замерщика <i data-lucide="ruler" aria-hidden="true"></i></a>
+      <a class="bld-cta" href="#survey">Вызвать замерщика <span aria-hidden="true">→</span></a>
     </div>
   </header>
-  <main id="main">
 
-    <section class="d-wrap build-hero">
-      <div class="build-heading">
-        <p class="d-kicker">Ремонт и мебель на заказ · Бишкек</p>
-        <h1>От чертежа<br>до <em>чистовой.</em></h1>
-        <p class="d-intro">Ремонтируем квартиры и проектируем мебель под ниши, стены и высоту потолка.</p>
-        <a class="d-button" href="#estimate">Рассчитать стоимость <i data-lucide="arrow-down" aria-hidden="true"></i></a>
-      </div>
-      <figure><img src="assets/demos/build.webp" alt="Интерьер гостиной с панорамными окнами и деревянной отделкой" fetchpriority="high"></figure>
-    </section>
-    <section class="d-wrap d-section" id="works">
-      <div class="build-work">
-        <figure><img src="assets/demos/build-detail.webp" alt="Светлая гостиная с мебелью и настенной композицией" loading="lazy" decoding="async"></figure>
-        <div><div class="d-section-heading"><p class="d-kicker">Наши работы</p><h2>Ремонт и встроенная мебель</h2></div>
-          <dl>
-            <dt>Ремонт квартир</dt><dd>Черновые работы, инженерия, отделка и монтаж освещения.</dd>
-            <dt>Кухни и шкафы</dt><dd>Замер, проект, подбор материалов, изготовление и монтаж.</dd>
+  <main id="main">
+    <section class="bld-hero" aria-labelledby="hero-title">
+      <div class="bld-wrap bld-hero-in">
+        <div class="bld-hero-copy">
+          <p class="bld-kicker">Ремонт и мебель на заказ · Бишкек</p>
+          <h1 id="hero-title">От чертежа<br>до <span>чистовой</span>.</h1>
+          <p class="bld-lead">Ремонтируем квартиры и проектируем мебель под ниши, стены и высоту потолка. Смета — по этапам, каждый этап принимаете лично.</p>
+          <div class="bld-hero-actions">
+            <a class="bld-btn bld-btn-accent" href="#calc">Рассчитать смету <span aria-hidden="true">→</span></a>
+            <a class="bld-btn bld-btn-ghost" href="#works">Объекты: было / стало</a>
+          </div>
+          <dl class="bld-stats">
+            <div><dt>Объектов сдано</dt><dd>140+</dd></div>
+            <div><dt>Бригад в штате</dt><dd>6</dd></div>
+            <div><dt>Гарантия по договору</dt><dd>24 мес.</dd></div>
           </dl>
         </div>
+        <figure class="bld-hero-media">
+          <div class="bld-media-frame">
+            <img src="assets/demos/build.webp" alt="Интерьер гостиной с панорамными окнами и деревянной отделкой" width="1440" height="950" fetchpriority="high">
+            <span class="bld-frame-tag">Лист 01 · <b>гостиная 64 м²</b></span>
+          </div>
+          <figcaption><span>Объект</span> Капитальный ремонт · кухня-гостиная под панорамные окна</figcaption>
+        </figure>
       </div>
     </section>
-    <section class="d-rule-section" id="estimate">
-      <div class="d-wrap d-split">
-        <div>
-          <div class="d-section-heading"><p class="d-kicker">Калькулятор</p><h2>Предварительная смета</h2><p class="d-intro">Укажите площадь пола при ремонте или площадь фасадов при заказе мебели.</p></div>
-          <form class="d-form build-calculator" data-estimate>
-            <label class="d-field">Вид работ<select name="kind">
-              <option value="4900">Косметический ремонт</option><option value="8400">Капитальный ремонт</option>
-              <option value="12500">Кухня на заказ</option><option value="9800">Шкаф или гардеробная</option>
-            </select></label>
-            <label class="d-field">Площадь, м²<input name="area" type="number" min="0.5" max="1000" step="0.1" value="45" inputmode="decimal" required></label>
-            <div class="build-total"><span data-rate>4 900 сом/м²</span><strong data-estimate-total role="status">220 500 сом</strong></div>
-            <p class="d-muted">Точная стоимость зависит от объекта и материалов. Итоговую смету составляем после замера.</p>
-          </form>
+
+    <div class="bld-strip" aria-hidden="true">
+      <div class="bld-wrap">
+        <ul>
+          <li>Демонтаж</li>
+          <li>Черновые работы</li>
+          <li>Инженерия</li>
+          <li>Чистовая отделка</li>
+          <li>Мебель и столярка</li>
+          <li>Приёмка по этапам</li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="bld-calc" id="calc" aria-labelledby="calc-title">
+      <div class="bld-wrap">
+        <div class="bld-sec-head">
+          <p class="bld-kicker">01 — Калькулятор</p>
+          <h2 class="bld-h2" id="calc-title">Смета за <span>минуту</span></h2>
+          <p>Укажите площадь и тип работ — покажем ориентировочный бюджет и разбивку по этапам. Точную смету составляем после замера.</p>
         </div>
-        <div id="survey">
-      <form class="d-panel d-form" data-confirm="Демо-заявка на замер оформлена." >
-        <div><h3>Выезд замерщика</h3><p class="d-muted">Выберите район и подходящее время выезда в Бишкеке.</p></div>
-        <label class="d-field">Что измеряем<select name="item" ><option>Квартира</option><option>Кухня</option><option>Шкаф или гардеробная</option></select></label>
-        <div class="d-fields"><label class="d-field">Дата выезда<input type="date" name="date" data-lead="0" required></label><label class="d-field">Время<select name="time"><option>10:00</option><option>11:30</option><option>13:00</option><option>15:30</option><option>17:00</option><option>18:30</option></select></label></div>
-        <label class="d-field">Район<select name="district"><option>Ленинский</option><option>Октябрьский</option><option>Первомайский</option><option>Свердловский</option></select></label>
-        <button class="d-button" type="submit">Вызвать замерщика <i data-lucide="arrow-right" aria-hidden="true"></i></button>
-        <p class="d-status" data-status role="status"></p>
-      </form></div>
+        <div class="bld-calc-grid" data-estimate>
+          <div class="bld-calc-form">
+            <div class="bld-field">
+              <label for="bld-kind">Тип объекта и работ</label>
+              <select id="bld-kind" name="kind">
+                <option value="4900">Косметический ремонт</option>
+                <option value="8400" selected>Капитальный ремонт</option>
+                <option value="12500">Кухня на заказ</option>
+                <option value="9800">Шкаф или гардеробная</option>
+              </select>
+            </div>
+            <div class="bld-field">
+              <label for="bld-area">Площадь, м²</label>
+              <input id="bld-area" type="number" name="area" min="0.5" max="1000" step="0.1" value="45" inputmode="decimal" autocomplete="off">
+            </div>
+            <div class="bld-chips" role="group" aria-label="Быстрый выбор площади">
+              <button type="button" data-area="25">25 м²</button>
+              <button type="button" data-area="45" class="is-on">45 м²</button>
+              <button type="button" data-area="65">65 м²</button>
+              <button type="button" data-area="90">90 м²</button>
+              <button type="button" data-area="120">120 м²</button>
+            </div>
+            <p class="bld-rate-line">Ставка по выбранному типу: <strong data-rate>8 400 сом/м²</strong></p>
+            <p class="bld-note">Точная стоимость зависит от объекта и материалов. Итоговую смету составляем после замера.</p>
+          </div>
+          <div class="bld-calc-out">
+            <div class="bld-total">
+              <span class="bld-kicker">Ориентировочный бюджет</span>
+              <strong data-estimate-total aria-live="polite">378 000 сом</strong>
+              <small data-estimate-sub>Капитальный ремонт · 45 м² · 8 400 сом/м²</small>
+            </div>
+            <ol class="bld-stages" data-stages aria-label="Смета по этапам"></ol>
+            <a class="bld-calc-link" href="#survey">Вызвать замерщика для точной сметы <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bld-works" id="works" aria-labelledby="works-title">
+      <div class="bld-wrap">
+        <div class="bld-sec-head">
+          <p class="bld-kicker">02 — Объекты</p>
+          <h2 class="bld-h2" id="works-title">Портфолио: <span>было / стало</span></h2>
+          <p>Потяните ползунок, чтобы сравнить состояние квартиры до начала работ и после сдачи. Фото — из реальных объектов студии.</p>
+        </div>
+        <div class="bld-works-grid">
+          <div>
+            <div class="bld-compare" data-compare style="--pos: 50%">
+              <figure class="bld-cmp-layer bld-cmp-after">
+                <img src="assets/demos/build-detail.webp" alt="Светлая гостиная с мебелью и настенной композицией после ремонта" loading="lazy" decoding="async">
+              </figure>
+              <figure class="bld-cmp-layer bld-cmp-before" aria-hidden="true">
+                <img src="assets/demos/build.webp" alt="" loading="lazy" decoding="async">
+              </figure>
+              <span class="bld-cmp-tag bld-cmp-tag-before">Было</span>
+              <span class="bld-cmp-tag bld-cmp-tag-after">Стало</span>
+              <span class="bld-cmp-handle" aria-hidden="true"></span>
+              <input class="bld-cmp-range" type="range" min="0" max="100" value="50" step="1" aria-label="Сравнить: было / стало">
+            </div>
+            <p class="bld-cmp-hint">← ползунок влево — «было» · вправо — «стало» →</p>
+          </div>
+          <div class="bld-dossier">
+            <p class="bld-kicker">Объект 01 · Гостиная, 64 м²</p>
+            <h3>Капитальный ремонт под панорамные окна</h3>
+            <p>Демонтировали старую отделку, заменили инженерию и собрали кухню-гостиную: бетон, дерево и скрытый свет. Смета велась по этапам — заказчик принимал каждый до оплаты.</p>
+            <dl class="bld-facts">
+              <div><dt>Площадь</dt><dd>64 м²</dd></div>
+              <div><dt>Тип</dt><dd>Капитальный</dd></div>
+              <div><dt>Смета</dt><dd>По этапам</dd></div>
+              <div><dt>Статус</dt><dd>Сдан</dd></div>
+            </dl>
+            <ul class="bld-objlist">
+              <li><span>01</span><div><strong>Квартира 64 м², центр</strong><small>капитальный ремонт · кухня-гостиная</small></div></li>
+              <li><span>02</span><div><strong>Кухня на заказ, 11,5 м²</strong><small>корпус, фасады, столешница из камня</small></div></li>
+              <li><span>03</span><div><strong>Гардеробная 6 м²</strong><small>наполнение и фасады в нишу</small></div></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bld-flow" aria-label="Как идут работы">
+      <div class="bld-wrap">
+        <ol class="bld-flow-grid">
+          <li><span>01</span><h3>Замер и обмер</h3><p>Выезжаем на объект, фиксируем геометрию, коммуникации и пожелания к материалам.</p></li>
+          <li><span>02</span><h3>Смета по этапам</h3><p>Каждый этап — отдельной строкой с объёмом и ценой. Подписываем договор и график.</p></li>
+          <li><span>03</span><h3>Работы и контроль</h3><p>Прораб ведёт объект, скрытые работы фотографируем до закрытия.</p></li>
+          <li><span>04</span><h3>Приёмка и гарантия</h3><p>Сдаём этап, вы принимаете результат. Гарантия по договору — 24 месяца.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="bld-survey" id="survey" aria-labelledby="survey-title">
+      <div class="bld-wrap bld-survey-grid">
+        <div class="bld-survey-lead">
+          <p class="bld-kicker">03 — Замер</p>
+          <h2 class="bld-h2" id="survey-title">Замерщик приедет в удобное время</h2>
+          <p>Оставьте заявку: перезвоним, уточним детали и согласуем выезд. Замер бесплатный, по его итогам вы получите поэтапную смету.</p>
+          <div class="bld-paybox">
+            <strong>Оплата работ и материалов</strong>
+            <p><em>MBank, О!Деньги, Элкарт и единый Finik QR</em> — оплачивайте этапы после приёмки, без скрытых наценок.</p>
+          </div>
+        </div>
+        <form class="bld-form" id="survey-form" novalidate>
+          <div class="bld-form-row">
+            <div class="bld-field">
+              <label for="bld-item">Что нужно</label>
+              <select id="bld-item" name="item">
+                <option>Квартира</option>
+                <option>Кухня</option>
+                <option>Шкаф или гардеробная</option>
+              </select>
+            </div>
+            <div class="bld-field">
+              <label for="bld-district">Район Бишкека</label>
+              <select id="bld-district" name="district">
+                <option>Ленинский</option>
+                <option>Октябрьский</option>
+                <option>Первомайский</option>
+                <option>Свердловский</option>
+              </select>
+            </div>
+          </div>
+          <div class="bld-form-row">
+            <div class="bld-field">
+              <label for="bld-date">Дата выезда</label>
+              <input id="bld-date" type="date" name="date" required>
+            </div>
+            <div class="bld-field">
+              <label for="bld-time">Время</label>
+              <select id="bld-time" name="time">
+                <option>10:00</option>
+                <option>11:30</option>
+                <option>13:00</option>
+                <option>15:30</option>
+                <option>17:00</option>
+                <option>18:30</option>
+              </select>
+            </div>
+          </div>
+          <div class="bld-field">
+            <label for="bld-payment">Способ оплаты этапов</label>
+            <select id="bld-payment" name="payment">
+              <option>MBank</option>
+              <option>О!Деньги</option>
+              <option>Элкарт</option>
+              <option selected>единый Finik QR</option>
+            </select>
+          </div>
+          <button type="submit" class="bld-btn bld-btn-accent bld-submit">Записаться на замер <span aria-hidden="true">→</span></button>
+          <p class="bld-status" data-status role="status"></p>
+        </form>
       </div>
     </section>
   </main>
-  <footer class="d-footer">
-    <div class="d-wrap d-footer-inner">
-      <div><a class="d-brand" href="#top">ВЕРТИКАЛЬ<span> / </span></a><p>Ремонт, отделка и столярные работы · Бишкек</p></div>
-      <div class="d-footer-links"><a href="https://unsplash.com/">Фото с Unsplash</a><a href="solutions.html">Все макеты студии <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+
+  <footer class="bld-footer">
+    <div class="bld-wrap bld-foot-in">
+      <div>
+        <a class="bld-brand" href="#top">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 21V11h5v10zM9.5 21V3h5v18zM16 21v-7h5v7z" fill="currentColor"/></svg>
+          Вертикаль<i>/</i>
+        </a>
+        <p>Ремонт, отделка и столярные работы · Бишкек</p>
+      </div>
+      <div class="bld-foot-links">
+        <a href="https://unsplash.com/">Фото с Unsplash</a>
+        <a href="solutions.html">Все макеты студии <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      function setDpH() {
+        var bar = document.querySelector(".demo-preview");
+        document.documentElement.style.setProperty("--dp-h", (bar ? bar.offsetHeight : 0) + "px");
+      }
+      function fmt(n) {
+        n = Math.round(Number(n) || 0);
+        return (typeof somFormat !== "undefined" ? somFormat.format(n) : String(n)) + " сом";
+      }
+      var PLANS = {
+        "Косметический ремонт": [
+          ["Демонтаж и защита", 10],
+          ["Подготовка стен и потолка", 30],
+          ["Отделка стен и потолка", 34],
+          ["Полы и плинтусы", 16],
+          ["Электрика и свет", 10]
+        ],
+        "Капитальный ремонт": [
+          ["Демонтаж и вывоз", 12],
+          ["Черновые работы", 26],
+          ["Инженерия", 22],
+          ["Чистовая отделка", 24],
+          ["Полы, двери, монтаж", 16]
+        ],
+        "Кухня на заказ": [
+          ["Замер и проект", 8],
+          ["Корпус и фасады", 44],
+          ["Столешница и фартук", 20],
+          ["Встройка техники и мойки", 14],
+          ["Доставка и монтаж", 14]
+        ],
+        "Шкаф или гардеробная": [
+          ["Замер и проект", 10],
+          ["Корпус", 42],
+          ["Фасады", 28],
+          ["Наполнение и фурнитура", 14],
+          ["Сборка и монтаж", 6]
+        ]
+      };
+      var DEFAULT_PLAN = PLANS["Капитальный ремонт"];
+
+      document.addEventListener("DOMContentLoaded", function () {
+        setDpH();
+        window.addEventListener("resize", function () { setDpH(); setTimeout(setDpH, 120); });
+        window.addEventListener("load", setDpH);
+        if (window.ResizeObserver) { var dpBar = document.querySelector(".demo-preview"); if (dpBar) new ResizeObserver(setDpH).observe(dpBar); }
+
+        /* ---------- калькулятор и поэтапная смета ---------- */
+        var kindSel = document.querySelector('select[name="kind"]');
+        var areaInp = document.querySelector('input[name="area"]');
+        var totalEl = document.querySelector("[data-estimate-total]");
+        var subEl = document.querySelector("[data-estimate-sub]");
+        var rateEl = document.querySelector("[data-rate]");
+        var stagesEl = document.querySelector("[data-stages]");
+        var chips = document.querySelectorAll("[data-area]");
+
+        function planFor(name) {
+          return PLANS[name] || DEFAULT_PLAN;
+        }
+        function recalc() {
+          if (!kindSel || !areaInp) return;
+          var opt = kindSel.options[kindSel.selectedIndex];
+          if (!opt) return;
+          var name = opt.textContent.trim();
+          var rate = parseFloat(opt.value);
+          if (!isFinite(rate) || rate <= 0) rate = parseFloat(String(name).replace(/[^\d.,]/g, "").replace(",", ".")) || 0;
+          if (rateEl) rateEl.textContent = fmt(rate) + "/м²";
+          var area = parseFloat(String(areaInp.value).replace(",", "."));
+          if (!isFinite(area) || area <= 0) {
+            totalEl.textContent = "—";
+            subEl.textContent = "Укажите площадь в м², чтобы увидеть смету.";
+            stagesEl.innerHTML = "";
+            chips.forEach(function (c) { c.classList.remove("is-on"); });
+            return;
+          }
+          if (area > 1000) area = 1000;
+          var total = Math.round(rate * area / 10) * 10;
+          var plan = planFor(name);
+          totalEl.textContent = fmt(total);
+          subEl.textContent = name + " · " + String(area).replace(".", ",") + " м² · " + fmt(rate) + "/м²";
+          var rows = "", acc = 0;
+          plan.forEach(function (st, i) {
+            var sum;
+            if (i === plan.length - 1) sum = total - acc;
+            else { sum = Math.round(total * st[1] / 100 / 10) * 10; acc += sum; }
+            rows += '<li><span class="bld-st-n">' + (i < 9 ? "0" : "") + (i + 1) + '</span>' +
+              '<div class="bld-st-main"><div class="bld-st-top"><strong>' + st[0] + '</strong>' +
+              '<span class="bld-st-sum">' + fmt(sum) + '</span><span class="bld-st-pct">' + st[1] + '%</span></div>' +
+              '<span class="bld-st-bar"><i style="width:' + st[1] + '%"></i></span></div></li>';
+          });
+          stagesEl.innerHTML = rows;
+          chips.forEach(function (c) { c.classList.toggle("is-on", parseFloat(c.dataset.area) === area); });
+        }
+        if (kindSel && areaInp && totalEl && subEl && stagesEl) {
+          kindSel.addEventListener("change", recalc);
+          areaInp.addEventListener("input", recalc);
+          chips.forEach(function (c) {
+            c.addEventListener("click", function () {
+              areaInp.value = c.dataset.area;
+              recalc();
+            });
+          });
+          recalc();
+        }
+
+        /* ---------- сравнение «было / стало» ---------- */
+        var cmp = document.querySelector("[data-compare]");
+        if (cmp) {
+          var rng = cmp.querySelector('input[type="range"]');
+          var setPos = function () { cmp.style.setProperty("--pos", rng.value + "%"); };
+          if (rng) {
+            rng.addEventListener("input", setPos);
+            setPos();
+          }
+        }
+
+        /* ---------- заявка на замер ---------- */
+        var form = document.getElementById("survey-form");
+        if (form) {
+          var status = form.querySelector("[data-status]");
+          var dateInp = form.querySelector('input[name="date"]');
+          var itemSel = form.querySelector('select[name="item"]');
+          var distSel = form.querySelector('select[name="district"]');
+          var timeSel = form.querySelector('select[name="time"]');
+          var paySel = form.querySelector('select[name="payment"]');
+          var now = new Date();
+          dateInp.min = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+          form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            status.classList.remove("is-ok", "is-err");
+            var dt = new Date(dateInp.value + "T00:00:00");
+            if (!dateInp.value || isNaN(dt.getTime())) {
+              status.textContent = "Укажите дату выезда замерщика.";
+              status.classList.add("is-err");
+              dateInp.focus();
+              return;
+            }
+            var dateText = dt.toLocaleDateString("ru-RU", { day: "numeric", month: "long" });
+            status.textContent = "Демо-заявка на замер оформлена: " + itemSel.value + " · " + dateText + ", " + timeSel.value + " · " + distSel.value + " район · оплата этапов — " + paySel.value + ". Замерщик перезвонит для подтверждения.";
+            status.classList.add("is-ok");
+          });
+        }
+      });
+    })();
+  </script>
   <script src="admin.js"></script>
 </body>
 </html>

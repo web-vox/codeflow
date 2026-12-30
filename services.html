@@ -17,12 +17,42 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.compiled.css">
-  <link rel="stylesheet" href="portal-fx.css">
+  <style>
+    /* Услуги: выбор тарифа из карточек, провайдеры онлайн-оплаты и перемотка суммы */
+    .tariff-card[data-tariff] { cursor: pointer; }
+    .tariff-pick { align-self: flex-start; display: inline-flex; align-items: center; min-height: 28px; margin-top: 13px; padding: 0 11px; border: 1px dashed var(--line-strong); border-radius: 999px; color: var(--muted); font: 500 9.5px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease; }
+    .tariff-card[data-tariff]:hover .tariff-pick { border-color: var(--gold-line); color: var(--gold-soft); }
+    .tariff-card.is-active { border-color: var(--gold); background: #15140f; box-shadow: inset 0 0 0 1px var(--gold); }
+    .tariff-card.is-active .tariff-pick { border-style: solid; border-color: var(--gold-line); background: var(--gold-wash); color: var(--gold-soft); }
+
+    .calc-addon--payment { display: grid; gap: 10px; cursor: default; }
+    .calc-addon--payment:not(:has(input[name="payment"]:checked)) { border-color: var(--line-strong); background: var(--panel-raised); }
+    .calc-addon--payment:not(:has(input[name="payment"]:checked)):hover { border-color: var(--gold-line); }
+    .calc-addon-main { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+    .calc-addon-main .calc-addon-body { flex: 1; min-width: 0; }
+    .calc-providers { display: flex; flex-wrap: wrap; gap: 6px; padding-left: 29px; opacity: 0.55; transition: opacity 180ms ease; }
+    .calc-addon--payment.is-on .calc-providers, .calc-addon--payment:has(input[name="payment"]:checked) .calc-providers { opacity: 1; }
+    .calc-provider { position: relative; cursor: pointer; }
+    .calc-provider input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+    .calc-provider span { display: inline-flex; align-items: center; min-height: 31px; padding: 0 11px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--panel); color: var(--muted); font: 500 10.5px/1 var(--mono); letter-spacing: 0.02em; white-space: nowrap; transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease; }
+    .calc-provider:hover span { border-color: var(--gold-line); color: var(--text); }
+    .calc-provider input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .calc-provider input:checked + span { border-color: var(--gold-line); background: var(--gold-wash); color: var(--gold-soft); }
+    .calc-total { font-variant-numeric: tabular-nums; transition: color 180ms ease; }
+    .calc-total.is-rolling { color: var(--gold); }
+    @media (max-width: 430px) {
+      .calc-addon-main { flex-wrap: wrap; gap: 8px 10px; }
+      .calc-addon-main .calc-option-price { width: 100%; padding-left: 29px; }
+      .calc-providers { padding-left: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .tariff-pick, .calc-providers, .calc-provider span, .calc-total { transition: none; }
+    }
+  </style>
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" data-lucide-script async></script>
   <script src="data.js" defer></script>
 </head>
 <body>
-  <script src="portal-fx.js"></script>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
   <header class="site-header" data-site-header>
     <div class="shell header-inner">
@@ -65,7 +95,7 @@
           <p>Единая сетка стартовых цен в сомах. Точную смету фиксируем до старта — без скрытых доплат.</p>
         </div>
         <div class="tariff-grid">
-          <article class="tariff-card">
+          <article class="tariff-card is-active" data-tariff="4500" role="button" tabindex="0" aria-pressed="true">
             <p class="tariff-kicker">Старт</p>
             <h3>Сайт-визитка / Мини-витрина</h3>
             <p class="tariff-price">от 4 500 <span>сом</span></p>
@@ -75,8 +105,9 @@
               <li><i data-lucide="check" aria-hidden="true"></i><span>Форма заявки и кнопки мессенджеров</span></li>
               <li><i data-lucide="check" aria-hidden="true"></i><span>Базовое техническое SEO</span></li>
             </ul>
+            <span class="tariff-pick">Выбрать в калькуляторе</span>
           </article>
-          <article class="tariff-card tariff-card-featured">
+          <article class="tariff-card tariff-card-featured" data-tariff="9500" role="button" tabindex="0" aria-pressed="false">
             <span class="tariff-badge">Чаще всего выбирают</span>
             <p class="tariff-kicker">Продажи</p>
             <h3>Продающий сайт / Каталог услуг</h3>
@@ -87,8 +118,9 @@
               <li><i data-lucide="check" aria-hidden="true"></i><span>Онлайн-запись или заявка с предоплатой</span></li>
               <li><i data-lucide="check" aria-hidden="true"></i><span>Метатеги, Schema.org и карта сайта</span></li>
             </ul>
+            <span class="tariff-pick">Выбрать в калькуляторе</span>
           </article>
-          <article class="tariff-card">
+          <article class="tariff-card" data-tariff="14500" role="button" tabindex="0" aria-pressed="false">
             <p class="tariff-kicker">Максимум</p>
             <h3>Интернет-магазин / Многостраничный сайт / Telegram Mini App</h3>
             <p class="tariff-price">от 14 500 <span>сом</span></p>
@@ -98,8 +130,9 @@
               <li><i data-lucide="check" aria-hidden="true"></i><span>Онлайн-оплата и статусы заказов</span></li>
               <li><i data-lucide="check" aria-hidden="true"></i><span>Много страниц, разделов и интеграций</span></li>
             </ul>
+            <span class="tariff-pick">Выбрать в калькуляторе</span>
           </article>
-          <article class="tariff-card">
+          <article class="tariff-card" data-tariff="support" role="button" tabindex="0" aria-pressed="false">
             <p class="tariff-kicker">После запуска</p>
             <h3>Абонентское сопровождение</h3>
             <p class="tariff-price">от 2 500 <span>сом/мес</span></p>
@@ -109,6 +142,7 @@
               <li><i data-lucide="check" aria-hidden="true"></i><span>Резервные копии и мониторинг доступности</span></li>
               <li><i data-lucide="check" aria-hidden="true"></i><span>Правки и доработки по согласованному плану</span></li>
             </ul>
+            <span class="tariff-pick">Добавить в смету</span>
           </article>
         </div>
         <p class="catalog-note">Нужен тариф под нестандартную задачу? Соберём индивидуальную смету после короткого брифа.</p>
@@ -143,11 +177,19 @@
               </label>
             </fieldset>
             <div class="calc-addons">
-              <label class="calc-addon">
-                <input type="checkbox" name="payment" value="1500">
-                <span class="calc-addon-body"><strong>Подключение онлайн-оплаты</strong><small>MBank, О!Деньги, Элкарт и единый Finik QR</small></span>
-                <b class="calc-option-price">+1 500 сом</b>
-              </label>
+              <div class="calc-addon calc-addon--payment" data-payment-addon>
+                <label class="calc-addon-main">
+                  <input type="checkbox" name="payment" value="1500">
+                  <span class="calc-addon-body"><strong>Подключение онлайн-оплаты</strong><small>Выберите платёжный сервис — подключим его в сценарии заказа</small></span>
+                  <b class="calc-option-price">+1 500 сом</b>
+                </label>
+                <div class="calc-providers" role="radiogroup" aria-label="Способ онлайн-оплаты">
+                  <label class="calc-provider"><input type="radio" name="provider" value="MBank"><span>MBank</span></label>
+                  <label class="calc-provider"><input type="radio" name="provider" value="О!Деньги"><span>О!Деньги</span></label>
+                  <label class="calc-provider"><input type="radio" name="provider" value="Элкарт"><span>Элкарт</span></label>
+                  <label class="calc-provider"><input type="radio" name="provider" value="единый Finik QR" checked><span>единый Finik QR</span></label>
+                </div>
+              </div>
               <label class="calc-addon">
                 <input type="checkbox" name="support" value="2500">
                 <span class="calc-addon-body"><strong>Абонентское сопровождение</strong><small>Обновления контента, резервные копии, правки</small></span>
@@ -203,6 +245,141 @@
       <p class="footer-bottom">© 2026 CODE &amp; FLOW. Все права защищены.</p>
     </div>
   </footer>
+  <script>
+    (function () {
+      "use strict";
+
+      function init() {
+        var form = document.querySelector("[data-calc]");
+        if (!form) return;
+
+        var total = form.querySelector("[data-calc-total]");
+        var format = form.elements.namedItem("format");
+        var payment = form.elements.namedItem("payment");
+        var support = form.elements.namedItem("support");
+        var addon = form.querySelector("[data-payment-addon]");
+        var cards = Array.prototype.slice.call(document.querySelectorAll(".tariff-card[data-tariff]"));
+        var fmt = new Intl.NumberFormat("ru-KG");
+        var reduced = false;
+        try { reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+
+        function targetSum() {
+          var sum = Number(format && format.value) || 0;
+          if (payment && payment.checked) sum += 1500;
+          return sum;
+        }
+
+        var display = targetSum();
+        var raf = 0;
+        var settle = 0;
+
+        function render(value) {
+          if (total) total.textContent = "от " + fmt.format(Math.round(value)) + " сом";
+        }
+
+        function rollTo(target) {
+          if (!total) return;
+          if (raf) cancelAnimationFrame(raf);
+          if (settle) clearTimeout(settle);
+          raf = 0;
+          settle = 0;
+          var from = display;
+          if (reduced || from === target) {
+            display = target;
+            render(target);
+            return;
+          }
+          total.classList.add("is-rolling");
+          var done = false;
+          var finish = function () {
+            if (done) return;
+            done = true;
+            if (raf) cancelAnimationFrame(raf);
+            raf = 0;
+            display = target;
+            render(target);
+            total.classList.remove("is-rolling");
+          };
+          var t0 = null;
+          var dur = 560;
+          var frame = function (ts) {
+            if (done) return;
+            if (t0 === null) t0 = ts;
+            var p = Math.min(1, (ts - t0) / dur);
+            var eased = 1 - Math.pow(1 - p, 3);
+            display = from + (target - from) * eased;
+            render(display);
+            if (p < 1) raf = requestAnimationFrame(frame); else finish();
+          };
+          render(from);
+          raf = requestAnimationFrame(frame);
+          settle = setTimeout(finish, dur + 140);
+        }
+
+        function syncCards() {
+          var cur = format ? String(format.value) : "";
+          cards.forEach(function (card) {
+            var key = card.getAttribute("data-tariff");
+            var on = key === "support" ? !!(support && support.checked) : key === cur;
+            card.classList.toggle("is-active", on);
+            card.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+          if (addon) addon.classList.toggle("is-on", !!(payment && payment.checked));
+        }
+
+        function pickTariff(key) {
+          if (key === "support") {
+            if (!support) return;
+            support.checked = !support.checked;
+            support.dispatchEvent(new Event("change", { bubbles: true }));
+            return;
+          }
+          if (!format) return;
+          var radio = null;
+          for (var i = 0; i < format.length; i++) {
+            if (String(format[i].value) === key) radio = format[i];
+          }
+          if (!radio || radio.checked) return;
+          radio.checked = true;
+          radio.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+
+        cards.forEach(function (card) {
+          card.addEventListener("click", function () { pickTariff(card.getAttribute("data-tariff")); });
+          card.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              pickTariff(card.getAttribute("data-tariff"));
+            }
+          });
+        });
+
+        form.addEventListener("click", function (e) {
+          var chip = e.target.closest ? e.target.closest(".calc-provider") : null;
+          if (!chip) return;
+          if (payment && !payment.checked) {
+            payment.checked = true;
+            payment.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+        });
+
+        /* Обработчик регистрируется после initCalculator из data.js,
+           поэтому запускает перемотку уже после его пересчёта суммы. */
+        form.addEventListener("change", function () {
+          syncCards();
+          rollTo(targetSum());
+        });
+
+        syncCards();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init, { once: true });
+      } else {
+        init();
+      }
+    })();
+  </script>
   <script src="admin.js"></script>
 </body>
 </html>

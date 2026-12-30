@@ -14,94 +14,653 @@
   <meta name="twitter:title" content="Сахар дома — домашняя кондитерская в Бишкеке">
   <meta name="twitter:description" content="Бенто-торты, капкейки и домашние мастер-классы. Выберите начинку и дату, посмотрите предоплату и подготовьте заказ в WhatsApp.">
   <meta name="twitter:image" content="assets/demos/home-card.webp">
+  <meta name="theme-color" content="#fbf4ea">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Lora:ital,wght@0,500;0,600;0,700;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=Nunito:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.compiled.css">
-  <link rel="stylesheet" href="demos.css">
-  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" data-lucide-script async></script>
+  <style>
+    :root { --dp-h: 65px; --cream: #fbf4ea; --cream-2: #fffaf2; --dough: #f3e5d0; --caramel: #c4833f; --caramel-dark: #a8682c; --cocoa: #4a3223; --soft: #7c6553; --line: rgba(74, 50, 35, .14); --line-2: rgba(74, 50, 35, .28); }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--dp-h) + 80px); }
+    body { margin: 0; background: radial-gradient(900px 520px at 88% -6%, #f8e6cc 0%, rgba(248, 230, 204, 0) 62%), var(--cream); background-repeat: no-repeat; color: var(--cocoa); font: 500 15px/1.66 Nunito, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    button, select, input { font: inherit; color: inherit; }
+    h1, h2, h3, p, figure, ul, ol, blockquote { margin: 0; }
+    ul, ol { padding: 0; list-style: none; }
+    [hidden] { display: none !important; }
+    ::selection { background: var(--caramel); color: #fff; }
+    body :focus-visible { outline: 2px solid var(--caramel); outline-offset: 3px; }
+    .hme-wrap { width: min(100% - clamp(32px, 6vw, 88px), 1200px); margin-inline: auto; }
+    .hme-kicker { display: inline-flex; align-items: center; gap: 8px; font: 600 10.5px/1.5 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--caramel-dark); }
+    .hme-kicker::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--caramel); }
+    .hme-h2 { margin-top: 10px; font: 700 clamp(30px, 3.8vw, 50px)/1.1 Lora, Georgia, serif; letter-spacing: -.015em; }
+    .hme-h2 em { font-style: italic; font-weight: 600; color: var(--caramel-dark); }
+    .hme-lead { margin-top: 12px; max-width: 56ch; font-size: 15.5px; line-height: 1.68; color: var(--soft); }
+    .hme-head { max-width: 720px; margin-bottom: clamp(22px, 3vw, 38px); }
+
+    /* buttons */
+    .hme-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 12px 26px; border: 1px solid var(--caramel); border-radius: 999px; background: var(--caramel); color: #fffaf2; font: 800 14px/1 Nunito, sans-serif; letter-spacing: .01em; text-decoration: none; cursor: pointer; transition: background .18s, border-color .18s, color .18s, transform .18s, box-shadow .18s; }
+    .hme-btn:hover { background: var(--caramel-dark); border-color: var(--caramel-dark); box-shadow: 0 14px 26px -14px rgba(168, 104, 44, .7); transform: translateY(-1px); }
+    .hme-btn:active { transform: translateY(0); }
+    .hme-btn-ghost { background: transparent; border-color: var(--line-2); color: var(--cocoa); }
+    .hme-btn-ghost:hover { background: var(--cream-2); border-color: var(--cocoa); color: var(--cocoa); box-shadow: none; }
+    .hme-btn-soft { background: var(--cream-2); border-color: var(--line-2); color: var(--cocoa); }
+    .hme-btn-soft:hover { background: var(--dough); border-color: var(--caramel); color: var(--cocoa); box-shadow: none; }
+
+    /* header */
+    .hme-top { position: sticky; top: var(--dp-h); z-index: 30; background: rgba(251, 244, 234, .93); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    .hme-top-in { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; min-height: 68px; }
+    .hme-brand { display: inline-flex; align-items: center; gap: 10px; font: 700 23px/1 Lora, Georgia, serif; letter-spacing: -.01em; text-decoration: none; white-space: nowrap; }
+    .hme-brand i { font-style: italic; font-weight: 600; color: var(--caramel-dark); }
+    .hme-logo { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--caramel); color: #fffaf2; font: 600 19px/1 Lora, Georgia, serif; font-style: italic; flex: none; }
+    .hme-nav { display: flex; align-items: center; gap: clamp(14px, 2.2vw, 30px); font: 800 12px/1 Nunito, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+    .hme-nav a { color: var(--soft); text-decoration: none; padding: 6px 0; transition: color .16s; }
+    .hme-nav a:hover { color: var(--cocoa); }
+    .hme-top-cta { min-height: 40px; padding: 9px 18px; font-size: 13px; }
+
+    /* hero */
+    .hme-hero-in { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); align-items: center; gap: clamp(26px, 4.4vw, 64px); padding-block: clamp(28px, 4vw, 58px) clamp(32px, 4.4vw, 62px); }
+    .hme-hero h1 { margin-top: 14px; font: 700 clamp(38px, 5.6vw, 74px)/1.03 Lora, Georgia, serif; letter-spacing: -.02em; }
+    .hme-hero h1 em { font-style: italic; font-weight: 600; color: var(--caramel-dark); }
+    .hme-hero-lead { margin-top: 16px; max-width: 44ch; font-size: 16.5px; line-height: 1.66; color: var(--soft); }
+    .hme-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .hme-trust { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 26px; font-size: 13.5px; font-weight: 700; color: var(--soft); }
+    .hme-trust li { display: inline-flex; align-items: center; gap: 8px; }
+    .hme-trust li::before { content: "✓"; display: grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; background: var(--dough); color: var(--caramel-dark); font-size: 11px; font-weight: 800; flex: none; }
+    .hme-hero-media { position: relative; z-index: 0; margin: 0 18px 18px 0; }
+    .hme-hero-media::before { content: ""; position: absolute; top: 16px; left: 16px; right: -18px; bottom: -18px; z-index: -1; border-radius: clamp(24px, 3vw, 38px); background: linear-gradient(135deg, #f0d9b8, #e5c391); }
+    .hme-hero-photo { width: 100%; aspect-ratio: 4 / 3.5; object-fit: cover; border-radius: clamp(22px, 3vw, 36px); box-shadow: 0 38px 64px -44px rgba(74, 50, 35, .6); }
+    .hme-float { position: absolute; left: clamp(10px, 2vw, 22px); bottom: clamp(10px, 2vw, 22px); display: flex; align-items: center; gap: 10px; padding: 10px 16px 10px 12px; border-radius: 18px; background: rgba(255, 250, 242, .95); box-shadow: 0 18px 34px -20px rgba(74, 50, 35, .5); }
+    .hme-float-dot { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 12px; background: var(--dough); color: var(--caramel-dark); flex: none; }
+    .hme-float strong { display: block; font: 800 13px/1.25 Nunito, sans-serif; }
+    .hme-float span { display: block; font-size: 11.5px; line-height: 1.3; color: var(--soft); }
+
+    /* sweets */
+    .hme-sweets { padding-block: clamp(44px, 5.4vw, 84px); }
+    .hme-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 26px); }
+    .home-card { position: relative; display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 26px; background: var(--cream-2); box-shadow: 0 26px 46px -36px rgba(74, 50, 35, .4); transition: transform .2s, box-shadow .2s, border-color .2s; }
+    .home-card:hover { transform: translateY(-4px); border-color: var(--line-2); box-shadow: 0 34px 54px -34px rgba(74, 50, 35, .5); }
+    .hme-media { position: relative; aspect-ratio: 4 / 3.45; overflow: hidden; background: var(--dough); }
+    .hme-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+    .home-card:hover .hme-media img { transform: scale(1.045); }
+    .hme-tag { position: absolute; top: 12px; left: 12px; z-index: 2; padding: 6px 11px; border-radius: 999px; background: rgba(255, 250, 242, .94); color: var(--cocoa); font: 800 11px/1.2 Nunito, sans-serif; letter-spacing: .02em; box-shadow: 0 8px 16px -10px rgba(74, 50, 35, .45); }
+    .home-card .d-card-body { display: flex; flex-direction: column; gap: 6px; flex: 1; padding: clamp(16px, 1.9vw, 24px); }
+    .home-card .d-muted { font: 700 11px/1.4 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
+    .home-card h3 { font: 600 clamp(21px, 2vw, 25px)/1.16 Lora, Georgia, serif; }
+    .home-card .d-card-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 12px; margin-top: 12px; padding-top: 14px; border-top: 1px dashed var(--line-2); }
+    .home-card .d-card-line strong { font: 800 18px/1.2 Nunito, sans-serif; letter-spacing: -.01em; white-space: nowrap; }
+    .hme-pick { min-height: 40px; padding: 9px 17px; border: 1px solid var(--line-2); border-radius: 999px; background: transparent; font: 800 12.5px/1 Nunito, sans-serif; cursor: pointer; white-space: nowrap; transition: background .18s, color .18s, border-color .18s; }
+    .hme-pick:hover { background: var(--caramel); border-color: var(--caramel); color: #fffaf2; }
+
+    /* lesson */
+    .home-lesson { position: relative; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); align-items: center; gap: clamp(20px, 3vw, 44px); margin-top: clamp(18px, 2.6vw, 32px); padding: clamp(22px, 3.2vw, 46px); overflow: hidden; border-radius: 30px; background: radial-gradient(560px 300px at 88% 12%, rgba(196, 131, 63, .55), rgba(196, 131, 63, 0) 62%), linear-gradient(140deg, #4a3223 0%, #3c2a1d 100%); color: #fdf3e4; }
+    .home-lesson .hme-kicker { color: #f0c78f; }
+    .home-lesson .hme-kicker::before { background: #f0c78f; }
+    .home-lesson h3 { margin-top: 10px; font: 600 clamp(25px, 3vw, 40px)/1.1 Lora, Georgia, serif; letter-spacing: -.01em; }
+    .home-lesson-desc { margin-top: 10px; max-width: 48ch; font-size: 15px; line-height: 1.66; color: rgba(253, 243, 228, .82); }
+    .hme-lesson-steps { display: grid; gap: 8px; margin-top: 16px; font-size: 13.5px; font-weight: 700; color: rgba(253, 243, 228, .92); }
+    .hme-lesson-steps li { display: flex; align-items: baseline; gap: 9px; }
+    .hme-lesson-steps li::before { content: "✓"; color: #f0c78f; font-weight: 800; flex: none; }
+    .hme-lesson-line { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 20px; }
+    .home-lesson .hme-lesson-line > strong { font: 800 clamp(19px, 2vw, 23px)/1.2 Nunito, sans-serif; letter-spacing: -.01em; }
+    .hme-pick-light { min-height: 46px; padding: 11px 22px; border: 1px solid #f0c78f; border-radius: 999px; background: transparent; color: #fdf3e4; font: 800 13.5px/1 Nunito, sans-serif; cursor: pointer; transition: background .18s, color .18s, border-color .18s; }
+    .hme-pick-light:hover { background: #f0c78f; border-color: #f0c78f; color: #3c2a1d; }
+    .hme-lesson-badge { justify-self: center; display: grid; justify-items: center; gap: 2px; padding: clamp(22px, 2.6vw, 34px); border: 2px dashed rgba(240, 199, 143, .55); border-radius: 50%; text-align: center; transform: rotate(-4deg); aspect-ratio: 1; align-content: center; min-width: 200px; }
+    .hme-badge-big { font: 600 clamp(30px, 3.4vw, 44px)/1 Lora, Georgia, serif; font-style: italic; color: #fdf3e4; white-space: nowrap; }
+    .hme-badge-sub { font-size: 12.5px; font-weight: 700; color: rgba(253, 243, 228, .75); }
+    .hme-badge-sep { width: 34px; height: 1px; margin: 10px 0; background: rgba(240, 199, 143, .55); }
+    .hme-badge-mid { font: 800 16px/1.2 Nunito, sans-serif; color: #f0c78f; }
+
+    /* about */
+    .hme-about { padding-block: clamp(46px, 5.8vw, 88px); background: radial-gradient(760px 420px at 8% 10%, #f8ecd8 0%, rgba(248, 236, 216, 0) 60%), var(--dough); }
+    .hme-about-grid { display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); align-items: start; gap: clamp(22px, 3.6vw, 56px); }
+    .hme-quote-card { padding: clamp(22px, 3vw, 40px); border: 1px solid rgba(74, 50, 35, .1); border-radius: 30px; background: var(--cream-2); box-shadow: 0 30px 54px -38px rgba(74, 50, 35, .45); }
+    .hme-quote { font: 500 italic clamp(20px, 2.3vw, 28px)/1.42 Lora, Georgia, serif; letter-spacing: -.005em; }
+    .hme-quote::before { content: "«"; color: var(--caramel); }
+    .hme-quote::after { content: "»"; color: var(--caramel); }
+    .hme-sig { display: flex; align-items: center; gap: 12px; margin-top: 22px; padding-top: 18px; border-top: 1px dashed var(--line-2); }
+    .hme-ava { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--caramel); color: #fffaf2; font: 600 italic 21px/1 Lora, Georgia, serif; flex: none; }
+    .hme-sig strong { display: block; font: 800 15px/1.3 Nunito, sans-serif; }
+    .hme-sig-info { min-width: 0; }
+    .hme-sig-info > span { display: block; font-size: 12.5px; color: var(--soft); }
+    .hme-principles { display: grid; }
+    .hme-principle { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 14px; padding: 18px 0; border-bottom: 1px solid rgba(74, 50, 35, .14); }
+    .hme-principle:first-child { padding-top: 0; }
+    .hme-principle:last-child { border-bottom: 0; padding-bottom: 0; }
+    .hme-p-num { font: 600 13px/1.9 "JetBrains Mono", monospace; letter-spacing: .08em; color: var(--caramel-dark); }
+    .hme-principle h3 { font: 800 clamp(16px, 1.6vw, 18.5px)/1.3 Nunito, sans-serif; }
+    .hme-principle p { margin-top: 5px; font-size: 14px; line-height: 1.64; color: var(--soft); }
+
+    /* order */
+    .hme-order { padding-block: clamp(46px, 5.8vw, 88px); }
+    .hme-order-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: start; gap: clamp(24px, 4vw, 60px); }
+    .hme-steps { display: grid; gap: 16px; margin-top: 26px; }
+    .hme-steps li { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 14px; align-items: start; }
+    .hme-step-n { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--dough); color: var(--caramel-dark); font: 800 14px/1 Nunito, sans-serif; }
+    .hme-steps strong { display: block; font: 800 15.5px/1.35 Nunito, sans-serif; }
+    .hme-steps p { margin-top: 2px; font-size: 13.5px; line-height: 1.6; color: var(--soft); }
+    .hme-paynote { margin-top: 26px; padding: 16px 18px; border: 1px solid var(--line); border-left: 3px solid var(--caramel); border-radius: 0 16px 16px 0; background: var(--cream-2); }
+    .hme-paynote strong { display: block; font: 600 10.5px/1.5 "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--caramel-dark); }
+    .hme-paynote p { margin-top: 5px; font-size: 13.5px; line-height: 1.6; color: var(--soft); }
+    .hme-paynote p b { color: var(--cocoa); font-weight: 800; }
+
+    .hme-form { display: grid; gap: 14px; padding: clamp(20px, 2.8vw, 36px); border: 1px solid var(--line); border-radius: 30px; background: var(--cream-2); box-shadow: 0 36px 62px -42px rgba(74, 50, 35, .5); }
+    .hme-form-head h3 { font: 700 25px/1.15 Lora, Georgia, serif; }
+    .hme-form-head p { margin-top: 4px; font-size: 13px; color: var(--soft); }
+    .hme-field { display: grid; gap: 7px; min-width: 0; }
+    .hme-field > label { font: 800 10.5px/1.4 Nunito, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
+    .hme-field select, .hme-field input { width: 100%; min-height: 48px; padding: 11px 13px; border: 1px solid var(--line-2); border-radius: 14px; background-color: #fff; color: var(--cocoa); font: 700 14.5px Nunito, sans-serif; }
+    .hme-field select { -webkit-appearance: none; appearance: none; padding-right: 40px; background-image: linear-gradient(45deg, transparent 50%, var(--caramel) 50%), linear-gradient(135deg, var(--caramel) 50%, transparent 50%); background-position: calc(100% - 20px) 21px, calc(100% - 14px) 21px; background-size: 6px 6px; background-repeat: no-repeat; cursor: pointer; }
+    .hme-field input:focus, .hme-field select:focus { border-color: var(--caramel); outline: none; box-shadow: 0 0 0 3px rgba(196, 131, 63, .18); }
+    .hme-quick { display: flex; flex-wrap: wrap; gap: 8px; }
+    .hme-quick button { min-height: 36px; padding: 7px 14px; border: 1px dashed var(--line-2); border-radius: 999px; background: transparent; font: 800 12px/1 Nunito, sans-serif; color: var(--cocoa); cursor: pointer; transition: background .16s, color .16s, border-color .16s; }
+    .hme-quick button:hover { border-color: var(--caramel); background: var(--dough); }
+    .hme-quick button.is-on { border: 1px solid var(--caramel); background: var(--caramel); color: #fffaf2; }
+    .hme-date-hint { font-size: 12.5px; line-height: 1.5; color: var(--soft); }
+    .hme-date-hint:empty { display: none; }
+    .hme-total { padding: 13px 16px; border-radius: 16px; background: var(--dough); font: 800 15px/1.5 Nunito, sans-serif; }
+    .hme-actions { display: grid; grid-template-columns: 1.08fr .92fr; gap: 10px; }
+    .hme-actions .hme-btn { padding-inline: 14px; }
+    .hme-status { font: 700 13.5px/1.55 Nunito, sans-serif; }
+    .hme-status:empty { display: none; }
+    .hme-status.is-ok { padding: 12px 14px; border-radius: 16px; border: 1px solid #c9d6b4; background: #f0f4e6; color: #3c4a22; }
+    .hme-status.is-err { padding: 12px 14px; border-radius: 16px; border: 1px solid #e5b9a4; background: #fbeee6; color: #7c2d12; }
+
+    /* footer */
+    .hme-footer { padding-block: 26px 30px; background: #3c2a1d; color: #fdf3e4; }
+    .hme-foot-in { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 14px 28px; }
+    .hme-foot-brand { display: inline-flex; align-items: center; gap: 10px; font: 700 22px/1 Lora, Georgia, serif; text-decoration: none; color: #fdf3e4; }
+    .hme-foot-brand i { font-style: italic; color: #f0c78f; }
+    .hme-foot-brand .hme-logo { background: #f0c78f; color: #3c2a1d; width: 32px; height: 32px; font-size: 17px; }
+    .hme-foot-note { margin-top: 8px; font-size: 12.5px; line-height: 1.6; color: rgba(253, 243, 228, .68); }
+    .hme-foot-note + .hme-foot-note { margin-top: 2px; }
+    .hme-foot-links { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13px; font-weight: 800; }
+    .hme-foot-links a { color: #fdf3e4; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .hme-foot-links a:hover { color: #f0c78f; }
+
+    /* pay dialog */
+    .hme-pay-dialog { position: fixed; inset: 0; margin: auto; height: fit-content; width: min(92vw, 380px); max-height: 92dvh; overflow: auto; padding: 0; border: 0; border-radius: 28px; background: var(--cream-2); color: var(--cocoa); box-shadow: 0 40px 80px -30px rgba(30, 18, 8, .6); }
+    .hme-pay-dialog::backdrop { background: rgba(30, 20, 12, .56); }
+    .hme-pay-in { display: grid; gap: 10px; justify-items: center; padding: clamp(22px, 3vw, 30px); text-align: center; }
+    .hme-pay-in h3 { font: 700 24px/1.15 Lora, Georgia, serif; }
+    .hme-pay-in img { margin-top: 4px; width: 156px; height: 156px; border-radius: 18px; border: 1px solid var(--line); background: #fff; object-fit: contain; }
+    .hme-pay-sum strong { font: 800 26px/1.2 Nunito, sans-serif; color: var(--caramel-dark); }
+    .hme-pay-note { font-size: 13px; line-height: 1.58; color: var(--soft); }
+    .hme-pay-note strong { color: var(--cocoa); }
+    .hme-pay-in .hme-btn { width: 100%; margin-top: 4px; }
+
+    @media (max-width: 980px) {
+      .hme-nav { display: none; }
+      .hme-hero-in { grid-template-columns: minmax(0, 1fr); }
+      .hme-hero-media { max-width: 620px; }
+      .hme-about-grid, .hme-order-grid { grid-template-columns: minmax(0, 1fr); }
+      .home-lesson { grid-template-columns: minmax(0, 1fr); }
+      .hme-lesson-badge { display: none; }
+    }
+    @media (max-width: 860px) {
+      .hme-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .hme-top-in { min-height: 60px; }
+      .hme-brand { font-size: 20px; }
+      .hme-logo { width: 32px; height: 32px; font-size: 17px; }
+      .hme-top-cta { min-height: 36px; padding: 8px 13px; font-size: 12px; }
+      .hme-hero-in { padding-top: 22px; }
+      .hme-hero-actions .hme-btn { flex: 1 1 100%; }
+      .hme-hero-media { margin: 0 12px 12px 0; }
+      .hme-hero-media::before { top: 10px; left: 10px; right: -12px; bottom: -12px; }
+      .hme-grid { grid-template-columns: minmax(0, 1fr); }
+      .hme-media { aspect-ratio: 4 / 3.1; }
+      .hme-badge-mid { display: none; }
+    }
+    @media (max-width: 480px) {
+      .hme-actions { grid-template-columns: minmax(0, 1fr); }
+      .home-lesson .hme-pick-light { width: 100%; }
+      .hme-sig { align-items: flex-start; }
+    }
+    @media (max-width: 360px) {
+      .hme-hero h1 { font-size: 34px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+  </style>
   <script src="data.js" defer></script>
-  <script src="demos.js" defer></script>
 </head>
 <body class="demo-page theme-home" id="top">
   <a class="skip-link" href="#main">Перейти к содержанию</a>
   <aside data-demo-preview></aside>
-  <header class="d-header">
-    <div class="d-wrap d-header-inner">
-      <a class="d-brand" href="#top"><i data-lucide="cake-slice" aria-hidden="true"></i> Сахар дома</a>
-      <nav class="d-nav" aria-label="Разделы макета">
-        <a href="#sweets">Десерты</a>
-        <a href="#lesson">Мастер-класс</a>
+
+  <header class="hme-top">
+    <div class="hme-wrap hme-top-in">
+      <a class="hme-brand" href="#top"><span class="hme-logo" aria-hidden="true">С</span>Сахар дома<i>.</i></a>
+      <nav class="hme-nav" aria-label="Разделы макета">
+        <a href="#sweets">Витрина</a>
+        <a href="#about">О мастере</a>
+        <a href="#order">Заказ</a>
       </nav>
-      <a class="d-button d-button-quiet" href="#order">Собрать заказ <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+      <a class="hme-btn hme-top-cta" href="#order">Собрать заказ</a>
     </div>
   </header>
-  <main id="main">
 
-    <section class="home-hero">
-      <div class="d-wrap home-hero-inner">
-        <div><p class="d-kicker">Домашняя кондитерская · Бишкек</p>
-          <h1>Повод есть<br>всегда<span>.</span></h1>
-          <p class="d-intro">Маленький торт на двоих, коробка капкейков в подарок или мастер-класс у вас дома.</p>
-          <a class="d-button" href="#sweets">Выбрать десерт <i data-lucide="arrow-down" aria-hidden="true"></i></a>
-        </div>
-        <figure><img src="assets/demos/home.webp" alt="Домашняя ягодная выпечка на столе" fetchpriority="high"></figure>
-      </div>
-    </section>
-    <section class="d-wrap d-section" id="sweets">
-      <div class="d-section-heading"><p class="d-kicker">Десерты на заказ</p><h2>Из домашней духовки</h2><p class="d-intro">Согласуйте начинку и оформление заранее. На приготовление закладываем от двух дней.</p></div>
-      <div class="d-card-grid">          <article class="d-card home-card">
-            <img src="assets/demos/cake-berry.webp" alt="Кусочек ягодного торта со сливочным кремом" loading="lazy" decoding="async">
-            <div class="d-card-body"><p class="d-muted">Торт на двоих · 500 г</p><h3>Ягодный бенто</h3>
-              <div class="d-card-line"><strong>1 700 сом</strong><a class="d-text-link" href="#order" data-pick="Ягодный бенто">Выбрать <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
-            </div>
-          </article>
-          <article class="d-card home-card">
-            <img src="assets/demos/cake-chocolate.webp" alt="Шоколадный торт с кремом" loading="lazy" decoding="async">
-            <div class="d-card-body"><p class="d-muted">Какао-бисквит и крем · 500 г</p><h3>Шоколадный бенто</h3>
-              <div class="d-card-line"><strong>1 900 сом</strong><a class="d-text-link" href="#order" data-pick="Шоколадный бенто">Выбрать <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
-            </div>
-          </article>
-          <article class="d-card home-card">
-            <img src="assets/demos/cake-box.webp" alt="Набор капкейков с кремом" loading="lazy" decoding="async">
-            <div class="d-card-body"><p class="d-muted">Подарочный набор · 6 штук</p><h3>Коробка капкейков</h3>
-              <div class="d-card-line"><strong>2 100 сом</strong><a class="d-text-link" href="#order" data-pick="Коробка капкейков">Выбрать <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
-            </div>
-          </article>
-      </div>
-    </section>
-    <section class="home-order">
-      <div class="d-wrap d-split d-section">
-        <article id="lesson" class="home-lesson">
-          <i data-lucide="chef-hat" aria-hidden="true"></i>
-          <p class="d-kicker">Выезд на дом</p>
-          <h2>Печём капкейки вместе</h2>
-          <p>Привозим ингредиенты и инструменты. За полтора часа участники испекут и украсят шесть капкейков.</p>
-          <strong>2 600 сом · до 4 участников</strong>
-          <a class="d-text-link" href="#order" data-pick="Мастер-класс по капкейкам">Выбрать мастер-класс <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
-        </article>
-        <form class="d-panel d-form" id="order" data-home-order>
-          <div><h3>Соберите заказ</h3><p class="d-muted">Предоплата — 30% от суммы заказа.</p></div>
-          <label class="d-field">Десерт или услуга<select name="item" data-choice><option data-price="1700">Ягодный бенто</option><option data-price="1900">Шоколадный бенто</option><option data-price="2100">Коробка капкейков</option><option data-price="2600" data-service>Мастер-класс по капкейкам</option></select></label>
-          <label class="d-field" data-filling>Начинка<select name="filling"><option>Ваниль и малина</option><option>Шоколад и вишня</option><option>Солёная карамель</option></select></label>
-          <div class="d-fields"><label class="d-field">Дата заказа<input type="date" name="date" data-lead="2" required></label><label class="d-field">Способ предоплаты<select name="payment" ><option>MBank</option><option>О!Деньги</option><option>Элкарт</option><option>единый Finik QR</option></select></label></div>
-          <p class="d-summary" data-home-total aria-live="polite">1 700 сом · предоплата 510 сом</p>
-          <div class="d-actions">
-            <button class="d-button" type="submit">Подготовить WhatsApp <i data-lucide="message-circle" aria-hidden="true"></i></button>
-            <button class="d-button d-button-quiet" type="button" data-payment="510">Предоплата <i data-lucide="qr-code" aria-hidden="true"></i></button>
+  <main id="main">
+    <section class="hme-hero" aria-labelledby="hero-title">
+      <div class="hme-wrap hme-hero-in">
+        <div>
+          <p class="hme-kicker">Домашняя кондитерская · Бишкек</p>
+          <h1 id="hero-title">Повод есть <em>всегда.</em></h1>
+          <p class="hme-hero-lead">Маленький торт на двоих, коробка капкейков в подарок или мастер-класс у вас дома. Пеку сама, на своей кухне, из простых продуктов.</p>
+          <div class="hme-hero-actions">
+            <a class="hme-btn" href="#sweets">Выбрать десерт <span aria-hidden="true">→</span></a>
+            <a class="hme-btn hme-btn-ghost" href="#about">О мастере и подходе</a>
           </div>
-          <p class="d-status" data-status role="status"></p>
-          <a class="d-text-link" href="https://wa.me/79259268297" target="_blank" rel="noopener" data-whatsapp hidden>Открыть WhatsApp студии <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+          <ul class="hme-trust">
+            <li>Сливочное масло и сливки</li>
+            <li>Готовлю под заказ</li>
+            <li>Доставка по Бишкеку</li>
+          </ul>
+        </div>
+        <figure class="hme-hero-media">
+          <img class="hme-hero-photo" src="assets/demos/home.webp" alt="Домашняя ягодная выпечка на столе" width="1440" height="960" fetchpriority="high">
+          <figcaption class="hme-float">
+            <span class="hme-float-dot" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4.4-2.6-7-5.6-7-9.4A4.1 4.1 0 0 1 12 8.6a4.1 4.1 0 0 1 7 3c0 3.8-2.6 6.8-7 9.4z"/></svg>
+            </span>
+            <span><strong>Свежая выпечка</strong><span>под заказ · день в день</span></span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="hme-sweets" id="sweets" aria-labelledby="sweets-title">
+      <div class="hme-wrap">
+        <div class="hme-head">
+          <p class="hme-kicker">Витрина</p>
+          <h2 class="hme-h2" id="sweets-title">Десерты <em>на заказ</em></h2>
+          <p class="hme-lead">Из домашней духовки. Согласуйте начинку и оформление заранее. На приготовление закладываем от двух дней.</p>
+        </div>
+        <div class="d-card-grid hme-grid">
+          <article class="home-card">
+            <div class="hme-media">
+              <img src="assets/demos/cake-berry.webp" alt="Кусочек ягодного торта со сливочным кремом" loading="lazy" decoding="async">
+              <span class="hme-tag">Готовность от 2 дней</span>
+            </div>
+            <div class="d-card-body">
+              <p class="d-muted">Торт на двоих · 500 г</p>
+              <h3>Ягодный бенто</h3>
+              <div class="d-card-line">
+                <strong>1 700 сом</strong>
+                <button type="button" class="hme-pick" data-pick="Ягодный бенто" data-price="1700">Выбрать</button>
+              </div>
+            </div>
+          </article>
+          <article class="home-card">
+            <div class="hme-media">
+              <img src="assets/demos/cake-chocolate.webp" alt="Шоколадный торт с кремом" loading="lazy" decoding="async">
+              <span class="hme-tag">Готовность от 2 дней</span>
+            </div>
+            <div class="d-card-body">
+              <p class="d-muted">Какао-бисквит и крем · 500 г</p>
+              <h3>Шоколадный бенто</h3>
+              <div class="d-card-line">
+                <strong>1 900 сом</strong>
+                <button type="button" class="hme-pick" data-pick="Шоколадный бенто" data-price="1900">Выбрать</button>
+              </div>
+            </div>
+          </article>
+          <article class="home-card">
+            <div class="hme-media">
+              <img src="assets/demos/cake-box.webp" alt="Набор капкейков с кремом" loading="lazy" decoding="async">
+              <span class="hme-tag">Готовность от 2 дней</span>
+            </div>
+            <div class="d-card-body">
+              <p class="d-muted">Подарочный набор · 6 штук</p>
+              <h3>Коробка капкейков</h3>
+              <div class="d-card-line">
+                <strong>2 100 сом</strong>
+                <button type="button" class="hme-pick" data-pick="Коробка капкейков" data-price="2100">Выбрать</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="home-lesson">
+          <div>
+            <p class="hme-kicker">Выезд на дом</p>
+            <h3>Печём капкейки вместе</h3>
+            <p class="home-lesson-desc">Привозим ингредиенты и инструменты. За полтора часа участники испекут и украсят шесть капкейков — и заберут их с собой.</p>
+            <ul class="hme-lesson-steps">
+              <li>Ингредиенты и инструменты — наши</li>
+              <li>Полтора часа на вашей кухне</li>
+              <li>Шесть капкейков с собой у каждого</li>
+            </ul>
+            <div class="hme-lesson-line">
+              <strong>2 600 сом · до 4 участников</strong>
+              <button type="button" class="hme-pick-light" data-pick="Мастер-класс по капкейкам" data-price="2600" data-service>Выбрать мастер-класс</button>
+            </div>
+          </div>
+          <div class="hme-lesson-badge" aria-hidden="true">
+            <span class="hme-badge-big">1,5 часа</span>
+            <span class="hme-badge-sub">на вашей кухне</span>
+            <span class="hme-badge-sep"></span>
+            <span class="hme-badge-mid">6 капкейков</span>
+            <span class="hme-badge-sub">с собой у каждого</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hme-about" id="about" aria-labelledby="about-title">
+      <div class="hme-wrap">
+        <div class="hme-head">
+          <p class="hme-kicker">О мастере и подходе</p>
+          <h2 class="hme-h2" id="about-title">Домашняя кухня <em>без компромиссов</em></h2>
+        </div>
+        <div class="hme-about-grid">
+          <div class="hme-quote-card">
+            <blockquote class="hme-quote">Я пеку так, как пекла бы для своей семьи: только сливочное масло и сливки, без заморозки и лишних добавок.</blockquote>
+            <div class="hme-sig">
+              <span class="hme-ava" aria-hidden="true">А</span>
+              <span class="hme-sig-info">
+                <strong>Айгуль</strong>
+                <span>кондитер «Сахар дома» · Бишкек</span>
+              </span>
+            </div>
+          </div>
+          <div class="hme-principles">
+            <div class="hme-principle">
+              <span class="hme-p-num">01</span>
+              <div>
+                <h3>Только сливочное масло и сливки</h3>
+                <p>Никаких растительных сливок и сухих смесей: бисквит, крем и начинка — из простых продуктов, которые вы знаете.</p>
+              </div>
+            </div>
+            <div class="hme-principle">
+              <span class="hme-p-num">02</span>
+              <div>
+                <h3>Готовлю под заказ, без заморозки</h3>
+                <p>Десерт собираю к вашей дате за пару дней и не держу на витрине. Поэтому вкус — как из духовки.</p>
+              </div>
+            </div>
+            <div class="hme-principle">
+              <span class="hme-p-num">03</span>
+              <div>
+                <h3>Личная встреча или бережная доставка</h3>
+                <p>Заказ можно забрать на дому или договориться о доставке по Бишкеку — упакую так, чтобы довезти красивым.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hme-order" id="order" aria-labelledby="order-title">
+      <div class="hme-wrap hme-order-grid">
+        <div>
+          <p class="hme-kicker">Заказ</p>
+          <h2 class="hme-h2" id="order-title">Соберём <em>ваш заказ</em></h2>
+          <p class="hme-lead">Выберите десерт, дату готовности и способ оплаты — остальное я согласую с вами лично.</p>
+          <ol class="hme-steps">
+            <li>
+              <span class="hme-step-n">1</span>
+              <div><strong>Выбираете десерт</strong><p>Бенто, коробка капкейков или мастер-класс у вас дома.</p></div>
+            </li>
+            <li>
+              <span class="hme-step-n">2</span>
+              <div><strong>Называете дату готовности</strong><p>На приготовление нужно от двух дней, мастер-класс — от трёх. Календарь подскажет ближайшую дату.</p></div>
+            </li>
+            <li>
+              <span class="hme-step-n">3</span>
+              <div><strong>Вносите предоплату 30%</strong><p>Онлайн: MBank, О!Деньги, Элкарт или единый Finik QR.</p></div>
+            </li>
+            <li>
+              <span class="hme-step-n">4</span>
+              <div><strong>Забираете заказ</strong><p>Самовывоз или доставка по Бишкеку — по договорённости.</p></div>
+            </li>
+          </ol>
+          <div class="hme-paynote">
+            <strong>Оплата онлайн</strong>
+            <p><b>MBank, О!Деньги, Элкарт и единый Finik QR</b> — предоплата 30% закрепляет дату, остаток при получении.</p>
+          </div>
+        </div>
+
+        <form class="hme-form" id="order-form" data-home-order novalidate>
+          <div class="hme-form-head">
+            <h3>Быстрый заказ</h3>
+            <p>Заполните три поля — итог и предоплата посчитаются сами.</p>
+          </div>
+          <div class="hme-field">
+            <label for="hme-item">Десерт или услуга</label>
+            <select id="hme-item" name="item">
+              <option data-price="1700" selected>Ягодный бенто</option>
+              <option data-price="1900">Шоколадный бенто</option>
+              <option data-price="2100">Коробка капкейков</option>
+              <option data-price="2600" data-service>Мастер-класс по капкейкам</option>
+            </select>
+          </div>
+          <div class="hme-field" data-filling>
+            <label for="hme-filling">Начинка</label>
+            <select id="hme-filling" name="filling">
+              <option selected>Ваниль и малина</option>
+              <option>Шоколад и вишня</option>
+              <option>Солёная карамель</option>
+            </select>
+          </div>
+          <div class="hme-field">
+            <label for="hme-date">Дата готовности</label>
+            <input id="hme-date" type="date" name="date" required>
+            <p class="hme-date-hint" data-date-hint></p>
+          </div>
+          <div class="hme-quick" role="group" aria-label="Быстрый выбор даты">
+            <button type="button" data-quick="2">Через 2 дня</button>
+            <button type="button" data-quick="3">Через 3 дня</button>
+            <button type="button" data-quick="7">Через неделю</button>
+          </div>
+          <div class="hme-field">
+            <label for="hme-payment">Оплата</label>
+            <select id="hme-payment" name="payment">
+              <option>MBank</option>
+              <option>О!Деньги</option>
+              <option>Элкарт</option>
+              <option selected>единый Finik QR</option>
+            </select>
+          </div>
+          <p class="hme-total" data-home-total aria-live="polite"></p>
+          <div class="hme-actions">
+            <button type="submit" class="hme-btn">Оформить заказ</button>
+            <button type="button" class="hme-btn hme-btn-soft" data-pay-open>Предоплата · 510 сом</button>
+          </div>
+          <p class="hme-status" data-status role="status"></p>
         </form>
       </div>
     </section>
   </main>
-  <footer class="d-footer">
-    <div class="d-wrap d-footer-inner">
-      <div><a class="d-brand" href="#top"><i data-lucide="cake-slice" aria-hidden="true"></i> Сахар дома</a><p>Бенто-торты, капкейки и домашние мастер-классы</p></div>
-      <div class="d-footer-links"><a href="https://unsplash.com/">Фото с Unsplash</a><a href="solutions.html">Все макеты студии <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+
+  <footer class="hme-footer">
+    <div class="hme-wrap hme-foot-in">
+      <div>
+        <a class="hme-foot-brand" href="#top"><span class="hme-logo" aria-hidden="true">С</span>Сахар дома<i>.</i></a>
+        <p class="hme-foot-note">Бенто-торты, капкейки и домашние мастер-классы · Бишкек</p>
+        <p class="hme-foot-note">Онлайн-оплата: MBank, О!Деньги, Элкарт и единый Finik QR</p>
+      </div>
+      <div class="hme-foot-links">
+        <a href="https://unsplash.com/">Фото с Unsplash</a>
+        <a href="solutions.html">Все макеты студии <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </footer>
+
+  <dialog class="hme-pay-dialog" id="home-pay" aria-labelledby="hme-pay-title">
+    <div class="hme-pay-in">
+      <p class="hme-kicker">Демо-оплата</p>
+      <h3 id="hme-pay-title">Предоплата 30%</h3>
+      <img src="assets/demos/demo-qr.png" alt="QR-код для оплаты" width="156" height="156" loading="lazy">
+      <p class="hme-pay-sum"><strong data-pay-sum>510 сом</strong></p>
+      <p class="hme-pay-note">Способ оплаты: <strong data-pay-method>MBank</strong>. После оплаты дата готовности закрепляется за вами.</p>
+      <button type="button" class="hme-btn" data-pay-close>Понятно</button>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      function setDpH() {
+        var bar = document.querySelector(".demo-preview");
+        document.documentElement.style.setProperty("--dp-h", (bar ? bar.offsetHeight : 0) + "px");
+      }
+      function fmt(n) {
+        n = Math.round(Number(n) || 0);
+        return (typeof somFormat !== "undefined" ? somFormat.format(n) : String(n)) + " сом";
+      }
+      var LEADS = { "Ягодный бенто": 2, "Шоколадный бенто": 2, "Коробка капкейков": 2, "Мастер-класс по капкейкам": 3 };
+      function iso(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+      function addDays(d, n) { var x = new Date(d.getTime()); x.setDate(x.getDate() + n); return x; }
+      function parseDate(v) { var t = new Date(v + "T00:00:00"); return isNaN(t.getTime()) ? null : t; }
+      function fmtDay(v) {
+        var t = parseDate(v);
+        return t ? t.toLocaleDateString("ru-RU", { day: "numeric", month: "long" }) : "";
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        setDpH();
+        window.addEventListener("resize", function () { setDpH(); setTimeout(setDpH, 120); });
+        window.addEventListener("load", setDpH);
+        if (window.ResizeObserver) { var dpBar = document.querySelector(".demo-preview"); if (dpBar) new ResizeObserver(setDpH).observe(dpBar); }
+
+        var form = document.querySelector("[data-home-order]");
+        if (!form) return;
+        var itemSel = form.querySelector('select[name="item"]');
+        var fillWrap = form.querySelector("[data-filling]");
+        var fillSel = form.querySelector('select[name="filling"]');
+        var dateInp = form.querySelector('input[name="date"]');
+        var dateHint = form.querySelector("[data-date-hint]");
+        var paySel = form.querySelector('select[name="payment"]');
+        var totalEl = form.querySelector("[data-home-total]");
+        var payBtn = form.querySelector("[data-pay-open]");
+        var status = form.querySelector("[data-status]");
+        var quickBtns = form.querySelectorAll("[data-quick]");
+        var orderSec = document.getElementById("order");
+        var dlg = document.getElementById("home-pay");
+        var paySum = dlg ? dlg.querySelector("[data-pay-sum]") : null;
+        var payMethod = dlg ? dlg.querySelector("[data-pay-method]") : null;
+
+        function curOption() {
+          var o = itemSel.options[itemSel.selectedIndex];
+          return o ? { name: o.textContent.trim(), price: Number(o.dataset.price) || 0, service: o.hasAttribute("data-service") } : { name: "", price: 0, service: false };
+        }
+        function leadFor(name) { return LEADS[name] || 2; }
+        function quote() {
+          var o = curOption();
+          var prepay = Math.round(o.price * 0.3 / 10) * 10;
+          return { name: o.name, price: o.price, service: o.service, prepay: prepay };
+        }
+        function minDateFor(name) {
+          var t = new Date(); t.setHours(0, 0, 0, 0);
+          return addDays(t, leadFor(name));
+        }
+        function markQuick(active) {
+          quickBtns.forEach(function (b) { b.classList.toggle("is-on", b === active); });
+        }
+        function sync() {
+          var q = quote();
+          var lead = leadFor(q.name);
+          var min = minDateFor(q.name);
+          var minIso = iso(min);
+          if (fillWrap) fillWrap.hidden = q.service;
+          dateInp.min = minIso;
+          if (!dateInp.value || dateInp.value < minIso) dateInp.value = minIso;
+          if (dateHint) {
+            dateHint.textContent = q.service
+              ? "Мастер-класс готовим от " + lead + " дней. Ближайшая дата — " + fmtDay(minIso) + "."
+              : "На приготовление нужно от " + lead + " дней. Ближайшая дата — " + fmtDay(minIso) + ".";
+          }
+          if (totalEl) totalEl.textContent = fmt(q.price) + " · предоплата " + fmt(q.prepay);
+          if (payBtn) payBtn.textContent = "Предоплата · " + fmt(q.prepay);
+        }
+
+        itemSel.addEventListener("change", function () { markQuick(null); sync(); });
+        dateInp.addEventListener("change", function () { markQuick(null); });
+        quickBtns.forEach(function (b) {
+          b.addEventListener("click", function () {
+            var q = quote();
+            var base = new Date(); base.setHours(0, 0, 0, 0);
+            var want = addDays(base, parseInt(b.getAttribute("data-quick"), 10) || 2);
+            var min = minDateFor(q.name);
+            dateInp.value = iso(want < min ? min : want);
+            markQuick(b);
+          });
+        });
+
+        function openPay() {
+          var q = quote();
+          if (paySum) paySum.textContent = fmt(q.prepay);
+          if (payMethod && paySel) payMethod.textContent = paySel.value;
+          if (!dlg) return;
+          if (typeof dlg.showModal === "function") { try { dlg.showModal(); return; } catch (err) {} }
+          dlg.setAttribute("open", "");
+        }
+        function closePay() {
+          if (!dlg) return;
+          if (typeof dlg.close === "function") { try { dlg.close(); return; } catch (err) {} }
+          dlg.removeAttribute("open");
+        }
+        if (payBtn) payBtn.addEventListener("click", openPay);
+        if (dlg) {
+          dlg.addEventListener("click", function (e) { if (e.target === dlg) closePay(); });
+          var payClose = dlg.querySelector("[data-pay-close]");
+          if (payClose) payClose.addEventListener("click", closePay);
+        }
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          status.classList.remove("is-ok", "is-err");
+          var q = quote();
+          var lead = leadFor(q.name);
+          var minIso = iso(minDateFor(q.name));
+          if (!dateInp.value) {
+            status.textContent = "Укажите дату готовности.";
+            status.classList.add("is-err");
+            dateInp.focus();
+            return;
+          }
+          if (dateInp.value < minIso) {
+            status.textContent = "На приготовление нужно не меньше " + lead + " дней — выберите дату не раньше " + fmtDay(minIso) + ".";
+            status.classList.add("is-err");
+            dateInp.focus();
+            return;
+          }
+          var fill = !q.service && fillSel ? " · начинка «" + fillSel.value + "»" : "";
+          status.textContent = "Демо-заказ оформлен: " + q.name + fill + " · готовность " + fmtDay(dateInp.value) + " · " + fmt(q.price) + " · предоплата 30% — " + fmt(q.prepay) + " · оплата — " + paySel.value + ". Я напишу вам в WhatsApp для подтверждения.";
+          status.classList.add("is-ok");
+        });
+
+        var sweets = document.getElementById("sweets");
+        if (sweets) {
+          sweets.addEventListener("click", function (e) {
+            var pick = e.target.closest("[data-pick]");
+            if (!pick) return;
+            var name = pick.getAttribute("data-pick") || "";
+            var opt = null;
+            Array.prototype.forEach.call(itemSel.options, function (o) {
+              if (o.textContent.trim() === name) opt = o;
+            });
+            if (!opt) {
+              opt = document.createElement("option");
+              opt.textContent = name;
+              opt.dataset.price = pick.getAttribute("data-price") || "0";
+              if (pick.hasAttribute("data-service")) opt.setAttribute("data-service", "");
+              itemSel.appendChild(opt);
+            }
+            itemSel.value = name;
+            markQuick(null);
+            sync();
+            if (orderSec && orderSec.scrollIntoView) orderSec.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        }
+
+        sync();
+      });
+    })();
+  </script>
   <script src="admin.js"></script>
 </body>
 </html>
