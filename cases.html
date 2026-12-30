@@ -105,11 +105,49 @@
       .platform-order { padding: 20px; }
     }
 
-    .case-compare { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-bottom: 1px solid var(--line); background: #17181d; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+    .case-compare { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-bottom: 1px solid var(--line); background: #17181d; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; container-type: inline-size; }
     .case-compare:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
     .cmp-pane { position: absolute; inset: 0; }
     .cmp-pane img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
-    .cmp-before img { filter: grayscale(1) brightness(0.58) contrast(0.92); }
+    .cmp-before { background: #101115; }
+    .chaos { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(120% 110% at 0% 0%, #1e2029 0%, #131419 55%, #0b0c10 100%); color: #c5c7ce; font-family: "Manrope", system-ui, sans-serif; pointer-events: none; }
+    .chaos::before { content: ""; position: absolute; inset: 0; background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.028) 0 1px, transparent 1px 9px); }
+    .chaos-chat { position: absolute; left: 4.2%; top: 16.5%; width: 51%; height: 73.5%; display: flex; flex-direction: column; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.09); border-radius: clamp(8px, 1.9cqw, 14px); background: #171920; box-shadow: 0 2.4cqw 5cqw rgba(0, 0, 0, 0.5); }
+    .chaos-head { display: flex; align-items: center; gap: clamp(5px, 1cqw, 8px); flex: none; padding: clamp(4px, 0.9cqw, 7px) clamp(6px, 1.2cqw, 10px); border-bottom: 1px solid rgba(255, 255, 255, 0.07); background: rgba(255, 255, 255, 0.03); }
+    .chaos-ava { display: grid; place-items: center; flex: none; width: clamp(16px, 3.1cqw, 24px); height: clamp(16px, 3.1cqw, 24px); border-radius: 50%; background: linear-gradient(135deg, #9a9eaa, #575b66); color: #101115; font: 800 clamp(7px, 1.3cqw, 10px)/1 "Manrope", system-ui, sans-serif; }
+    .chaos-who { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }
+    .chaos-who b { overflow: hidden; color: #e7e8ec; font-size: clamp(9.5px, 1.72cqw, 12px); font-weight: 700; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
+    .chaos-who i { overflow: hidden; color: #7e828d; font: 500 clamp(6.8px, 1.1cqw, 8.4px)/1.25 "JetBrains Mono", monospace; font-style: normal; letter-spacing: 0.02em; text-overflow: ellipsis; white-space: nowrap; }
+    .chaos-head time { flex: none; color: #7e828d; font: 500 clamp(6.8px, 1.1cqw, 8.4px)/1 "JetBrains Mono", monospace; }
+    .chaos-body { display: flex; flex-direction: column; gap: clamp(3px, 0.78cqw, 5.5px); flex: 1; min-height: 0; padding: clamp(5px, 1cqw, 8px); overflow: hidden; }
+    .chaos-msg { align-self: flex-start; max-width: 86%; padding: clamp(3px, 0.55cqw, 4.5px) clamp(6px, 1.15cqw, 9px) clamp(2px, 0.32cqw, 3px); border-radius: clamp(7px, 1.4cqw, 11px) clamp(7px, 1.4cqw, 11px) clamp(7px, 1.4cqw, 11px) 3px; background: #252831; color: #c9ccd4; }
+    .chaos-msg p { font-size: clamp(8.6px, 1.66cqw, 11.2px); font-weight: 500; line-height: 1.27; }
+    .chaos-msg time { display: block; margin-top: 1px; color: #7e828d; font: 500 clamp(6.5px, 1.02cqw, 7.8px)/1.15 "JetBrains Mono", monospace; letter-spacing: 0.02em; text-align: right; }
+    .chaos-msg.is-out { align-self: flex-end; border-radius: clamp(7px, 1.4cqw, 11px) clamp(7px, 1.4cqw, 11px) 3px clamp(7px, 1.4cqw, 11px); background: rgba(255, 255, 255, 0.075); color: #dfe1e6; }
+    .chaos-msg.is-lost { border: 1px dashed rgba(255, 122, 102, 0.55); background: rgba(255, 110, 90, 0.09); color: #f0cfc9; }
+    .chaos-msg.is-lost time { color: #ff9382; }
+    .chaos-sys { align-self: center; padding: 2px clamp(6px, 1.1cqw, 9px); border-radius: 999px; background: rgba(255, 110, 90, 0.14); color: #ff9c8a; font: 600 clamp(6.5px, 1.06cqw, 8px)/1.5 "JetBrains Mono", monospace; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; }
+    .chaos-note { position: absolute; left: var(--x); top: var(--y); transform: rotate(var(--r, 0deg)); padding: clamp(4px, 0.7cqw, 5.5px) clamp(6px, 1.05cqw, 8.5px); border: 1px solid rgba(255, 255, 255, 0.13); border-radius: clamp(4px, 0.9cqw, 7px); background: #1b1d24; color: #b3b6bf; font-size: clamp(8.4px, 1.5cqw, 10px); font-weight: 600; line-height: 1.25; white-space: nowrap; box-shadow: 0 1cqw 2.4cqw rgba(0, 0, 0, 0.45); }
+    .chaos-note s { color: #8a8d97; text-decoration-color: rgba(255, 122, 102, 0.7); }
+    .chaos-note.is-price { border-color: rgba(212, 175, 55, 0.34); background: rgba(212, 175, 55, 0.09); color: #d9c48c; }
+    .chaos-note.is-lost { border: 1px dashed rgba(255, 122, 102, 0.6); background: rgba(255, 110, 90, 0.12); color: #ff9f8d; font: 700 clamp(7.5px, 1.3cqw, 9px)/1.3 "JetBrains Mono", monospace; letter-spacing: 0.05em; text-transform: uppercase; }
+    @container (max-width: 560px) {
+      .chaos-msg.is-opt, .chaos-note.is-opt, .chaos-sys.is-opt { display: none; }
+      .chaos-chat { top: 15%; height: auto; max-height: 76%; }
+      .chaos-head { padding: 4px 6px; }
+      .chaos-body { gap: 2px; padding: 4px 5px; }
+      .chaos-msg { padding: 2px 5px 1px; }
+      .chaos-msg time { margin-top: 0; }
+    }
+    @container (max-width: 340px) {
+      .chaos-who i { display: none; }
+      .chaos-body { gap: 2px; padding: 3px 4px; }
+      .chaos-msg { padding: 2px 4px 1px; }
+      .chaos-msg p { font-size: 8.2px; line-height: 1.2; }
+      .chaos-msg time { font-size: 6.2px; }
+      .chaos-note { padding: 3px 5px; font-size: 7.8px; }
+      .chaos-note.is-lost { font-size: 7px; }
+    }
     .cmp-after { clip-path: inset(0 0 0 var(--pos, 55%)); }
     .cmp-tag { position: absolute; top: 12px; z-index: 2; display: inline-flex; align-items: center; min-height: 24px; padding: 0 9px; border-radius: 999px; font: 600 9.5px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; backdrop-filter: blur(6px); pointer-events: none; }
     .cmp-tag-before { left: 12px; border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(9, 10, 13, 0.72); color: #c9cbd1; }
@@ -186,7 +224,26 @@
             </header>
             <div class="case-compare" data-compare role="slider" tabindex="0" aria-label="Сравнение «Было» и «Стало»: FORMA" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55" style="--pos:55%">
               <div class="cmp-pane cmp-before">
-                <img src="assets/demos/beauty-card.webp" alt="" width="720" height="480" loading="lazy" decoding="async">
+                <div class="chaos" aria-hidden="true">
+                  <div class="chaos-chat">
+                    <div class="chaos-head">
+                      <span class="chaos-ava">F</span>
+                      <span class="chaos-who"><b>Direct · @forma.bishkek</b><i>администратор · вручную</i></span>
+                      <time>13:31</time>
+                    </div>
+                    <div class="chaos-body">
+                      <div class="chaos-msg"><p>Здравствуйте! Хочу на маникюр в субботу</p><time>10:02</time></div>
+                      <div class="chaos-msg is-opt"><p>Есть окна?</p><time>11:15</time></div>
+                      <div class="chaos-msg is-opt"><p>Алло?</p><time>12:07</time></div>
+                      <div class="chaos-msg is-out"><p>Добрый день! К какому мастеру?</p><time>13:20</time></div>
+                      <div class="chaos-msg is-out is-opt"><p>Предоплата 500 сом переводом, без неё не бронирую</p><time>13:21</time></div>
+                      <div class="chaos-msg is-lost"><p>Уже неактуально, записалась в другой салон</p><time>13:31 · клиент ушёл</time></div>
+                    </div>
+                  </div>
+                  <span class="chaos-note is-price" style="--x:59%;--y:13%;--r:-4deg">прайс: <s>800</s> или 1 200?</span>
+                  <span class="chaos-note" style="--x:63%;--y:44%;--r:2.5deg">предоплата: на карту?</span>
+                  <span class="chaos-note is-lost" style="--x:57%;--y:71%;--r:-2deg">отмена за 2 часа</span>
+                </div>
                 <span class="cmp-tag cmp-tag-before">Было</span>
               </div>
               <div class="cmp-pane cmp-after" aria-hidden="true">
@@ -226,7 +283,25 @@
             </header>
             <div class="case-compare" data-compare role="slider" tabindex="0" aria-label="Сравнение «Было» и «Стало»: Сахар дома" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55" style="--pos:55%">
               <div class="cmp-pane cmp-before">
-                <img src="assets/demos/home-card.webp" alt="" width="720" height="480" loading="lazy" decoding="async">
+                <div class="chaos" aria-hidden="true">
+                  <div class="chaos-chat">
+                    <div class="chaos-head">
+                      <span class="chaos-ava">С</span>
+                      <span class="chaos-who"><b>WhatsApp · Сахар дома</b><i>заказы в личных сообщениях</i></span>
+                      <time>18:05</time>
+                    </div>
+                    <div class="chaos-body">
+                      <div class="chaos-msg"><p>Здравствуйте! Бенто с малиной на 12-е можно?</p><time>09:14</time></div>
+                      <div class="chaos-msg is-opt"><p>А предоплата сколько?</p><time>09:15</time></div>
+                      <div class="chaos-msg is-opt"><p>Или лучше шоколадный…</p><time>09:26</time></div>
+                      <div class="chaos-msg is-out"><p>Начинка какая? И на когда?</p><time>12:40</time></div>
+                      <div class="chaos-msg is-lost"><p>Вы тут? Заказ нужен завтра</p><time>18:05 · без ответа</time></div>
+                    </div>
+                  </div>
+                  <span class="chaos-note is-price" style="--x:58%;--y:15%;--r:3deg">1 700? 1 900? 2 100?</span>
+                  <span class="chaos-note" style="--x:63%;--y:43%;--r:-2.5deg">начинка: какая?</span>
+                  <span class="chaos-note is-lost" style="--x:57%;--y:70%;--r:2deg">заказ потерян</span>
+                </div>
                 <span class="cmp-tag cmp-tag-before">Было</span>
               </div>
               <div class="cmp-pane cmp-after" aria-hidden="true">
@@ -266,7 +341,25 @@
             </header>
             <div class="case-compare" data-compare role="slider" tabindex="0" aria-label="Сравнение «Было» и «Стало»: Белая линия" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55" style="--pos:55%">
               <div class="cmp-pane cmp-before">
-                <img src="assets/demos/dental-card.webp" alt="" width="720" height="480" loading="lazy" decoding="async">
+                <div class="chaos" aria-hidden="true">
+                  <div class="chaos-chat">
+                    <div class="chaos-head">
+                      <span class="chaos-ava">Б</span>
+                      <span class="chaos-who"><b>WhatsApp · Белая линия</b><i>администратор на телефоне</i></span>
+                      <time>11:48</time>
+                    </div>
+                    <div class="chaos-body">
+                      <div class="chaos-msg"><p>Сколько стоит лечение кариеса?</p><time>09:41</time></div>
+                      <div class="chaos-msg is-opt"><p>А удаление зуба?</p><time>09:42</time></div>
+                      <div class="chaos-sys is-opt">пропущенные звонки · 4</div>
+                      <div class="chaos-msg is-out"><p>Цена зависит от многих факторов…</p><time>11:05</time></div>
+                      <div class="chaos-msg is-lost"><p>Так сколько всё-таки стоит?</p><time>11:48 · без ответа</time></div>
+                    </div>
+                  </div>
+                  <span class="chaos-note is-price" style="--x:60%;--y:12%;--r:-3deg">прайс: файл (2).pdf</span>
+                  <span class="chaos-note" style="--x:64%;--y:45%;--r:2deg">к какому врачу?</span>
+                  <span class="chaos-note is-lost" style="--x:57%;--y:72%;--r:-2deg">пациент не записался</span>
+                </div>
                 <span class="cmp-tag cmp-tag-before">Было</span>
               </div>
               <div class="cmp-pane cmp-after" aria-hidden="true">
@@ -306,7 +399,26 @@
             </header>
             <div class="case-compare" data-compare role="slider" tabindex="0" aria-label="Сравнение «Было» и «Стало»: Полка" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55" style="--pos:55%">
               <div class="cmp-pane cmp-before">
-                <img src="assets/demos/shop-card.webp" alt="" width="720" height="480" loading="lazy" decoding="async">
+                <div class="chaos" aria-hidden="true">
+                  <div class="chaos-chat">
+                    <div class="chaos-head">
+                      <span class="chaos-ava">П</span>
+                      <span class="chaos-who"><b>Direct · @polka.shop</b><i>наличие уточняем у склада</i></span>
+                      <time>17:40</time>
+                    </div>
+                    <div class="chaos-body">
+                      <div class="chaos-msg"><p>Здравствуйте, платье размера M есть?</p><time>12:02</time></div>
+                      <div class="chaos-msg is-opt"><p>А в другом цвете?</p><time>12:08</time></div>
+                      <div class="chaos-msg is-opt"><p>А доставка сколько?</p><time>12:20</time></div>
+                      <div class="chaos-msg is-out"><p>Сейчас уточню у склада…</p><time>14:10</time></div>
+                      <div class="chaos-msg is-out is-opt"><p>Склад пока не ответил</p><time>16:05</time></div>
+                      <div class="chaos-msg is-lost"><p>Ну так что, оформляем?</p><time>17:40 · без ответа</time></div>
+                    </div>
+                  </div>
+                  <span class="chaos-note is-price" style="--x:58%;--y:14%;--r:-4deg">наличие: M? L? XL?</span>
+                  <span class="chaos-note" style="--x:63%;--y:43%;--r:3deg">доставка: сколько?</span>
+                  <span class="chaos-note is-lost" style="--x:58%;--y:70%;--r:-1.5deg">оформление прервано</span>
+                </div>
                 <span class="cmp-tag cmp-tag-before">Было</span>
               </div>
               <div class="cmp-pane cmp-after" aria-hidden="true">
@@ -346,7 +458,25 @@
             </header>
             <div class="case-compare" data-compare role="slider" tabindex="0" aria-label="Сравнение «Было» и «Стало»: Школа практики" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55" style="--pos:55%">
               <div class="cmp-pane cmp-before">
-                <img src="assets/demos/courses-card.webp" alt="" width="720" height="480" loading="lazy" decoding="async">
+                <div class="chaos" aria-hidden="true">
+                  <div class="chaos-chat">
+                    <div class="chaos-head">
+                      <span class="chaos-ava">Ш</span>
+                      <span class="chaos-who"><b>Direct · @shkola.praktiki</b><i>заявки и чеки вручную</i></span>
+                      <time>15:42</time>
+                    </div>
+                    <div class="chaos-body">
+                      <div class="chaos-msg"><p>Когда старт следующего потока?</p><time>10:11</time></div>
+                      <div class="chaos-msg is-opt"><p>В посте 9 800, а тут 12 000 — какая цена?</p><time>10:13</time></div>
+                      <div class="chaos-msg is-out"><p>Скиньте чек перевода, сверю вручную</p><time>15:30</time></div>
+                      <div class="chaos-sys is-opt">оплата без подтверждения · 2 дня</div>
+                      <div class="chaos-msg is-lost"><p>Я перевела, место за мной?</p><time>15:42 · без ответа</time></div>
+                    </div>
+                  </div>
+                  <span class="chaos-note is-price" style="--x:59%;--y:15%;--r:2.5deg">9 800? 12 000? 14 700?</span>
+                  <span class="chaos-note" style="--x:64%;--y:46%;--r:-2deg">старт потока: ?</span>
+                  <span class="chaos-note is-lost" style="--x:57%;--y:71%;--r:2deg">чек без подтверждения</span>
+                </div>
                 <span class="cmp-tag cmp-tag-before">Было</span>
               </div>
               <div class="cmp-pane cmp-after" aria-hidden="true">
@@ -386,7 +516,25 @@
             </header>
             <div class="case-compare" data-compare role="slider" tabindex="0" aria-label="Сравнение «Было» и «Стало»: Выше гор" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55" style="--pos:55%">
               <div class="cmp-pane cmp-before">
-                <img src="assets/demos/travel-card.webp" alt="" width="720" height="480" loading="lazy" decoding="async">
+                <div class="chaos" aria-hidden="true">
+                  <div class="chaos-chat">
+                    <div class="chaos-head">
+                      <span class="chaos-ava">В</span>
+                      <span class="chaos-who"><b>Direct · @vyshe.gor</b><i>менеджер · вручную</i></span>
+                      <time>16:15</time>
+                    </div>
+                    <div class="chaos-body">
+                      <div class="chaos-msg"><p>Здравствуйте! Есть места на Иссык-Куль 5–7?</p><time>08:50</time></div>
+                      <div class="chaos-msg is-opt"><p>И кроссовер 4×4 свободен?</p><time>08:52</time></div>
+                      <div class="chaos-msg is-out"><p>Уточню у гида и перезвоню</p><time>11:30</time></div>
+                      <div class="chaos-msg is-out is-opt"><p>Свободные места пока не знаю</p><time>12:10</time></div>
+                      <div class="chaos-msg is-lost"><p>Так берёте нас?</p><time>16:15 · без ответа</time></div>
+                    </div>
+                  </div>
+                  <span class="chaos-note is-price" style="--x:59%;--y:13%;--r:3deg">аренда: 5 200? 6 000?</span>
+                  <span class="chaos-note" style="--x:62%;--y:45%;--r:-3deg">маршрут: в 3 каналах</span>
+                  <span class="chaos-note is-lost" style="--x:58%;--y:70%;--r:-2deg">места не уточнены</span>
+                </div>
                 <span class="cmp-tag cmp-tag-before">Было</span>
               </div>
               <div class="cmp-pane cmp-after" aria-hidden="true">
