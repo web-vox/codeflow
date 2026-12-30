@@ -10,7 +10,7 @@ const demos = [
     href: "demo-beauty.html",
     photo: "assets/demos/beauty.webp",
     photoAlt: "Рука с тёмным маникюром",
-    price: 29000,
+    price: 9500,
     summary: "Услуги, мастера и онлайн-запись с предоплатой.",
     pain: "Администратор отвечает на одни и те же вопросы, а отмены в последний момент оставляют окна в расписании.",
     features: ["Прайс услуг и портфолио мастеров", "Выбор мастера, даты и времени", "Предоплата при записи"],
@@ -23,7 +23,7 @@ const demos = [
     href: "demo-home.html",
     photo: "assets/demos/home.webp",
     photoAlt: "Ягодная выпечка на светлом столе",
-    price: 34000,
+    price: 4500,
     summary: "Бенто-торты, подарочные наборы и домашние мастер-классы.",
     pain: "В переписке трудно согласовать начинку, дату и предоплату, особенно когда заказов несколько.",
     features: ["Витрина десертов и домашних услуг", "Выбор начинки и даты", "Предоплата и заказ в WhatsApp"],
@@ -36,7 +36,7 @@ const demos = [
     href: "demo-dental.html",
     photo: "assets/demos/dental.webp",
     photoAlt: "Светлый стоматологический кабинет",
-    price: 39000,
+    price: 9500,
     summary: "Каталог процедур, профили врачей и запись на приём.",
     pain: "Пациенту сложно найти стоимость, выбрать врача и записаться за один визит на сайт.",
     features: ["Страницы процедур с ценами", "Профили специалистов", "Запись и предоплата первичного приёма"],
@@ -49,7 +49,7 @@ const demos = [
     href: "demo-shop.html",
     photo: "assets/demos/shop.webp",
     photoAlt: "Торговый зал с одеждой на стойках",
-    price: 49000,
+    price: 14500,
     summary: "Каталог товаров, корзина, доставка и онлайн-оплата.",
     pain: "Остатки, варианты и доставку приходится уточнять вручную, а оформление заказа прерывается на переписке.",
     features: ["Каталог с фильтрами и вариантами товаров", "Корзина и выбор способа доставки", "Оплата заказа и экран подтверждения"],
@@ -62,7 +62,7 @@ const demos = [
     href: "demo-courses.html",
     photo: "assets/demos/courses.webp",
     photoAlt: "Участники занятия работают за ноутбуками",
-    price: 35000,
+    price: 9500,
     summary: "Программы, расписание потоков и оплата обучения.",
     pain: "Ученики теряют программу и даты старта, а координатор вручную проверяет заявки и переводы.",
     features: ["Программа, преподаватели и тарифы", "Календарь наборов и бронь места", "Оплата курса по выбранному тарифу"],
@@ -75,7 +75,7 @@ const demos = [
     href: "demo-build.html",
     photo: "assets/demos/build.webp",
     photoAlt: "Гостиная с деревянными панелями и панорамными окнами",
-    price: 42000,
+    price: 9500,
     summary: "Разделы услуг, портфолио и заявки на смету.",
     pain: "Запросы приходят без площади, сроков и данных об объекте. Подготовка сметы начинается с переписки.",
     features: ["Портфолио ремонта и столярных работ", "Калькулятор сметы по площади", "Заявка на выезд замерщика"],
@@ -88,7 +88,7 @@ const demos = [
     href: "demo-travel.html",
     photo: "assets/demos/travel.webp",
     photoAlt: "Горная долина с хвойным лесом",
-    price: 45000,
+    price: 14500,
     summary: "Маршруты по Кыргызстану, автопрокат и бронирование по датам.",
     pain: "Отзывы, программа и даты разнесены по разным каналам, а наличие мест приходится уточнять у менеджера.",
     features: ["Витрина маршрутов, автопарка и СТО", "Выбор даты поездки и числа участников", "Расчёт аренды и бронирование"],
@@ -101,7 +101,7 @@ const demos = [
     href: "demo-cafe.html",
     photo: "assets/demos/cafe.webp",
     photoAlt: "Интерьер кафе с деревянной мебелью",
-    price: 32000,
+    price: 4500,
     summary: "Слайд-меню, корзина и быстрый заказ на вынос или с доставкой.",
     pain: "Данные в бумажном меню устаревают, а брони и предзаказы теряются между звонками.",
     features: ["Меню напитков и блюд", "Корзина с подсчётом суммы", "Быстрый заказ с выбором получения"],
@@ -138,12 +138,14 @@ function demoCard(demo, detailed = false) {
   return `
     <article class="demo-card" data-category="${demo.category}">
       <div class="demo-image">
-        <img src="${demo.photo.replace(".webp", "-card.webp")}" width="720" height="480"
-          alt="${demo.photoAlt}" loading="lazy" decoding="async">
+        <a class="demo-image-link" href="${demo.href}" aria-label="Открыть живой макет — ${demo.name}" tabindex="-1">
+          <img src="${demo.photo.replace(".webp", "-card.webp")}" width="720" height="480"
+            alt="${demo.photoAlt}" loading="lazy" decoding="async">
+        </a>
       </div>
       <div class="demo-text">
         <p class="demo-niche">${demo.niche}</p>
-        <h3>${demo.name}</h3>
+        <h3><a href="${demo.href}">${demo.name}</a></h3>
         <p class="demo-summary">${demo.summary}</p>
         ${details}
         <div class="demo-bottom">
@@ -171,6 +173,11 @@ function initMenu() {
 
   toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") === "false"));
 
+  if (!nav.querySelector(".nav-cta")) {
+    nav.insertAdjacentHTML("beforeend", `
+      <a class="button button-gold nav-cta" href="https://wa.me/79259268297">Обсудить проект <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>`);
+  }
+
   nav.addEventListener("click", (event) => {
     if (event.target.closest("a")) setMenu(false);
   });
@@ -194,21 +201,31 @@ function initCarousel() {
   const previous = carousel.querySelector("[data-carousel-prev]");
   const next = carousel.querySelector("[data-carousel-next]");
   const controls = carousel.querySelector("[data-carousel-controls]");
+  const counter = carousel.querySelector("[data-carousel-counter]");
 
   track.innerHTML = demos.map((demo) => demoCard(demo)).join("");
-  controls.hidden = false;
+  if (controls) controls.hidden = false;
+
+  function cardStride() {
+    const [first, second] = track.children;
+    return second ? second.offsetLeft - first.offsetLeft : 0;
+  }
 
   function updateControls() {
     const end = track.scrollWidth - track.clientWidth;
     previous.disabled = track.scrollLeft <= 1;
     next.disabled = track.scrollLeft >= end - 1;
+    if (counter) {
+      const stride = cardStride();
+      const index = stride > 0 ? Math.round(track.scrollLeft / stride) : 0;
+      counter.textContent = `${Math.min(demos.length, Math.max(1, index + 1))} / ${demos.length}`;
+    }
   }
 
   function scrollByCard(direction) {
-    const [first, second] = track.children;
-    const distance = second.offsetLeft - first.offsetLeft;
+    const distance = cardStride();
     const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
-    track.scrollBy({ left: direction * distance, behavior });
+    if (distance) track.scrollBy({ left: direction * distance, behavior });
   }
 
   previous.addEventListener("click", () => scrollByCard(-1));
@@ -277,23 +294,119 @@ function initDemoPreview() {
   bar.innerHTML = `
     <div class="shell demo-preview-inner">
       <div class="demo-preview-brand">
-        <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+        <a class="brand-mark" href="index.html" aria-label="CODE &amp; FLOW — на главную">&lt;/&gt;</a>
         <div>
-          <p class="demo-preview-label">Демонстрационный макет ниши <span>•</span> CODE &amp; FLOW</p>
+          <p class="demo-preview-label"><span class="dp-long">Демонстрационный макет ниши</span><span class="dp-short">Демо-макет</span> <span>•</span> CODE &amp; FLOW</p>
           <p class="demo-preview-niche">${demo?.niche ?? "Отраслевой макет"}</p>
         </div>
       </div>
       <div class="demo-preview-actions">
-        <a class="button button-outline" href="solutions.html">← Вернуться в портал</a>
+        <button class="button button-outline demo-preview-back" type="button" data-demo-back>← Назад</button>
         <a class="button button-gold" href="services.html">Заказать такой сайт</a>
       </div>
     </div>`;
+
+  bar.querySelector("[data-demo-back]")?.addEventListener("click", () => {
+    if (window.history.length > 1) window.history.back();
+    else window.location.href = "solutions.html";
+  });
+}
+
+function initContactModal() {
+  const triggers = document.querySelectorAll(".header-cta, .nav-cta");
+  if (!triggers.length) return;
+
+  const modal = document.createElement("div");
+  modal.className = "msgr-modal";
+  modal.id = "cf-msgr";
+  modal.hidden = true;
+  modal.innerHTML = `
+    <div class="msgr-backdrop" data-msgr-close></div>
+    <div class="msgr-dialog" role="dialog" aria-modal="true" aria-labelledby="msgr-title">
+      <button class="msgr-close" type="button" aria-label="Закрыть окно" data-msgr-close><i data-lucide="x" aria-hidden="true"></i></button>
+      <p class="eyebrow"><span></span> CODE &amp; FLOW</p>
+      <h2 id="msgr-title">Обсудить проект</h2>
+      <p class="msgr-text">Выберите удобный мессенджер — ответим в ближайшее время, подберём формат сайта и рассчитаем стоимость в сомах.</p>
+      <div class="msgr-list">
+        <a class="msgr-link" href="https://whatsapp.com" target="_blank" rel="noopener" data-direct>
+          <span class="msgr-icon"><i data-lucide="message-circle" aria-hidden="true"></i></span>
+          <span class="msgr-info"><strong>WhatsApp</strong><small>Быстрый ответ в чате</small></span>
+          <i class="msgr-arrow" data-lucide="arrow-up-right" aria-hidden="true"></i>
+        </a>
+        <a class="msgr-link" href="https://t.me" target="_blank" rel="noopener" data-direct>
+          <span class="msgr-icon"><i data-lucide="send" aria-hidden="true"></i></span>
+          <span class="msgr-info"><strong>Telegram</strong><small>Переписка и файлы</small></span>
+          <i class="msgr-arrow" data-lucide="arrow-up-right" aria-hidden="true"></i>
+        </a>
+        <a class="msgr-link" href="https://instagram.com" target="_blank" rel="noopener" data-direct>
+          <span class="msgr-icon"><i data-lucide="instagram" aria-hidden="true"></i></span>
+          <span class="msgr-info"><strong>Instagram</strong><small>Профиль и работы студии</small></span>
+          <i class="msgr-arrow" data-lucide="arrow-up-right" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>`;
+  document.body.append(modal);
+
+  let lastFocus = null;
+
+  function openModal() {
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.documentElement.classList.add("msgr-open");
+    modal.querySelector(".msgr-link")?.focus();
+  }
+
+  function closeModal() {
+    modal.hidden = true;
+    document.documentElement.classList.remove("msgr-open");
+    if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+  }
+
+  for (const trigger of triggers) {
+    trigger.setAttribute("aria-haspopup", "dialog");
+    trigger.addEventListener("click", (event) => {
+      event.preventDefault();
+      openModal();
+    });
+  }
+
+  modal.addEventListener("click", (event) => {
+    if (event.target.closest("[data-msgr-close]")) closeModal();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !modal.hidden) closeModal();
+  });
+}
+
+function initCalculator() {
+  const form = document.querySelector("[data-calc]");
+  if (!form) return;
+
+  const total = form.querySelector("[data-calc-total]");
+  const monthly = form.querySelector("[data-calc-monthly]");
+  const format = form.elements.namedItem("format");
+  const payment = form.elements.namedItem("payment");
+  const support = form.elements.namedItem("support");
+
+  function updateCalc() {
+    let sum = Number(format.value) || 0;
+    if (payment.checked) sum += 1500;
+    total.textContent = `от ${somFormat.format(sum)} сом`;
+    monthly.hidden = !support.checked;
+  }
+
+  form.addEventListener("change", updateCalc);
+  form.addEventListener("submit", (event) => event.preventDefault());
+  updateCalc();
 }
 
 initMenu();
 initCarousel();
 initCatalog();
 initDemoPreview();
+initContactModal();
+initCalculator();
 
 function loadIcons() {
   window.lucide?.createIcons({ attrs: { "aria-hidden": "true" } });

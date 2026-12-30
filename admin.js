@@ -16,32 +16,32 @@
   ];
 
   var DEFAULT_TARIFFS = {
-    "demo-beauty.html": 29000,
-    "demo-home.html": 34000,
-    "demo-dental.html": 39000,
-    "demo-shop.html": 49000,
-    "demo-courses.html": 35000,
-    "demo-build.html": 42000,
-    "demo-travel.html": 45000,
-    "demo-cafe.html": 32000,
+    "demo-beauty.html": 9500,
+    "demo-home.html": 4500,
+    "demo-dental.html": 9500,
+    "demo-shop.html": 14500,
+    "demo-courses.html": 9500,
+    "demo-build.html": 9500,
+    "demo-travel.html": 14500,
+    "demo-cafe.html": 4500,
   };
 
   var DEFAULT_HEADINGS = {
     heroTitle: "Проектируем сайты, торговые витрины и Telegram-приложения, которые системно конвертируют трафик в <em>оплаченные заявки</em>",
-    heroText: "Запускаем проекты под ключ от 3–5 рабочих дней. Подключим онлайн-оплату: MBank, О!Деньги, Элкарт и единый Finik QR. Настраиваем техническое SEO с первого релиза.",
+    heroText: "Индивидуальная сборка под ключ и поэтапная разработка с согласованием. Подключим онлайн-оплату: MBank, О!Деньги, Элкарт и единый Finik QR. Настраиваем техническое SEO с первого релиза.",
     demosTitle: "8 готовых отраслевых макетов",
     solutionsTitle: "Отраслевые <em>решения</em>",
   };
 
   var FALLBACK_DEMOS = [
-    { name: "FORMA", niche: "Бьюти-студия и маникюр", category: "services", href: "demo-beauty.html", photo: "assets/demos/beauty.webp", photoAlt: "Рука с тёмным маникюром", price: 29000, summary: "Услуги, мастера и онлайн-запись с предоплатой.", pain: "Администратор отвечает на одни и те же вопросы, а отмены в последний момент оставляют окна в расписании.", features: ["Прайс услуг и портфолио мастеров", "Выбор мастера, даты и времени", "Предоплата при записи"], payments: DEFAULT_PAYMENTS },
-    { name: "Сахар дома", niche: "Домашняя выпечка и услуги", category: "sales", href: "demo-home.html", photo: "assets/demos/home.webp", photoAlt: "Ягодная выпечка на светлом столе", price: 34000, summary: "Бенто-торты, подарочные наборы и домашние мастер-классы.", pain: "В переписке трудно согласовать начинку, дату и предоплату, особенно когда заказов несколько.", features: ["Витрина десертов и домашних услуг", "Выбор начинки и даты", "Предоплата и заказ в WhatsApp"], payments: DEFAULT_PAYMENTS },
-    { name: "Белая линия", niche: "Медицина и стоматология", category: "services", href: "demo-dental.html", photo: "assets/demos/dental.webp", photoAlt: "Светлый стоматологический кабинет", price: 39000, summary: "Каталог процедур, профили врачей и запись на приём.", pain: "Пациенту сложно найти стоимость, выбрать врача и записаться за один визит на сайт.", features: ["Страницы процедур с ценами", "Профили специалистов", "Запись и предоплата первичного приёма"], payments: DEFAULT_PAYMENTS },
-    { name: "Полка", niche: "Магазин, шоурум и доставка", category: "sales", href: "demo-shop.html", photo: "assets/demos/shop.webp", photoAlt: "Торговый зал с одеждой на стойках", price: 49000, summary: "Каталог товаров, корзина, доставка и онлайн-оплата.", pain: "Остатки, варианты и доставку приходится уточнять вручную, а оформление заказа прерывается на переписке.", features: ["Каталог с фильтрами и вариантами товаров", "Корзина и выбор способа доставки", "Оплата заказа и экран подтверждения"], payments: DEFAULT_PAYMENTS },
-    { name: "Школа практики", niche: "Образование и консультации", category: "education", href: "demo-courses.html", photo: "assets/demos/courses.webp", photoAlt: "Участники занятия работают за ноутбуками", price: 35000, summary: "Программы, расписание потоков и оплата обучения.", pain: "Ученики теряют программу и даты старта, а координатор вручную проверяет заявки и переводы.", features: ["Программа, преподаватели и тарифы", "Календарь наборов и бронь места", "Оплата курса по выбранному тарифу"], payments: DEFAULT_PAYMENTS },
-    { name: "Вертикаль", niche: "Ремонт и мебель на заказ", category: "services", href: "demo-build.html", photo: "assets/demos/build.webp", photoAlt: "Гостиная с деревянными панелями и панорамными окнами", price: 42000, summary: "Разделы услуг, портфолио и заявки на смету.", pain: "Запросы приходят без площади, сроков и данных об объекте. Подготовка сметы начинается с переписки.", features: ["Портфолио ремонта и столярных работ", "Калькулятор сметы по площади", "Заявка на выезд замерщика"], payments: DEFAULT_PAYMENTS },
-    { name: "Выше гор", niche: "Туризм, автопрокат и СТО", category: "travel", href: "demo-travel.html", photo: "assets/demos/travel.webp", photoAlt: "Горная долина с хвойным лесом", price: 45000, summary: "Маршруты по Кыргызстану, автопрокат и бронирование по датам.", pain: "Отзывы, программа и даты разнесены по разным каналам, а наличие мест приходится уточнять у менеджера.", features: ["Витрина маршрутов, автопарка и СТО", "Выбор даты поездки и числа участников", "Расчёт аренды и бронирование"], payments: DEFAULT_PAYMENTS },
-    { name: "Тихий двор", niche: "Кофейня, ресторан и доставка", category: "sales", href: "demo-cafe.html", photo: "assets/demos/cafe.webp", photoAlt: "Интерьер кафе с деревянной мебелью", price: 32000, summary: "Слайд-меню, корзина и быстрый заказ на вынос или с доставкой.", pain: "Данные в бумажном меню устаревают, а брони и предзаказы теряются между звонками.", features: ["Меню напитков и блюд", "Корзина с подсчётом суммы", "Быстрый заказ с выбором получения"], payments: DEFAULT_PAYMENTS },
+    { name: "FORMA", niche: "Бьюти-студия и маникюр", category: "services", href: "demo-beauty.html", photo: "assets/demos/beauty.webp", photoAlt: "Рука с тёмным маникюром", price: 9500, summary: "Услуги, мастера и онлайн-запись с предоплатой.", pain: "Администратор отвечает на одни и те же вопросы, а отмены в последний момент оставляют окна в расписании.", features: ["Прайс услуг и портфолио мастеров", "Выбор мастера, даты и времени", "Предоплата при записи"], payments: DEFAULT_PAYMENTS },
+    { name: "Сахар дома", niche: "Домашняя выпечка и услуги", category: "sales", href: "demo-home.html", photo: "assets/demos/home.webp", photoAlt: "Ягодная выпечка на светлом столе", price: 4500, summary: "Бенто-торты, подарочные наборы и домашние мастер-классы.", pain: "В переписке трудно согласовать начинку, дату и предоплату, особенно когда заказов несколько.", features: ["Витрина десертов и домашних услуг", "Выбор начинки и даты", "Предоплата и заказ в WhatsApp"], payments: DEFAULT_PAYMENTS },
+    { name: "Белая линия", niche: "Медицина и стоматология", category: "services", href: "demo-dental.html", photo: "assets/demos/dental.webp", photoAlt: "Светлый стоматологический кабинет", price: 9500, summary: "Каталог процедур, профили врачей и запись на приём.", pain: "Пациенту сложно найти стоимость, выбрать врача и записаться за один визит на сайт.", features: ["Страницы процедур с ценами", "Профили специалистов", "Запись и предоплата первичного приёма"], payments: DEFAULT_PAYMENTS },
+    { name: "Полка", niche: "Магазин, шоурум и доставка", category: "sales", href: "demo-shop.html", photo: "assets/demos/shop.webp", photoAlt: "Торговый зал с одеждой на стойках", price: 14500, summary: "Каталог товаров, корзина, доставка и онлайн-оплата.", pain: "Остатки, варианты и доставку приходится уточнять вручную, а оформление заказа прерывается на переписке.", features: ["Каталог с фильтрами и вариантами товаров", "Корзина и выбор способа доставки", "Оплата заказа и экран подтверждения"], payments: DEFAULT_PAYMENTS },
+    { name: "Школа практики", niche: "Образование и консультации", category: "education", href: "demo-courses.html", photo: "assets/demos/courses.webp", photoAlt: "Участники занятия работают за ноутбуками", price: 9500, summary: "Программы, расписание потоков и оплата обучения.", pain: "Ученики теряют программу и даты старта, а координатор вручную проверяет заявки и переводы.", features: ["Программа, преподаватели и тарифы", "Календарь наборов и бронь места", "Оплата курса по выбранному тарифу"], payments: DEFAULT_PAYMENTS },
+    { name: "Вертикаль", niche: "Ремонт и мебель на заказ", category: "services", href: "demo-build.html", photo: "assets/demos/build.webp", photoAlt: "Гостиная с деревянными панелями и панорамными окнами", price: 9500, summary: "Разделы услуг, портфолио и заявки на смету.", pain: "Запросы приходят без площади, сроков и данных об объекте. Подготовка сметы начинается с переписки.", features: ["Портфолио ремонта и столярных работ", "Калькулятор сметы по площади", "Заявка на выезд замерщика"], payments: DEFAULT_PAYMENTS },
+    { name: "Выше гор", niche: "Туризм, автопрокат и СТО", category: "travel", href: "demo-travel.html", photo: "assets/demos/travel.webp", photoAlt: "Горная долина с хвойным лесом", price: 14500, summary: "Маршруты по Кыргызстану, автопрокат и бронирование по датам.", pain: "Отзывы, программа и даты разнесены по разным каналам, а наличие мест приходится уточнять у менеджера.", features: ["Витрина маршрутов, автопарка и СТО", "Выбор даты поездки и числа участников", "Расчёт аренды и бронирование"], payments: DEFAULT_PAYMENTS },
+    { name: "Тихий двор", niche: "Кофейня, ресторан и доставка", category: "sales", href: "demo-cafe.html", photo: "assets/demos/cafe.webp", photoAlt: "Интерьер кафе с деревянной мебелью", price: 4500, summary: "Слайд-меню, корзина и быстрый заказ на вынос или с доставкой.", pain: "Данные в бумажном меню устаревают, а брони и предзаказы теряются между звонками.", features: ["Меню напитков и блюд", "Корзина с подсчётом суммы", "Быстрый заказ с выбором получения"], payments: DEFAULT_PAYMENTS },
   ];
 
   var MOCKUPS = [
@@ -328,7 +328,7 @@
       reviews: [
         { id: "rv1", name: "Айгуль К.", role: "Домашняя кондитерская «Сахар дома»", text: "Клиенты выбирают начинку и дату сами, предоплата приходит онлайн. На согласование заказа уходит минута вместо переписки.", rating: 5 },
         { id: "rv2", name: "Алина М.", role: "Нейл-студия FORMA", text: "Записи идут круглосуточно, администратор больше не отвечает на одни и те же вопросы. Отмен стало заметно меньше.", rating: 5 },
-        { id: "rv3", name: "Тимур А.", role: "Стоматология «Белая линия»", text: "Пациенты видят цены и врачей заранее, приходят подготовленными. Запуск занял меньше недели.", rating: 5 },
+        { id: "rv3", name: "Тимур А.", role: "Стоматология «Белая линия»", text: "Пациенты видят цены и врачей заранее, приходят подготовленными. Запуск прошёл спокойно и по плану.", rating: 5 },
       ],
       works: [
         { id: "wk1", title: "Маникюр · FORMA", image: "assets/demos/beauty-card.webp" },
@@ -588,10 +588,18 @@
   #cfa-overlay .cfa-modal { max-height: none; width: 100%; height: 100%; border-radius: 0; border: 0; }
   #cfa-overlay .cfa-grid, #cfa-overlay .cfa-grid-3 { grid-template-columns: 1fr; }
   #cfa-overlay .cfa-span2 { grid-column: auto; }
-  #cfa-overlay .cfa-foot { flex-direction: column; align-items: stretch; }
-  #cfa-overlay .cfa-foot .cfa-btn { width: 100%; }
+  #cfa-overlay .cfa-col { min-width: 0; width: 100%; }
+  #cfa-overlay .cfa-foot { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 14px 12px; }
+  #cfa-overlay .cfa-foot .cfa-status { flex: 0 0 auto; min-width: 0; width: 100%; }
+  #cfa-overlay .cfa-foot .cfa-btn { flex: none; width: 100%; }
+  #cfa-overlay .cfa-body { padding: 12px 14px 18px; }
+  #cfa-overlay .cfa-head { padding: 11px 14px; }
+  #cfa-overlay .cfa-tabs { padding: 8px 10px 0; }
   #cfa-overlay .cfa-photo-row { flex-wrap: wrap; }
   #cfa-overlay .cfa-tab { padding: 8px 10px; font-size: 12px; }
+  #cfa-overlay .cfa-card { padding: 12px 12px; }
+  #cfa-overlay .cfa-item-row { flex-wrap: wrap; }
+  #cfa-overlay .cfa-item-row > * { overflow-wrap: anywhere; }
 }
 `;
     document.head.appendChild(style);
@@ -1347,10 +1355,16 @@
     out.push("");
     out.push(fnSource("initDemoPreview"));
     out.push("");
+    out.push(fnSource("initContactModal"));
+    out.push("");
+    out.push(fnSource("initCalculator"));
+    out.push("");
     out.push("initMenu();");
     out.push("initCarousel();");
     out.push("initCatalog();");
     out.push("initDemoPreview();");
+    out.push("initContactModal();");
+    out.push("initCalculator();");
     out.push("");
     out.push(fnSource("loadIcons"));
     out.push("");
@@ -1466,7 +1480,7 @@
       }
     });
     document.querySelectorAll("a").forEach(function (a) {
-      if (a.closest(".footer-contacts")) return;
+      if (a.closest(".footer-contacts") || a.closest(".msgr-modal") || a.hasAttribute("data-direct")) return;
       var href = a.getAttribute("href") || "";
       if (href.indexOf("https://wa.me/") === 0 && href.indexOf("?") === -1 && c.whatsappUrl) a.setAttribute("href", c.whatsappUrl);
       else if ((href.indexOf("https://t.me/") === 0 || href === "https://t.me") && c.telegramUrl) a.setAttribute("href", c.telegramUrl);
