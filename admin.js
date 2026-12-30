@@ -26,6 +26,65 @@
     "demo-cafe.html": 4500,
   };
 
+  var STORE_THEMES = [
+    { key: "beauty", label: "Бьюти-мастер" },
+    { key: "home", label: "Дело из дома" },
+    { key: "clinic", label: "Врач и косметолог" },
+    { key: "expert", label: "Репетитор и эксперт" },
+    { key: "auto", label: "Автоуслуги и ремонт" },
+    { key: "shop", label: "Магазин в Instagram" },
+  ];
+
+  var DEFAULT_STORE = {
+    prices: { base: 4500, pay: 1500, seo: 2000, support: 2500 },
+    niches: [
+      { key: "beauty", brand: "LUMÉRA", category: "Студия красоты · Бишкек", tagline: "Маникюр, педикюр и уход. Запись открыта.", chip: "Онлайн-запись", listTitle: "Услуги",
+        items: [["Маникюр + гель-лак", "1 800"], ["Педикюр SMART", "2 200"], ["Дизайн / укрепление", "700"]],
+        themeName: "Розовый кварц", themeSub: "Бьюти", seoCategory: "студия красоты в Бишкеке", seoDesc: "Маникюр, педикюр, уход. Цены, запись и оплата онлайн." },
+      { key: "home", brand: "ТЁПЛЫЙ САХАР", category: "Домашняя кондитерская · Бишкек", tagline: "Торты и десерты на заказ. Своя кухня.", chip: "Приём заказов", listTitle: "Витрина",
+        items: [["Бенто-торт", "1 400"], ["Торт на заказ", "от 2 500"], ["Капкейки, 6 шт.", "1 200"]],
+        themeName: "Тёплый сандал", themeSub: "Дом", seoCategory: "домашняя кондитерская в Бишкеке", seoDesc: "Торты и десерты на заказ. Витрина, цены и доставка." },
+      { key: "clinic", brand: "DERMA LINE", category: "Врач-дерматолог · Бишкек", tagline: "Косметология и уход. Онлайн-запись.", chip: "Онлайн-запись", listTitle: "Услуги",
+        items: [["Консультация", "2 000"], ["Чистка лица", "3 500"], ["Пилинг / уход", "2 800"]],
+        themeName: "Клиника", themeSub: "Врач", seoCategory: "врач-дерматолог в Бишкеке", seoDesc: "Косметология и дерматология. Услуги, цены и запись онлайн." },
+      { key: "expert", brand: "LINGVO", category: "Репетитор · ОРТ и IELTS", tagline: "Подготовка к ОРТ и IELTS. Без воды.", chip: "Набор в группы", listTitle: "Услуги",
+        items: [["Диагностика уровня", "0"], ["Индивидуальный урок", "1 200"], ["Пакет из 8 уроков", "8 800"]],
+        themeName: "Академия", themeSub: "Эксперт", seoCategory: "репетитор по ОРТ и IELTS", seoDesc: "Подготовка к ОРТ и IELTS. Программа, цены и запись онлайн." },
+      { key: "auto", brand: "GARAGE 312", category: "Автосервис · Бишкек", tagline: "Ремонт, диагностика и уход за авто.", chip: "Запись на сервис", listTitle: "Услуги",
+        items: [["Диагностика ходовой", "1 500"], ["Замена масла", "от 1 800"], ["Химчистка салона", "4 500"]],
+        themeName: "Механика", themeSub: "Авто", seoCategory: "автосервис в Бишкеке", seoDesc: "Диагностика, ремонт и детейлинг. Прайс и запись онлайн." },
+      { key: "shop", brand: "MIRA STORE", category: "Женская одежда · Доставка", tagline: "Новая коллекция. Примерка и доставка.", chip: "Доставка по Бишкеку", listTitle: "Витрина",
+        items: [["Жакет oversize", "5 400"], ["Брюки palazzo", "2 900"], ["Топ-борцовка", "1 500"]],
+        themeName: "Витрина", themeSub: "Магазин", seoCategory: "магазин женской одежды", seoDesc: "Новая коллекция. Витрина, цены и заказ в одно касание." },
+    ],
+    templates: [
+      { brand: "LUMÉRA", cat: "Бьюти-студия", theme: "beauty", img: "photo-1519014816548-bf5fe059798b",
+        desc: "Студия маникюра и ухода. Прайс, запись и онлайн-оплата без переписки в Direct.",
+        features: ["Готовая структура бьюти-студии", "Обложка с живым фото и аватаром", "Онлайн-оплата и заявка в WhatsApp"] },
+      { brand: "ТЁПЛЫЙ САХАР", cat: "Домашняя кондитерская", theme: "home", img: "photo-1535141192574-5d4897c12636",
+        desc: "Домашние торты и десерты на заказ. Витрина, цены и доставка по Бишкеку.",
+        features: ["Витрина десертов с ценами", "Блок заказа и доставки", "Онлайн-оплата и WhatsApp"] },
+      { brand: "DERMA LINE", cat: "Врач и косметология", theme: "clinic", img: "photo-1570172619644-dfd03ed5d881",
+        desc: "Косметология и дерматология. Услуги с ценами, запись и предоплата онлайн.",
+        features: ["Структура для врача и клиники", "Услуги с ценами и запись", "Предоплата и WhatsApp"] },
+      { brand: "LINGVO", cat: "Репетитор и эксперт", theme: "expert", img: "photo-1544717297-fa95b6ee9643",
+        desc: "Подготовка к ОРТ и IELTS. Понятная программа, цены и быстрая запись.",
+        features: ["Программа и форматы занятий", "Прайс на уроки и пакеты", "Запись и оплата онлайн"] },
+      { brand: "GARAGE 312", cat: "Автосервис и ремонт", theme: "auto", img: "photo-1487754180451-c456f719a1fc",
+        desc: "Автосервис с понятным прайсом. Диагностика, ремонт и заявка в WhatsApp.",
+        features: ["Прайс на ремонт и диагностику", "Блок доверия и контактов", "Заявка в WhatsApp в один клик"] },
+      { brand: "MIRA STORE", cat: "Магазин в Instagram", theme: "shop", img: "photo-1483985988355-763728e1935b",
+        desc: "Витрина одежды из Instagram. Категории, цены и заказ в одно касание.",
+        features: ["Витрина коллекции с ценами", "Категории и размеры", "Заказ и доставка через WhatsApp"] },
+      { brand: "GLOSS LAB", cat: "Бьюти-мастер", theme: "beauty", img: "photo-1487412947147-5cebf100ffc2",
+        desc: "Локальный бьюти-бренд. Портфолио, услуги и онлайн-оплата.",
+        features: ["Портфолио и услуги мастера", "Прайс с онлайн-записью", "Онлайн-оплата и WhatsApp"] },
+      { brand: "VOLT DETAILING", cat: "Детейлинг и уход", theme: "auto", img: "photo-1607860108855-64acf2078ed9",
+        desc: "Детейлинг и уход за авто. Комплексы, прайс и запись онлайн.",
+        features: ["Комплексы детейлинга и прайс", "Фото работ и преимущества", "Запись и оплата онлайн"] },
+    ],
+  };
+
   var DEFAULT_HEADINGS = {
     heroTitle: "Проектируем сайты, торговые витрины и Telegram-приложения, которые системно конвертируют трафик в <em>оплаченные заявки</em>",
     heroText: "Индивидуальная сборка под ключ и поэтапная разработка с согласованием. Подключим онлайн-оплату: MBank, О!Деньги, Элкарт и единый Finik QR. Настраиваем техническое SEO с первого релиза.",
@@ -307,8 +366,8 @@
         contacts: {
           whatsappLabel: "+7 925 926-82-97",
           whatsappUrl: "https://wa.me/79259268297",
-          telegram: "@the.womanx",
-          telegramUrl: "https://t.me/the.womanx",
+          telegram: "@thewomanx",
+          telegramUrl: "https://t.me",
           instagram: "@the.womanx",
           instagramUrl: "https://instagram.com/the.womanx",
         },
@@ -337,7 +396,55 @@
         { id: "wk4", title: "Кабинет · Белая линия", image: "assets/demos/dental-card.webp" },
       ],
       mockups: {},
+      store: clone(DEFAULT_STORE),
     };
+  }
+
+  function normalizeStore(src) {
+    var d = clone(DEFAULT_STORE);
+    var s = src && typeof src === "object" ? src : {};
+    var p = s.prices && typeof s.prices === "object" ? s.prices : {};
+    function num(v, def) { v = Number(v); return isFinite(v) && v >= 0 ? Math.round(v) : def; }
+    var out = {
+      prices: { base: num(p.base, d.prices.base), pay: num(p.pay, d.prices.pay), seo: num(p.seo, d.prices.seo), support: num(p.support, d.prices.support) },
+      niches: [],
+      templates: [],
+    };
+    d.niches.forEach(function (dn) {
+      var sn = null;
+      if (Array.isArray(s.niches)) sn = s.niches.find(function (x) { return x && x.key === dn.key; }) || null;
+      var o = clone(dn);
+      if (sn) {
+        ["brand", "category", "tagline", "chip", "listTitle", "themeName", "themeSub", "seoCategory", "seoDesc"].forEach(function (k) {
+          if (typeof sn[k] === "string" && sn[k].trim()) o[k] = sn[k].trim();
+        });
+        if (Array.isArray(sn.items)) {
+          o.items = [0, 1, 2].map(function (i) {
+            var it = Array.isArray(sn.items[i]) ? sn.items[i] : ["", ""];
+            return [String(it[0] == null ? "" : it[0]), String(it[1] == null ? "" : it[1])];
+          });
+        }
+      }
+      out.niches.push(o);
+    });
+    var list = Array.isArray(s.templates) ? s.templates : d.templates;
+    list.forEach(function (t) {
+      if (!t || typeof t !== "object") return;
+      var brand = String(t.brand == null ? "" : t.brand).trim();
+      if (!brand) return;
+      var theme = STORE_THEMES.some(function (x) { return x.key === t.theme; }) ? t.theme : "beauty";
+      var feats = Array.isArray(t.features) ? t.features.map(function (f) { return String(f == null ? "" : f).trim(); }).filter(Boolean) : [];
+      out.templates.push({
+        brand: brand,
+        cat: String(t.cat == null ? "" : t.cat).trim() || "Сайт-визитка",
+        theme: theme,
+        img: String(t.img == null ? "" : t.img).trim(),
+        desc: String(t.desc == null ? "" : t.desc).trim(),
+        features: feats.slice(0, 4),
+      });
+    });
+    if (!out.templates.length) out.templates = clone(d.templates);
+    return out;
   }
 
   function normalize(raw) {
@@ -368,6 +475,7 @@
       reviews: Array.isArray(s.reviews) ? s.reviews : d.reviews,
       works: Array.isArray(s.works) ? s.works : d.works,
       mockups: {},
+      store: normalizeStore(s.store),
     };
     MOCKUPS.forEach(function (m) {
       var src = (s.mockups && s.mockups[m.file]) || {};
@@ -450,6 +558,8 @@
 .cfa-lock:hover, .cfa-lock:focus-visible { opacity: .95; color: #d4af37; outline: none; }
 .cfa-lock svg { width: 15px; height: 15px; display: block; }
 .d-footer-links .cfa-lock { float: none; margin: 0; align-self: center; opacity: .45; }
+.cfa-lock-slot { display: inline-flex; align-items: center; }
+.cfa-lock-slot .cfa-lock { float: none; margin: 0; }
 
 .cfa-logo { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 6px; }
 
@@ -582,6 +692,12 @@
 #cfa-overlay .cfa-form-block { border: 1px dashed rgba(255, 255, 255, .16); border-radius: 10px; padding: 12px; margin-top: 12px; }
 #cfa-overlay .cfa-form-block .cfa-h3 { margin-bottom: 8px; color: #e5c77a; }
 #cfa-overlay .cfa-mt { margin-top: 10px; }
+#cfa-overlay .cfa-store-block { padding: 12px 0 4px; margin-top: 12px; border-top: 1px dashed rgba(255, 255, 255, .12); }
+#cfa-overlay .cfa-store-block > .cfa-h3 { margin-bottom: 2px; color: #e5c77a; }
+#cfa-overlay .cfa-store-block .cfa-grid { margin-top: 10px; }
+#cfa-overlay .cfa-store-tpl-head { display: flex; align-items: center; gap: 12px; }
+#cfa-overlay .cfa-store-tpl-head > div { flex: 1; min-width: 0; }
+#cfa-overlay .cfa-store-tpl-head small { display: block; color: #8e919b; font-size: 11px; overflow-wrap: anywhere; }
 
 @media (max-width: 680px) {
   #cfa-overlay { padding: 0; align-items: stretch; }
@@ -618,8 +734,11 @@
     btn.setAttribute("aria-label", "Панель управления сайтом");
     btn.innerHTML = LOCK_SVG;
     btn.addEventListener("click", openAdmin);
+    var slot = footer.querySelector(".cfa-lock-slot");
     var bottom = footer.querySelector(".footer-bottom");
-    if (bottom) {
+    if (slot) {
+      slot.appendChild(btn);
+    } else if (bottom) {
       bottom.appendChild(btn);
     } else {
       var host = footer.querySelector(".d-footer-links") || footer.querySelector(".d-footer-inner") || footer;
@@ -655,6 +774,7 @@
           <button type="button" class="cfa-tab" data-cfa-tab="promo">Акции</button>
           <button type="button" class="cfa-tab" data-cfa-tab="content">Кейсы и отзывы</button>
           <button type="button" class="cfa-tab" data-cfa-tab="mockups">8 макетов</button>
+          <button type="button" class="cfa-tab" data-cfa-tab="store">Витрина визиток</button>
         </div>
         <div class="cfa-body" data-cfa-body></div>
         <div class="cfa-foot">
@@ -797,6 +917,15 @@
         renderTab();
         break;
       }
+      case "store-tpl-del":
+        if (state.store.templates.length <= 1) {
+          setStatus("В каталоге должен остаться хотя бы один шаблон.", true);
+          break;
+        }
+        state.store.templates.splice(Number(t.dataset.index), 1);
+        renderTab();
+        setStatus("Шаблон удалён. Нажмите «Сохранить локально», чтобы применить изменения на cards-store.html.", false);
+        break;
     }
   }
 
@@ -820,7 +949,8 @@
     }
     if (t.dataset.bind) {
       var v = t.type === "checkbox" ? t.checked : t.value;
-      if (t.dataset.num) v = Math.max(0, Math.round(Number(v) || 0));
+      if (t.dataset.lines) v = String(v || "").split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 4);
+      else if (t.dataset.num) v = Math.max(0, Math.round(Number(v) || 0));
       setByPath(state, t.dataset.bind, v);
       if (t.type === "checkbox") {
         var textEl = t.closest(".cfa-switch") && t.closest(".cfa-switch").querySelector(".cfa-switch-text");
@@ -846,6 +976,7 @@
     if (kind === "review-add") { handleReviewAdd(form); return; }
     if (kind === "work-add") { handleWorkAdd(form); return; }
     if (kind === "mockup-add") { handleMockupAdd(form); return; }
+    if (kind === "store-tpl-add") { handleStoreTplAdd(form); return; }
   }
 
   function handleUpload(input) {
@@ -869,6 +1000,11 @@
         if (state.mockups[mf]) state.mockups[mf].photos[src] = res.dataUrl;
         renderTab();
         setStatus(compressedMsg(res), false);
+      } else if (target[0] === "store-tpl") {
+        var ti = Number(target[1]);
+        if (state.store && state.store.templates[ti]) state.store.templates[ti].img = res.dataUrl;
+        renderTab();
+        setStatus(compressedMsg(res) + " Фото шаблона применено после сохранения.", false);
       } else if (target[0] === "pending") {
         pendingPhotos[target[1]] = res.dataUrl;
         var prev = overlay.querySelector('[data-pending-preview="' + target[1] + '"]');
@@ -959,6 +1095,27 @@
     setStatus("Позиция «" + name + "» добавлена в макет " + file + ". Нажмите «Сохранить локально», чтобы применить.", false);
   }
 
+  function handleStoreTplAdd(form) {
+    var brand = fv(form, "brand");
+    if (!brand) { setStatus("Укажите название бренда шаблона.", true); return; }
+    var theme = fv(form, "theme") || "beauty";
+    if (!STORE_THEMES.some(function (x) { return x.key === theme; })) theme = "beauty";
+    var lines = String(fv(form, "features") || "").split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 4);
+    var photo = pendingPhotos["store-tpl"];
+    state.store.templates.push({
+      brand: brand,
+      cat: fv(form, "cat") || "Сайт-визитка",
+      theme: theme,
+      img: photo || fv(form, "img"),
+      desc: fv(form, "desc"),
+      features: lines.length ? lines : ["Адаптив под смартфоны", "Кнопки WhatsApp и Telegram", "Онлайн-оплата и заявки"],
+    });
+    delete pendingPhotos["store-tpl"];
+    form.reset();
+    renderTab();
+    setStatus("Шаблон «" + brand + "» добавлен. Нажмите «Сохранить локально», чтобы увидеть его на cards-store.html.", false);
+  }
+
   function changePassword() {
     var body = overlay.querySelector("[data-cfa-body]");
     var cur = body.querySelector('[data-pw="current"]');
@@ -988,6 +1145,7 @@
     if (activeTab === "settings") body.innerHTML = settingsHTML();
     else if (activeTab === "promo") body.innerHTML = promoHTML();
     else if (activeTab === "content") body.innerHTML = contentHTML();
+    else if (activeTab === "store") body.innerHTML = storeHTML();
     else body.innerHTML = mockupsHTML();
     body.scrollTop = 0;
   }
@@ -1196,6 +1354,128 @@
           </div>
         </div>
         <div class="cfa-actions"><button class="cfa-btn cfa-btn-gold" type="submit">Добавить фото работы</button></div>
+      </form>
+    </section>`;
+  }
+
+  function storeImgUrl(v) {
+    v = String(v || "").trim();
+    if (!v) return "";
+    return /^(https?:|data:|assets\/)/.test(v) ? v : ("https://images.unsplash.com/" + v + "?auto=format&fit=crop&w=200&h=144&q=70");
+  }
+
+  function storeThemeLabel(key) {
+    var t = STORE_THEMES.find(function (x) { return x.key === key; });
+    return t ? t.label : key;
+  }
+
+  function storeHTML() {
+    var st = state.store;
+    function priceInput(label, key, val) {
+      return '<label class="cfa-field">' + esc(label) +
+        '<input class="cfa-input" type="number" min="0" step="100" inputmode="numeric" data-bind="store|prices|' + key + '" data-num="1" value="' + (Number(val) || 0) + '"></label>';
+    }
+    var nichesHTML = st.niches.map(function (n, i) {
+      var p = "store|niches|" + i + "|";
+      var itemsHTML = [0, 1, 2].map(function (k) {
+        var it = n.items[k] || ["", ""];
+        return '<label class="cfa-field">Услуга ' + (k + 1) + '<input class="cfa-input" type="text" data-bind="' + p + 'items|' + k + '|0" value="' + esc(it[0]) + '"></label>' +
+          '<label class="cfa-field">Цена ' + (k + 1) + '<input class="cfa-input" type="text" data-bind="' + p + 'items|' + k + '|1" value="' + esc(it[1]) + '"></label>';
+      }).join("");
+      return `
+        <div class="cfa-store-block">
+          <p class="cfa-h3">${esc(storeThemeLabel(n.key))}</p>
+          <span class="cfa-hint" style="margin-top:0">Вкладка в первом экране, макет в переключателе ниш и тема в конфигураторе.</span>
+          <div class="cfa-grid">
+            <label class="cfa-field">Бренд в макете<input class="cfa-input" type="text" data-bind="${p}brand" value="${esc(n.brand)}"></label>
+            <label class="cfa-field">Категория / подпись<input class="cfa-input" type="text" data-bind="${p}category" value="${esc(n.category)}"></label>
+            <label class="cfa-field cfa-span2">Слоган<textarea class="cfa-input" rows="2" data-bind="${p}tagline">${esc(n.tagline)}</textarea></label>
+            <label class="cfa-field">Плашка на обложке<input class="cfa-input" type="text" data-bind="${p}chip" value="${esc(n.chip)}"></label>
+            <label class="cfa-field">Заголовок прайса<input class="cfa-input" type="text" data-bind="${p}listTitle" value="${esc(n.listTitle)}"></label>
+            ${itemsHTML}
+            <label class="cfa-field">Тема — название<input class="cfa-input" type="text" data-bind="${p}themeName" value="${esc(n.themeName)}"></label>
+            <label class="cfa-field">Тема — подпись<input class="cfa-input" type="text" data-bind="${p}themeSub" value="${esc(n.themeSub)}"></label>
+            <label class="cfa-field">SEO-сниппет — категория<input class="cfa-input" type="text" data-bind="${p}seoCategory" value="${esc(n.seoCategory)}"></label>
+            <label class="cfa-field">SEO-сниппет — описание<input class="cfa-input" type="text" data-bind="${p}seoDesc" value="${esc(n.seoDesc)}"></label>
+          </div>
+        </div>`;
+    }).join("");
+
+    var tplHTML = st.templates.map(function (t, i) {
+      var p = "store|templates|" + i + "|";
+      var isData = /^data:/.test(t.img || "");
+      var thumb = t.img
+        ? '<img class="cfa-thumb cfa-thumb-lg" src="' + esc(storeImgUrl(t.img)) + '" alt="">'
+        : '<span class="cfa-thumb cfa-thumb-lg cfa-thumb-empty">Без фото</span>';
+      var opts = STORE_THEMES.map(function (x) {
+        return '<option value="' + x.key + '"' + (x.key === t.theme ? " selected" : "") + ">" + esc(x.label) + "</option>";
+      }).join("");
+      return `
+        <div class="cfa-store-block">
+          <div class="cfa-store-tpl-head">
+            ${thumb}
+            <div>
+              <p class="cfa-h3 cfa-mb0">Шаблон ${String(i + 1).padStart(2, "0")} · ${esc(t.brand)}</p>
+              <small>${esc(t.cat)} · тема «${esc(storeThemeLabel(t.theme))}»${isData ? " · фото загружено" : ""}</small>
+            </div>
+            <button type="button" class="cfa-btn cfa-btn-danger" data-act="store-tpl-del" data-index="${i}">Удалить</button>
+          </div>
+          <div class="cfa-grid">
+            <label class="cfa-field">Название бренда<input class="cfa-input" type="text" data-bind="${p}brand" value="${esc(t.brand)}"></label>
+            <label class="cfa-field">Категория / ниша<input class="cfa-input" type="text" data-bind="${p}cat" value="${esc(t.cat)}"></label>
+            <label class="cfa-field">Тема макета<select class="cfa-select" data-bind="${p}theme">${opts}</select></label>
+            <label class="cfa-field">Фото — ссылка или ID Unsplash<input class="cfa-input" type="text" data-bind="${p}img" value="${isData ? "" : esc(t.img)}" placeholder="https://… или photo-…"></label>
+            <label class="cfa-field cfa-span2">Описание<textarea class="cfa-input" rows="2" data-bind="${p}desc">${esc(t.desc)}</textarea></label>
+            <label class="cfa-field cfa-span2">Преимущества — по одному в строке (до 4)<textarea class="cfa-input" rows="3" data-bind="${p}features" data-lines="1">${esc((t.features || []).join("\n"))}</textarea></label>
+          </div>
+          <div class="cfa-actions">
+            <label class="cfa-btn cfa-btn-outline cfa-file">Загрузить фото шаблона<input type="file" accept="image/*" data-upload="store-tpl|${i}" hidden></label>
+            ${isData ? '<span class="cfa-hint" style="margin-top:0">Сейчас стоит загруженное фото. Чтобы вернуть ссылку, впишите её в поле «Фото» выше.</span>' : ""}
+          </div>
+        </div>`;
+    }).join("");
+
+    var addThemeOpts = STORE_THEMES.map(function (x) {
+      return '<option value="' + x.key + '">' + esc(x.label) + "</option>";
+    }).join("");
+
+    return `
+    <section class="cfa-card">
+      <p class="cfa-h3">Цены витрины визиток · cards-store.html (сом)</p>
+      <div class="cfa-grid cfa-grid-3">
+        ${priceInput("База — старт визитки", "base", st.prices.base)}
+        ${priceInput("Онлайн-оплата · опция", "pay", st.prices.pay)}
+        ${priceInput("SEO · опция", "seo", st.prices.seo)}
+        ${priceInput("Сопровождение · сом/мес", "support", st.prices.support)}
+      </div>
+      <span class="cfa-hint">Цены обновятся на первом экране, в конфигураторе, карточках карусели, модальном окне и тексте заявки в WhatsApp.</span>
+    </section>
+
+    <section class="cfa-card">
+      <p class="cfa-h3">Контент ниш · переключатель в первом экране и конфигуратор</p>
+      <span class="cfa-hint" style="margin-top:0">Меняются бренд, подписи, слоган, три услуги с ценами, название темы и SEO-сниппет. Фото, палитра и иконки ниш сохраняются.</span>
+      ${nichesHTML}
+    </section>
+
+    <section class="cfa-card">
+      <p class="cfa-h3">Карточки шаблонов · карусель «Готовые визитки»</p>
+      <span class="cfa-hint" style="margin-top:0">Шаблоны можно править, удалять и добавлять новые. Фото сжимается через Canvas до 1000 px (JPEG, качество 0.8).</span>
+      ${tplHTML}
+      <form class="cfa-form-block" data-form="store-tpl-add">
+        <p class="cfa-h3">Новый шаблон визитки</p>
+        <div class="cfa-grid">
+          <label class="cfa-field">Название бренда<input class="cfa-input" type="text" name="brand" required placeholder="Например, BROW BAR"></label>
+          <label class="cfa-field">Категория / ниша<input class="cfa-input" type="text" name="cat" placeholder="Например, Бьюти-студия"></label>
+          <label class="cfa-field">Тема макета<select class="cfa-select" name="theme">${addThemeOpts}</select></label>
+          <label class="cfa-field">Фото — ссылка или ID Unsplash<input class="cfa-input" type="text" name="img" placeholder="Можно загрузить файл ниже"></label>
+          <label class="cfa-field cfa-span2">Описание<textarea class="cfa-input" rows="2" name="desc" placeholder="Коротко о том, для кого шаблон"></textarea></label>
+          <label class="cfa-field cfa-span2">Преимущества — по одному в строке (до 4)<textarea class="cfa-input" rows="3" name="features" placeholder="Готовая структура студии&#10;Прайс и онлайн-запись&#10;Заявка в WhatsApp"></textarea></label>
+        </div>
+        <div class="cfa-actions">
+          <label class="cfa-btn cfa-btn-outline cfa-file">Фото шаблона (необязательно)<input type="file" accept="image/*" data-upload="pending|store-tpl" hidden></label>
+          <img class="cfa-thumb cfa-thumb-lg" data-pending-preview="store-tpl" alt="" hidden>
+        </div>
+        <div class="cfa-actions"><button class="cfa-btn cfa-btn-gold" type="submit">+ Добавить шаблон</button></div>
       </form>
     </section>`;
   }
@@ -1410,6 +1690,7 @@
     applyContacts();
     applyCases();
     applyReviews();
+    applyStore();
     renderBanner();
   }
 
@@ -1487,6 +1768,14 @@
       else if ((href.indexOf("https://instagram.com/") === 0 || href === "https://instagram.com") && c.instagramUrl) a.setAttribute("href", c.instagramUrl);
       else if (href === "https://whatsapp.com" && c.whatsappUrl) a.setAttribute("href", c.whatsappUrl);
     });
+  }
+
+  /* ================= apply: store (cards-store.html) ================= */
+
+  function applyStore() {
+    if (currentFile() !== "cards-store.html") return;
+    if (!window.CFStore || typeof window.CFStore.apply !== "function") return;
+    try { window.CFStore.apply(clone(state.store)); } catch (e) { /* noop */ }
   }
 
   /* ================= apply: cases & reviews on cases.html ================= */
